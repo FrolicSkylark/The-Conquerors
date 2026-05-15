@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 4d468712996370647b4a58f3d70dfdb5
+guid: 5a1043b923922f0419fa4b3b47b73c64
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5246934026592108136
-    second: WaterTile_0
+      213: -8010440586615673751
+    second: SandTile_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: WaterTile_0
+      name: SandTile_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 32
-        height: 32
+        width: 50
+        height: 50
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 89141116d452f27b0800000000000000
-      internalID: -5246934026592108136
+      spriteID: 96ca6644ab235d090800000000000000
+      internalID: -8010440586615673751
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      WaterTile_0: -5246934026592108136
+      SandTile_0: -8010440586615673751
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

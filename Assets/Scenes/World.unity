@@ -463,11 +463,11 @@ MonoBehaviour:
   tileSize: 1
   tileMappings:
   - symbol: 71
-    sprite: {fileID: -3023766824798548878, guid: 0d26aa0a085eea9498288c27ed164618, type: 3}
+    sprite: {fileID: -3023766824798548878, guid: c0a07aa2fa632c04d8e39690ed69e1a4, type: 3}
   - symbol: 83
-    sprite: {fileID: -8010440586615673751, guid: 0d70140d67a5eec4198cb2d29ab38d93, type: 3}
+    sprite: {fileID: -8010440586615673751, guid: 5a1043b923922f0419fa4b3b47b73c64, type: 3}
   - symbol: 87
-    sprite: {fileID: -5246934026592108136, guid: 4d468712996370647b4a58f3d70dfdb5, type: 3}
+    sprite: {fileID: 6830443256219181058, guid: 5ff00d46aa9603b44ae4c28758b68094, type: 3}
   - symbol: 46
     sprite: {fileID: -5170452775693544624, guid: 4af96ec664792d94f9bdba633bfb07fd, type: 3}
 --- !u!4 &1848279525
