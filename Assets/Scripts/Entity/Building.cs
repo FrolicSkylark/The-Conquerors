@@ -1,20 +1,10 @@
-using UnityEngine;
-
 public class Building : BaseEntity {
     private int buildingID { get; } = 0;
+    private BuildingData buildingData;
 
-    void Start() {
-        
+    public Building(int controllerID, int teamID, int buildingID) : base(controllerID, teamID) {
+        this.entityType = EntityType.BUILDING;
+        this.buildingID = buildingID;
+        this.buildingData = GameData.buildingDataMap[buildingID];
     }
-
-    void Update() {
-        
-    }
-
-    RetCode place(Position2D pos) {
-        // TODO: Implement placement snap and checking the terrain
-        return RetCode.SUCCESS;
-    }
-
-    
 }

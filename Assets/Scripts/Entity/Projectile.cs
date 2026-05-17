@@ -1,14 +1,10 @@
-using UnityEngine;
-
 public class Projectile : BaseEntity {
-    private int projectileID { get; } = 0;
-    private TargetType target = TargetType.INVALID;
-    
-    void Start() {
-        
-    }
+    public int projectileID { get; } = 0;
+    public ProjectileData projectileData { get; }
 
-    void Update() {
-        
+    public Projectile(int controllerID, int teamID, int projectileID) : base(controllerID, teamID) {
+        this.entityType = EntityType.PROJECTILE;
+        this.projectileID = projectileID;
+        this.projectileData = GameData.projectileDataMap[projectileID];
     }
 }

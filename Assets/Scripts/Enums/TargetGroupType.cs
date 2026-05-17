@@ -1,4 +1,4 @@
-public enum TargetType {
+public enum TargetGroupType {
     INVALID = 0,
     NONE = 1,
     SELF = 2,

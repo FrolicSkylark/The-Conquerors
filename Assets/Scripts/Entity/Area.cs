@@ -1,16 +1,11 @@
-using UnityEngine;
-
 public class Area : BaseEntity {
     private int areaID { get; } = 0;
-    private AreaType areaType { get; } = AreaType.INVALID;
-    private TargetType target = TargetType.INVALID;
-    
-    void Start() {
-        
-    }
+    public AreaData areaData { get; }
 
-    void Update() {
-        
+    public Area(int controllerID, int teamID, int areaID) : base(controllerID, teamID) {
+        this.entityType = EntityType.AREA;
+        this.areaID = areaID;
+        this.areaData = GameData.areaDataMap[areaID];
     }
 
     bool isInRegion(Position2D pos) {
