@@ -165,6 +165,7 @@ public class MapGenerator : MonoBehaviour
             for (int x = 0; x < line.Length; x++)
             {
                 char tileChar = line[x];
+
                 if (tileMappingDict.TryGetValue(tileChar, out TileMapping mapping))
                 {
                     Sprite sprite = mapping.sprite;

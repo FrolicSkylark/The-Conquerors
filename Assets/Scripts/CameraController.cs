@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class CameraController : MonoBehaviour
 {
-    public float zoomSpeed = 20f;
+    public float zoomSpeed = 100f;
     public float minZoom = 2f;
     public float maxZoom = 20f;
 

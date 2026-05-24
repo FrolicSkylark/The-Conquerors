@@ -1,0 +1,4 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Label text="Buildings" name="BuildingsContainer" style="align-self: center; align-content: auto; justify-content: flex-start; top: 500px; width: auto; height: 28px; white-space: nowrap; padding-right: 0; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-bottom: 0; padding-top: 3px; padding-left: 0; -unity-font-style: bold; font-size: 20px; color: rgb(0, 0, 0); position: relative; left: auto;"/>
+    <ui:VisualElement name="BuildingButtons" style="flex-grow: 1; top: 501px; height: auto; width: auto; align-self: auto;"/>
+</ui:UXML>
