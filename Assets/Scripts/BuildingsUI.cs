@@ -25,10 +25,14 @@ public class BuildingsUI : MonoBehaviour
     [SerializeField] private Camera mainCamera;
     [SerializeField] private float gridSize = 2f;
 
+    [Header("Map Boundaries")]
+    public MapGenerator mapGenerator;
+
     private GameObject currentBuilding;
     private bool isDraggingBuilding;
     private bool canPlace;
     private Vector3 lastValidPosition;
+    public List<char> invalidTiles = new List<char> { ' ', 'W' };
 
     private void Awake()
     {
@@ -45,7 +49,6 @@ public class BuildingsUI : MonoBehaviour
 
     private void Update()
     {
-
         if (isDraggingBuilding && currentBuilding != null)
         {
             UpdateBuildingPosition();
@@ -103,6 +106,11 @@ public class BuildingsUI : MonoBehaviour
                     float uiScale = 1f; //Button Size
                     newButton.style.width = spriteWidth * uiScale;
                     newButton.style.height = spriteHeight * uiScale;
+                    newButton.style.marginLeft = 10;
+                    newButton.style.marginRight = 10;
+                    newButton.style.marginTop = 10;
+                    newButton.style.marginBottom = 10;
+                    newButton.style.position = Position.Relative;
                 }
                 else
                 {
@@ -244,11 +252,10 @@ public class BuildingsUI : MonoBehaviour
         );
 
         mouseWorldPosition.z = 0f;
-
         lastValidPosition = SnapToGrid(mouseWorldPosition);
         currentBuilding.transform.position = lastValidPosition;
-
-        canPlace = true;
+        if (IsValidPlacement(lastValidPosition)) canPlace = true;
+        else canPlace = false;
     }
 
     private Vector3 SnapToGrid(Vector3 position)
@@ -263,6 +270,44 @@ public class BuildingsUI : MonoBehaviour
         position.z = 0f;
 
         return position;
+    }
+
+    private bool IsValidPlacement(Vector3 position)
+    {
+        if (mapGenerator == null)
+        {
+            return false;
+        }
+
+        float minX = 0;
+        float maxX = mapGenerator.MapWorldWidth;
+        float minY = -mapGenerator.MapWorldHeight;
+        float maxY = 0;
+
+        if (position.x < minX || position.x > maxX || position.y < minY || position.y > maxY)
+        {
+            return false;
+        }
+
+        if (mapGenerator.GetTile((int)(position.x / gridSize), (int)(-position.y / gridSize)) is char tile)
+        {
+            if (invalidTiles.Contains(tile))
+            {
+                return false;
+            }
+        }
+        else
+        {
+            return false;
+        }
+
+        Collider2D hit = Physics2D.OverlapBox(position, new Vector2(gridSize * 0.9f, gridSize * 0.9f), 0);
+        if (hit != null)
+        {
+            return false;
+        }
+
+        return true;
     }
 
     private void SetBuildingCollidersEnabled(GameObject obj, bool enabled)

@@ -155,6 +155,8 @@ MonoBehaviour:
     prefab: {fileID: 3542986375273646633, guid: b02283b91bc5a694b9508023888c3bb1, type: 3}
   mainCamera: {fileID: 519420031}
   gridSize: 2
+  mapGenerator: {fileID: 1848279524}
+  invalidTiles: 20005700
 --- !u!4 &89223924
 Transform:
   m_ObjectHideFlags: 0
@@ -326,7 +328,6 @@ MonoBehaviour:
   minZoom: 2
   maxZoom: 4
   mapGenerator: {fileID: 1848279524}
-  OutofBoundsBuffer: 0
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -502,22 +503,22 @@ MonoBehaviour:
     sprite: {fileID: -3023766824798548878, guid: c0a07aa2fa632c04d8e39690ed69e1a4, type: 3}
     edgeSprite: {fileID: 21300000, guid: 69eaec6e0251e0a47977a7ad335f68ae, type: 3}
     cornerSprite: {fileID: 21300000, guid: 3ea5d3f673a4a9947bb053b5cfb07392, type: 3}
-    inverseCornerSprite: {fileID: 21300000, guid: 22e0d71fa31d175498c56dca5c8d452d, type: 3}
+    invertedCornerSprite: {fileID: 21300000, guid: 22e0d71fa31d175498c56dca5c8d452d, type: 3}
   - symbol: 83
     sprite: {fileID: -8010440586615673751, guid: 5a1043b923922f0419fa4b3b47b73c64, type: 3}
     edgeSprite: {fileID: 21300000, guid: 3147978e7eaf69147aa70e68e9c11959, type: 3}
     cornerSprite: {fileID: 21300000, guid: d10ca733a77897443a9b0e3eb56ba783, type: 3}
-    inverseCornerSprite: {fileID: 21300000, guid: 3d2d42985b61a37439085a2518e9ddca, type: 3}
+    invertedCornerSprite: {fileID: 21300000, guid: 3d2d42985b61a37439085a2518e9ddca, type: 3}
   - symbol: 87
     sprite: {fileID: 6830443256219181058, guid: 5ff00d46aa9603b44ae4c28758b68094, type: 3}
     edgeSprite: {fileID: 21300000, guid: f724424f1f3ce64429836cf0f14152ea, type: 3}
     cornerSprite: {fileID: 21300000, guid: 44ba4d3b2c596d64898220868c858b27, type: 3}
-    inverseCornerSprite: {fileID: 21300000, guid: 3cb787f4b35d989499c934f749c141d5, type: 3}
+    invertedCornerSprite: {fileID: 21300000, guid: 3cb787f4b35d989499c934f749c141d5, type: 3}
   - symbol: 46
     sprite: {fileID: -5170452775693544624, guid: 4af96ec664792d94f9bdba633bfb07fd, type: 3}
     edgeSprite: {fileID: -8881664013382607373, guid: b8d5050e0de30d043b19f37500c03a8f, type: 3}
     cornerSprite: {fileID: -8881664013382607373, guid: b8d5050e0de30d043b19f37500c03a8f, type: 3}
-    inverseCornerSprite: {fileID: -8881664013382607373, guid: b8d5050e0de30d043b19f37500c03a8f, type: 3}
+    invertedCornerSprite: {fileID: -8881664013382607373, guid: b8d5050e0de30d043b19f37500c03a8f, type: 3}
   MapWorldWidth: 0
   MapWorldHeight: 0
 --- !u!4 &1848279525

@@ -10,7 +10,7 @@ public class MapGenerator : MonoBehaviour
         public Sprite sprite;
         public Sprite edgeSprite;
         public Sprite cornerSprite;
-        public Sprite inverseCornerSprite;
+        public Sprite invertedCornerSprite;
     }
 
     [Header("Map File")]
@@ -23,6 +23,17 @@ public class MapGenerator : MonoBehaviour
     private Dictionary<char, TileMapping> tileMappingDict;
     public float MapWorldWidth;
     public float MapWorldHeight;
+    private char[,] mapGrid;
+
+    public char GetTile(int x, int y)
+    {
+        if (x < 0 || x >= MapWorldWidth || y < 0 || y >= MapWorldHeight)
+        {
+            return ' ';
+        }
+
+        return mapGrid[x, y];
+    }
 
     void Start()
     {
@@ -62,8 +73,7 @@ public class MapGenerator : MonoBehaviour
 
     void SpawnOverlaySprite(Sprite sprite, string name, Vector3 position, float rotationZ, int sortingOrder)
     {
-        if (sprite == null)
-            return;
+        if (sprite == null) return;
 
         GameObject obj = new GameObject(name);
         obj.transform.SetParent(transform);
@@ -97,42 +107,22 @@ public class MapGenerator : MonoBehaviour
         bool upLeft = CheckNeighbor(lines, x - 1, y - 1, tileChar);
 
         // Side edges
-        if (up)
-            SpawnOverlaySprite(mapping.edgeSprite, $"Edge_Up_{x}_{y}", position, 0f, 1);
-
-        if (right)
-            SpawnOverlaySprite(mapping.edgeSprite, $"Edge_Right_{x}_{y}", position, -90f, 1);
-
-        if (down)
-            SpawnOverlaySprite(mapping.edgeSprite, $"Edge_Down_{x}_{y}", position, 180f, 1);
-
-        if (left)
-            SpawnOverlaySprite(mapping.edgeSprite, $"Edge_Left_{x}_{y}", position, 90f, 1);
+        if (up) SpawnOverlaySprite(mapping.edgeSprite, $"Edge_Up_{x}_{y}", position, 0f, 1);
+        if (right) SpawnOverlaySprite(mapping.edgeSprite, $"Edge_Right_{x}_{y}", position, -90f, 1);
+        if (down) SpawnOverlaySprite(mapping.edgeSprite, $"Edge_Down_{x}_{y}", position, 180f, 1);
+        if (left) SpawnOverlaySprite(mapping.edgeSprite, $"Edge_Left_{x}_{y}", position, 90f, 1);
 
         // Corners
-        if (up && right)
-            SpawnOverlaySprite(mapping.cornerSprite, $"Corner_UpRight_{x}_{y}", position, -90f, 2);
+        if (up && right) SpawnOverlaySprite(mapping.cornerSprite, $"Corner_UpRight_{x}_{y}", position, -90f, 2);
+        if (right && down) SpawnOverlaySprite(mapping.cornerSprite, $"Corner_RightDown_{x}_{y}", position, 180f, 2);
+        if (down && left) SpawnOverlaySprite(mapping.cornerSprite, $"Corner_DownLeft_{x}_{y}", position, 90f, 2);
+        if (left && up) SpawnOverlaySprite(mapping.cornerSprite, $"Corner_LeftUp_{x}_{y}", position, 0f, 2);
 
-        if (right && down)
-            SpawnOverlaySprite(mapping.cornerSprite, $"Corner_RightDown_{x}_{y}", position, 180f, 2);
-
-        if (down && left)
-            SpawnOverlaySprite(mapping.cornerSprite, $"Corner_DownLeft_{x}_{y}", position, 90f, 2);
-
-        if (left && up)
-            SpawnOverlaySprite(mapping.cornerSprite, $"Corner_LeftUp_{x}_{y}", position, 0f, 2);
-
-        if (!up && !right && upRight)
-            SpawnOverlaySprite(mapping.inverseCornerSprite, $"InverseCorner_UpRight_{x}_{y}", position, -90f, 3);
-
-        if (!right && !down && downRight)
-            SpawnOverlaySprite(mapping.inverseCornerSprite, $"InverseCorner_RightDown_{x}_{y}", position, 180f, 3);
-
-        if (!down && !left && downLeft)
-            SpawnOverlaySprite(mapping.inverseCornerSprite, $"InverseCorner_DownLeft_{x}_{y}", position, 90f, 3);
-
-        if (!left && !up && upLeft)
-            SpawnOverlaySprite(mapping.inverseCornerSprite, $"InverseCorner_LeftUp_{x}_{y}", position, 0f, 3);
+        // Inverted corners
+        if (!up && !right && upRight) SpawnOverlaySprite(mapping.invertedCornerSprite, $"InvertedCorner_UpRight_{x}_{y}", position, -90f, 3);
+        if (!right && !down && downRight) SpawnOverlaySprite(mapping.invertedCornerSprite, $"InvertedCorner_RightDown_{x}_{y}", position, 180f, 3);
+        if (!down && !left && downLeft) SpawnOverlaySprite(mapping.invertedCornerSprite, $"InvertedCorner_DownLeft_{x}_{y}", position, 90f, 3);
+        if (!left && !up && upLeft) SpawnOverlaySprite(mapping.invertedCornerSprite, $"InvertedCorner_LeftUp_{x}_{y}", position, 0f, 3);
     }
 
     void GenerateMap()
@@ -157,6 +147,8 @@ public class MapGenerator : MonoBehaviour
             }
         }
 
+        mapGrid = new char[(int)MapWorldWidth, (int)MapWorldHeight];
+
         for (int y = 0; y < lines.Length; y++)
         {
             string line = lines[y];
@@ -164,6 +156,7 @@ public class MapGenerator : MonoBehaviour
             for (int x = 0; x < line.Length; x++)
             {
                 char tileChar = line[x];
+                mapGrid[x, y] = tileChar;
 
                 if (tileMappingDict.TryGetValue(tileChar, out TileMapping mapping))
                 {

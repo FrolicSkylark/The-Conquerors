@@ -15,7 +15,6 @@ public class CameraController : MonoBehaviour
     public MapGenerator mapGenerator;
 
     private Camera cam;
-    public float OutofBoundsBuffer = 5f;
 
     private void Awake()
     {
@@ -46,17 +45,10 @@ public class CameraController : MonoBehaviour
 
         if (Keyboard.current != null)
         {
-            if (Keyboard.current.wKey.isPressed)
-                movement.y += 1;
-
-            if (Keyboard.current.sKey.isPressed)
-                movement.y -= 1;
-
-            if (Keyboard.current.aKey.isPressed)
-                movement.x -= 1;
-
-            if (Keyboard.current.dKey.isPressed)
-                movement.x += 1;
+            if (Keyboard.current.wKey.isPressed) movement.y += 1;
+            if (Keyboard.current.sKey.isPressed) movement.y -= 1;
+            if (Keyboard.current.aKey.isPressed) movement.x -= 1;
+            if (Keyboard.current.dKey.isPressed) movement.x += 1;
         }
         transform.position += movement.normalized * panSpeed * Time.deltaTime;
     }
