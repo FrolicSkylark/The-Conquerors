@@ -14,15 +14,15 @@ public class MapGenerator : MonoBehaviour
     }
 
     [Header("Map File")]
-    // Resources/Maps/map1.txt
     public string mapFileName = "Maps/map1";
 
     [Header("Tile Settings")]
     public float tileSize = 1f;
 
     public List<TileMapping> tileMappings;
-
     private Dictionary<char, TileMapping> tileMappingDict;
+    public float MapWorldWidth;
+    public float MapWorldHeight;
 
     void Start()
     {
@@ -59,6 +59,7 @@ public class MapGenerator : MonoBehaviour
         }
         return map[y][x] != tile;
     }
+
     void SpawnOverlaySprite(Sprite sprite, string name, Vector3 position, float rotationZ, int sortingOrder)
     {
         if (sprite == null)
@@ -76,6 +77,7 @@ public class MapGenerator : MonoBehaviour
         Vector2 size = sprite.bounds.size;
         obj.transform.localScale = new Vector3(tileSize / size.x, tileSize / size.y, 1f);
     }
+
     void SpawnEdgesAndCorners(
         char tileChar,
         int x,
@@ -132,6 +134,7 @@ public class MapGenerator : MonoBehaviour
         if (!left && !up && upLeft)
             SpawnOverlaySprite(mapping.inverseCornerSprite, $"InverseCorner_LeftUp_{x}_{y}", position, 0f, 3);
     }
+
     void GenerateMap()
     {
         TextAsset mapData = Resources.Load<TextAsset>(mapFileName);
@@ -144,21 +147,17 @@ public class MapGenerator : MonoBehaviour
 
         string[] lines = mapData.text.Replace("\r", "").TrimEnd('\n').Split('\n');
 
-        int height = lines.Length;
-        int width = 0;
+        MapWorldHeight = lines.Length;
 
-        foreach (string line in lines)
+        for (int i = 0; i < lines.Length; i++)
         {
-            if (line.Length > width)
+            if (lines[i].Length > MapWorldWidth)
             {
-                width = line.Length;
+                MapWorldWidth = lines[i].Length;
             }
         }
 
-        Debug.Log($"Generating map: Width={width}, Height={height}");
-
-
-        for (int y = 0; y < height; y++)
+        for (int y = 0; y < lines.Length; y++)
         {
             string line = lines[y];
 

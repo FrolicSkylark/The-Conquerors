@@ -91,6 +91,7 @@ public class BuildingsUI : MonoBehaviour
             newButton.text = "";
             if (buildingData != null && buildingData.prefab != null)
             {
+                //For making button
                 SpriteRenderer sr = buildingData.prefab.GetComponentInChildren<SpriteRenderer>();
                 if (sr != null && sr.sprite != null)
                 {
@@ -111,6 +112,7 @@ public class BuildingsUI : MonoBehaviour
 
             newButton.RegisterCallback<PointerDownEvent>(evt =>
             {
+                //left mouse button
                 if (evt.button != 0)
                 {
                     return;
@@ -118,9 +120,9 @@ public class BuildingsUI : MonoBehaviour
 
                 BeginBuildingDrag(buildingData);
 
-                // This helps the button still receive PointerUpEvent even if the mouse is released away from the button
+                // Set pointer to stay at button until release
                 newButton.CapturePointer(evt.pointerId);
-
+                // Prevent clicking things on the map while dragging
                 evt.StopPropagation();
             }, TrickleDown.TrickleDown);
 
@@ -231,13 +233,13 @@ public class BuildingsUI : MonoBehaviour
 
         Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
 
-        float distanceFromCameraToWorldPlane = Mathf.Abs(mainCamera.transform.position.z);
+        float CameraDistance = Mathf.Abs(mainCamera.transform.position.z);
 
         Vector3 mouseWorldPosition = mainCamera.ScreenToWorldPoint(
             new Vector3(
                 mouseScreenPosition.x,
                 mouseScreenPosition.y,
-                distanceFromCameraToWorldPlane
+                CameraDistance
             )
         );
 
