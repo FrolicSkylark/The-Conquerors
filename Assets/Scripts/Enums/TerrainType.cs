@@ -1,6 +1,10 @@
-public enum TerrainType {
-    INVALID = 0,
-    LAND = 1,
-    SEA = 2,
-    AIR = 3
+namespace TheConquerors.Client.Game.Enum
+{
+    public enum TerrainType
+    {
+        INVALID = 0,
+        LAND = 1,
+        SEA = 2,
+        AIR = 3
+    }
 }

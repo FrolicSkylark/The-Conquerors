@@ -1,16 +1,27 @@
-public class Area : BaseEntity {
-    private int areaID { get; } = 0;
-    public AreaData areaData { get; }
+using TheConquerors.Client.Data;
+using TheConquerors.Client.Data.Excel;
+using TheConquerors.Client.Game.Enum;
+using TheConquerors.Client.Game.World;
 
-    public Area(int controllerID, int teamID, int areaID) : base(controllerID, teamID) {
-        this.entityType = EntityType.AREA;
-        this.areaID = areaID;
-        this.areaData = GameData.areaDataMap[areaID];
-    }
+namespace TheConquerors.Client.Game.Entity
+{
+    public class Area : BaseEntity
+    {
+        public int areaID { get; } = 0;
+        public AreaData areaData { get; }
 
-    bool isInRegion(Position2D pos) {
-        // TODO: Switch case for each area type
+        public Area(int controllerID, int teamID, int areaID) : base(controllerID, teamID)
+        {
+            this.entityType = EntityType.AREA;
+            this.areaID = areaID;
+            this.areaData = GameData.areaDataMap[areaID];
+        }
 
-        return true;
+        public bool IsInRegion(Position2D pos)
+        {
+            // TODO: Switch case for each area type
+
+            return true;
+        }
     }
 }

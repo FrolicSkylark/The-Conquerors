@@ -1,8 +1,13 @@
 using System.Collections.Generic;
+using TheConquerors.Client.Data.Excel;
 
-public class GameData {
-    public static Dictionary<int, BuildingData> buildingDataMap = new Dictionary<int, BuildingData>();
-    public static Dictionary<int, ProjectileData> projectileDataMap = new Dictionary<int, ProjectileData>();
-    public static Dictionary<int, TroopData> troopDataMap = new Dictionary<int, TroopData>();
-    public static Dictionary<int, AreaData> areaDataMap = new Dictionary<int, AreaData>();
+namespace TheConquerors.Client.Data
+{
+    public class GameData
+    {
+        public static Dictionary<int, AreaData> areaDataMap = new Dictionary<int, AreaData>();
+        public static Dictionary<int, BuildingData> buildingDataMap = new Dictionary<int, BuildingData>();
+        public static Dictionary<int, ProjectileData> projectileDataMap = new Dictionary<int, ProjectileData>();
+        public static Dictionary<int, TroopData> troopDataMap = new Dictionary<int, TroopData>();
+    }
 }
