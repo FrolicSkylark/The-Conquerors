@@ -271,7 +271,7 @@ public class BuildingsUI : MonoBehaviour
         return position;
     }
 
-    private bool IsValidPlacement(Vector3 position)
+    public bool IsValidPlacement(Vector3 position)
     {
         if (mapGenerator == null)
         {

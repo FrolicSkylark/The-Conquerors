@@ -197,4 +197,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopMovement
   moveSpeed: 2
+  bodyRadius: 0.2
   selectionRing: {fileID: 5558747637051916724}
+  invalidTiles: 20005700

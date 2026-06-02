@@ -1,53 +1,66 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class TroopMovement : MonoBehaviour
 {
     [Header("Settings")]
     public float moveSpeed = 5f;
-
-    [Tooltip("Sprite to show when troops are selected")]
     public GameObject selectionRing;
 
+    private Pathfinder pathfinder;
+
     private bool isSelected = false;
-    private Vector3 targetPosition;
     private bool isMoving = false;
+
+    private List<Vector3> currentPath;
+    private int pathIndex = 0;
 
     private void Start()
     {
-        targetPosition = transform.position;
-        SetSelected(false); // Make sure the ring is off when they spawn
+        SetSelected(false);
+        pathfinder = Object.FindFirstObjectByType<Pathfinder>();
     }
 
-    // Turn the green ring on/off
     public void SetSelected(bool selected)
     {
         isSelected = selected;
-        if (selectionRing != null)
-        {
-            selectionRing.SetActive(isSelected);
-        }
+        if (selectionRing != null) selectionRing.SetActive(isSelected);
     }
 
-    // The TroopController calls this when you right-click
     public void MoveTo(Vector3 target)
     {
-        // Add a tiny random offset so troops don't stack
-        Vector3 randomOffset = new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(-0.5f, 0.5f), 0);
+        if (pathfinder == null) return;
 
-        targetPosition = target + randomOffset;
-        isMoving = true;
+        currentPath = pathfinder.FindPath(transform.position, target);
+
+        if (currentPath != null && currentPath.Count > 0)
+        {
+            Vector3 randomOffset = new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(-0.5f, 0.5f), 0);
+            for (int i = 0; i < currentPath.Count; i++)
+            {
+                currentPath[i] += randomOffset;
+            }
+            pathIndex = 0;
+            isMoving = true;
+        }
     }
 
     private void Update()
     {
-        if (isMoving)
+        if (isMoving && currentPath != null)
         {
-            transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+            Vector3 currentWaypoint = currentPath[pathIndex];
+            transform.position = Vector3.MoveTowards(transform.position, currentWaypoint, moveSpeed * Time.deltaTime);
 
-            // Stop moving if we are basically touching the target
-            if (Vector3.Distance(transform.position, targetPosition) < 0.1f)
+            if (Vector3.Distance(transform.position, currentWaypoint) < 0.1f)
             {
-                isMoving = false;
+                pathIndex++;
+
+                if (pathIndex >= currentPath.Count)
+                {
+                    isMoving = false;
+                    currentPath = null;
+                }
             }
         }
     }
