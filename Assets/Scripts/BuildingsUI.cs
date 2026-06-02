@@ -29,7 +29,7 @@ public class BuildingsUI : MonoBehaviour
     public MapGenerator mapGenerator;
 
     private GameObject currentBuilding;
-    private bool isDraggingBuilding;
+    public bool isDraggingBuilding;
     private bool canPlace;
     private Vector3 lastValidPosition;
     public List<char> invalidTiles = new List<char> { ' ', 'W' };
@@ -176,7 +176,6 @@ public class BuildingsUI : MonoBehaviour
 
         currentBuilding = Instantiate(selectedBuilding.prefab);
         isDraggingBuilding = true;
-
         SetBuildingCollidersEnabled(currentBuilding, false);
 
         SetBuildingSorting(currentBuilding, "Buildings", 10);
@@ -280,8 +279,8 @@ public class BuildingsUI : MonoBehaviour
         }
 
         float minX = 0;
-        float maxX = mapGenerator.MapWorldWidth;
-        float minY = -mapGenerator.MapWorldHeight;
+        float maxX = mapGenerator.MapWorldWidth * gridSize;
+        float minY = -mapGenerator.MapWorldHeight * gridSize;
         float maxY = 0;
 
         if (position.x < minX || position.x > maxX || position.y < minY || position.y > maxY)
