@@ -23,7 +23,6 @@ public class BuildingsUI : MonoBehaviour
 
     [Header("Placement")]
     [SerializeField] private Camera mainCamera;
-    [SerializeField] private float gridSize = 2f;
 
     [Header("Map Boundaries")]
     public MapGenerator mapGenerator;
@@ -33,6 +32,13 @@ public class BuildingsUI : MonoBehaviour
     private bool canPlace;
     private Vector3 lastValidPosition;
     public List<char> invalidTiles = new List<char> { ' ', 'W' };
+
+    // Pop Up
+    private VisualElement menuPanel;
+    private Button toggleMenuButton;
+    public Vector2 ClosedOffset = new Vector2(0, 0);
+    public Vector2 OpenOffset = new Vector2(0, -550);
+    private bool isMenuOpen = false;
 
     private void Awake()
     {
@@ -103,13 +109,13 @@ public class BuildingsUI : MonoBehaviour
 
                     float spriteWidth = sr.sprite.rect.width;
                     float spriteHeight = sr.sprite.rect.height;
-                    float uiScale = 1f; //Button Size
+                    float uiScale = 2f; //Button Size
                     newButton.style.width = spriteWidth * uiScale;
                     newButton.style.height = spriteHeight * uiScale;
-                    newButton.style.marginLeft = 10;
-                    newButton.style.marginRight = 10;
-                    newButton.style.marginTop = 10;
-                    newButton.style.marginBottom = 10;
+                    newButton.style.marginLeft = 15;
+                    newButton.style.marginRight = 15;
+                    newButton.style.marginTop = 15;
+                    newButton.style.marginBottom = 15;
                     newButton.style.position = Position.Relative;
                 }
                 else
@@ -174,6 +180,7 @@ public class BuildingsUI : MonoBehaviour
             Destroy(currentBuilding);
         }
 
+        ToggleMenu();
         currentBuilding = Instantiate(selectedBuilding.prefab);
         isDraggingBuilding = true;
         SetBuildingCollidersEnabled(currentBuilding, false);
@@ -259,13 +266,13 @@ public class BuildingsUI : MonoBehaviour
 
     private Vector3 SnapToGrid(Vector3 position)
     {
-        if (gridSize <= 0)
+        if (mapGenerator.tileSize <= 0)
         {
             return position;
         }
 
-        position.x = Mathf.Round(position.x / gridSize) * gridSize;
-        position.y = Mathf.Round(position.y / gridSize) * gridSize;
+        position.x = Mathf.Round(position.x / mapGenerator.tileSize) * mapGenerator.tileSize;
+        position.y = Mathf.Round(position.y / mapGenerator.tileSize) * mapGenerator.tileSize;
         position.z = 0f;
 
         return position;
@@ -279,8 +286,8 @@ public class BuildingsUI : MonoBehaviour
         }
 
         float minX = 0;
-        float maxX = mapGenerator.MapWorldWidth * gridSize;
-        float minY = -mapGenerator.MapWorldHeight * gridSize;
+        float maxX = mapGenerator.MapWorldWidth * mapGenerator.tileSize;
+        float minY = -mapGenerator.MapWorldHeight * mapGenerator.tileSize;
         float maxY = 0;
 
         if (position.x < minX || position.x > maxX || position.y < minY || position.y > maxY)
@@ -288,7 +295,7 @@ public class BuildingsUI : MonoBehaviour
             return false;
         }
 
-        if (mapGenerator.GetTile((int)(position.x / gridSize), (int)(-position.y / gridSize)) is char tile)
+        if (mapGenerator.GetTile((int)(position.x / mapGenerator.tileSize), (int)(-position.y / mapGenerator.tileSize)) is char tile)
         {
             if (invalidTiles.Contains(tile))
             {
@@ -300,7 +307,7 @@ public class BuildingsUI : MonoBehaviour
             return false;
         }
 
-        Collider2D hit = Physics2D.OverlapBox(position, new Vector2(gridSize * 0.9f, gridSize * 0.9f), 0);
+        Collider2D hit = Physics2D.OverlapBox(position, new Vector2(mapGenerator.tileSize * 0.9f, mapGenerator.tileSize * 0.9f), 0);
         if (hit != null)
         {
             return false;
@@ -333,6 +340,78 @@ public class BuildingsUI : MonoBehaviour
         {
             sr.sortingLayerName = layerName;
             sr.sortingOrder = order;
+        }
+    }
+
+    //Pop Up
+    private void OnEnable()
+    {
+        if (uiDocument == null)
+        {
+            Debug.LogError("UIDocument is missing in the Inspector!");
+            return;
+        }
+
+        VisualElement root = uiDocument.rootVisualElement;
+        menuPanel = root.Q<VisualElement>(buildingButtonContainer);
+        toggleMenuButton = root.Q<Button>("ToggleMenuButton");
+
+        if (menuPanel != null)
+        {
+            menuPanel.style.display = DisplayStyle.Flex;
+            isMenuOpen = false;
+        }
+
+        if (toggleMenuButton != null)
+        {
+            toggleMenuButton.clicked += ToggleMenu;
+
+            toggleMenuButton.style.translate = new Translate(
+                new Length(ClosedOffset.x),
+                new Length(ClosedOffset.y)
+            );
+
+            toggleMenuButton.style.translate = new Translate(
+                new Length(ClosedOffset.x),
+                new Length(ClosedOffset.y)
+            );
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (toggleMenuButton != null)
+        {
+            toggleMenuButton.clicked -= ToggleMenu;
+        }
+    }
+
+    private void ToggleMenu()
+    {
+        isMenuOpen = !isMenuOpen;
+
+        if (isMenuOpen)
+        {
+            menuPanel.style.translate = new Translate(
+                new Length(OpenOffset.x),
+                new Length(OpenOffset.y)
+            );
+
+            toggleMenuButton.style.translate = new Translate(
+                new Length(OpenOffset.x),
+                new Length(OpenOffset.y)
+            );
+        }
+        else
+        {
+            menuPanel.style.translate = new Translate(
+                new Length(ClosedOffset.x),
+                new Length(ClosedOffset.y)
+            );
+            toggleMenuButton.style.translate = new Translate(
+                new Length(ClosedOffset.x),
+                new Length(ClosedOffset.y)
+            );
         }
     }
 }

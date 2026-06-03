@@ -172,7 +172,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: ec25eee6ebfdd564cb30ce50177153b1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -197,6 +197,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopMovement
   moveSpeed: 2
-  bodyRadius: 0.2
   selectionRing: {fileID: 5558747637051916724}
-  invalidTiles: 20005700
