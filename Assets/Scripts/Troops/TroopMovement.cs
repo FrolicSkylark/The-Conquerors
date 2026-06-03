@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 
 public class TroopMovement : MonoBehaviour
 {
@@ -10,10 +9,9 @@ public class TroopMovement : MonoBehaviour
 
     private Pathfinder pathfinder;
     public List<char> invalidTiles = new List<char> { ' ', 'W' };
-
     private bool isSelected = false;
     private bool isMoving = false;
-
+    public float SteeringSpeed = 8f;
     private List<Vector3> currentPath;
     private int pathIndex = 0;
 
@@ -52,6 +50,7 @@ public class TroopMovement : MonoBehaviour
         if (isMoving && currentPath != null)
         {
             Vector3 currentWaypoint = currentPath[pathIndex];
+            RotateTowards(currentWaypoint);
             transform.position = Vector3.MoveTowards(transform.position, currentWaypoint, moveSpeed * Time.deltaTime);
 
             if (Vector3.Distance(transform.position, currentWaypoint) < 0.1f)
@@ -65,5 +64,14 @@ public class TroopMovement : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void RotateTowards(Vector3 nextWaypoint)
+    {
+        Vector3 direction = nextWaypoint - transform.position;
+        if (direction.sqrMagnitude < 0.001f) return;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+        Quaternion targetRotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * SteeringSpeed);
     }
 }
