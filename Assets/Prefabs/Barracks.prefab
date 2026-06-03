@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 2637721042410656850}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.536, z: 0}
+  m_LocalPosition: {x: -0.013, y: -0.226, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 4313038821557130724}
   - component: {fileID: 8721802374125559243}
   - component: {fileID: 250328824014372066}
+  - component: {fileID: 8191483893333028250}
   m_Layer: 10
   m_Name: Barracks
   m_TagString: Untagged
@@ -60,7 +61,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 1.57574, y: 1.57574, z: 0.78787}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 588012278292287674}
@@ -186,4 +187,18 @@ MonoBehaviour:
   troopPrefab: {fileID: 8903225997466378284, guid: 1bfae4e1ca49fc94699fc0a55d58ef47, type: 3}
   spawnInterval: 5
   maxTroops: 5
-  spawnPoint: {fileID: 588012278292287674}
+  spawnPoint: {fileID: 0}
+--- !u!114 &8191483893333028250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3542986375273646633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fab0ec08eb95d84e9354365fd7a188e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingsLogic
+  spawnableUnits: []
+  invalidTiles: 20005700

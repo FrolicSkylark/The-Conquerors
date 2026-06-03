@@ -4,14 +4,13 @@ using UnityEngine;
 public class Pathfinder : MonoBehaviour
 {
     private MapGenerator mapGen;
-    public List<char> invalidTiles = new List<char> { ' ', 'W' }; // Water and Void
 
     private void Awake()
     {
         mapGen = GetComponent<MapGenerator>();
     }
 
-    public List<Vector3> FindPath(Vector3 startWorldPos, Vector3 targetWorldPos)
+    public List<Vector3> FindPath(Vector3 startWorldPos, Vector3 targetWorldPos, List<char> invalidTiles)
     {
         // Convert World Coordinates to Array Indexes
         int startX = Mathf.RoundToInt(startWorldPos.x / mapGen.tileSize);
@@ -19,7 +18,7 @@ public class Pathfinder : MonoBehaviour
         int targetX = Mathf.RoundToInt(targetWorldPos.x / mapGen.tileSize);
         int targetY = Mathf.RoundToInt(Mathf.Abs(targetWorldPos.y) / mapGen.tileSize);
 
-        if (!IsWalkable(targetX, targetY)) return null;
+        if (!IsWalkable(targetX, targetY, invalidTiles)) return null;
 
         PathNode startNode = new PathNode(startX, startY);
         PathNode targetNode = new PathNode(targetX, targetY);
@@ -48,7 +47,7 @@ public class Pathfinder : MonoBehaviour
 
             foreach (PathNode neighbor in GetNeighbors(currentNode))
             {
-                if (closedList.Contains($"{neighbor.x},{neighbor.y}") || !IsWalkable(neighbor.x, neighbor.y))
+                if (closedList.Contains($"{neighbor.x},{neighbor.y}") || !IsWalkable(neighbor.x, neighbor.y, invalidTiles))
                 {
                     continue;
                 }
@@ -110,7 +109,7 @@ public class Pathfinder : MonoBehaviour
         return dstX + dstY;
     }
 
-    private bool IsWalkable(int x, int y)
+    private bool IsWalkable(int x, int y, List<char> invalidTiles)
     {
         if (x < 0 || x >= mapGen.MapWorldWidth || y < 0 || y >= mapGen.MapWorldHeight) return false;
 

@@ -107,6 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TroopMovement
   moveSpeed: 7
   selectionRing: {fileID: 8636858724457628213}
+  invalidTiles: 2000
 --- !u!1 &8636858724457628213
 GameObject:
   m_ObjectHideFlags: 0

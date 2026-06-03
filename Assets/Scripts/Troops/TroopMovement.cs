@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class TroopMovement : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class TroopMovement : MonoBehaviour
     public GameObject selectionRing;
 
     private Pathfinder pathfinder;
+    public List<char> invalidTiles = new List<char> { ' ', 'W' };
 
     private bool isSelected = false;
     private bool isMoving = false;
@@ -31,7 +33,7 @@ public class TroopMovement : MonoBehaviour
     {
         if (pathfinder == null) return;
 
-        currentPath = pathfinder.FindPath(transform.position, target);
+        currentPath = pathfinder.FindPath(transform.position, target, invalidTiles);
 
         if (currentPath != null && currentPath.Count > 0)
         {

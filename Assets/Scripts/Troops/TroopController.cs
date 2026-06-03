@@ -28,7 +28,6 @@ public class TroopController : MonoBehaviour
 
     private void HandleSelection()
     {
-        // 1. LEFT CLICK DOWN: Start drawing the box
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             startMousePosition = Mouse.current.position.ReadValue();
@@ -42,7 +41,6 @@ public class TroopController : MonoBehaviour
             selectedTroops.Clear();
         }
 
-        // 2. LEFT CLICK HOLD: Stretch the box
         if (Mouse.current.leftButton.isPressed)
         {
             Vector2 currentMousePosition = Mouse.current.position.ReadValue();
@@ -54,7 +52,6 @@ public class TroopController : MonoBehaviour
             selectionBoxUI.position = startMousePosition + new Vector2(width / 2, height / 2);
         }
 
-        // 3. LEFT CLICK UP: Finish drawing and grab the troops
         if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
             selectionBoxUI.gameObject.SetActive(false);

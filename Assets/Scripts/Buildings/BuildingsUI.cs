@@ -31,7 +31,7 @@ public class BuildingsUI : MonoBehaviour
     public bool isDraggingBuilding;
     private bool canPlace;
     private Vector3 lastValidPosition;
-    public List<char> invalidTiles = new List<char> { ' ', 'W' };
+    public List<char> invalidTiles;
 
     // Pop Up
     private VisualElement menuPanel;
@@ -178,6 +178,14 @@ public class BuildingsUI : MonoBehaviour
         if (currentBuilding != null)
         {
             Destroy(currentBuilding);
+        }
+
+        BuildingsLogic logic = selectedBuilding.prefab.GetComponent<BuildingsLogic>();
+
+        if (logic != null)
+        {
+            // Copy the rules from the prefab into our UI's memory!
+            invalidTiles = logic.invalidTiles;
         }
 
         ToggleMenu();

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2385631305882266055}
   - component: {fileID: 1223094361808696925}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: SelectionRing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 5558747637051916724}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.266, y: 0.016, z: 0}
-  m_LocalScale: {x: 0.58453476, y: 0.6821863, z: 1}
+  m_LocalPosition: {x: 0.003, y: -0.117, z: 0.1}
+  m_LocalScale: {x: 0.76246464, y: 1.1512762, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 803082660403535861}
@@ -79,7 +79,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9a0a3520eb261d445bfeff8af1701457, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 3875281621101580878}
   - component: {fileID: 4950793201928361392}
   m_Layer: 11
-  m_Name: Sprite-sniper
+  m_Name: SniperTroop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -118,8 +118,8 @@ Transform:
   m_GameObject: {fileID: 8903225997466378284}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.132, y: -0.1001, z: 0}
-  m_LocalScale: {x: 1.132, y: 1.1001, z: 1}
+  m_LocalPosition: {x: 0.16785, y: -0.20643, z: 0}
+  m_LocalScale: {x: 1.50696, y: 1.4644936, z: 1.3312368}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2385631305882266055}
@@ -170,16 +170,16 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1405386763
+  m_SortingLayer: 1
   m_SortingOrder: 11
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: ec25eee6ebfdd564cb30ce50177153b1, type: 3}
+  m_Sprite: {fileID: -8462403987273366276, guid: 64f7080fa5d6ce144a778a26263b7342, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 2}
+  m_Size: {x: 1, y: 0.5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -196,5 +196,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: daa4a6e19bb786349b0598d1cbb47ae8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopMovement
-  moveSpeed: 2
+  moveSpeed: 3
   selectionRing: {fileID: 5558747637051916724}

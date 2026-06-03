@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f2325d6174522164c98e3ffc1b3a8c50
+guid: 64f7080fa5d6ce144a778a26263b7342
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 290360577917673349
-    second: AirForceSpawner_0
+      213: -8462403987273366276
+    second: Sniper-troop_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -46,9 +46,9 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: AirForceSpawner_0
+      name: Sniper-troop_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 18
-        width: 91
-        height: 57
+        x: 33
+        y: 3
+        width: 34
+        height: 87
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 58f5f8f3861970400800000000000000
-      internalID: 290360577917673349
+      spriteID: cf4c8b8c8608f8a80800000000000000
+      internalID: -8462403987273366276
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      AirForceSpawner_0: 290360577917673349
+      Sniper-troop_0: -8462403987273366276
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
