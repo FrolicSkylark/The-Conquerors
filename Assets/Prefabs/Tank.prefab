@@ -198,5 +198,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TroopMovement
   moveSpeed: 1.5
   selectionRing: {fileID: 6131994215828693}
+  timeToSpawn: 7
   invalidTiles: 20005700
   SteeringSpeed: 1

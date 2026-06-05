@@ -8,7 +8,7 @@ public class TroopController : MonoBehaviour
     public RectTransform selectionBoxUI; // Transparent box
 
     private Vector2 startMousePosition;
-    private List<TroopMovement> selectedTroops = new List<TroopMovement>();
+    private List<TroopLogic> selectedTroops = new List<TroopLogic>();
 
     [Header("BuildingsUI Script")]
     public BuildingsUI buildingsUI;
@@ -33,7 +33,7 @@ public class TroopController : MonoBehaviour
             selectionBoxUI.gameObject.SetActive(true);
 
             // Clear previous selection
-            foreach (TroopMovement troop in selectedTroops)
+            foreach (TroopLogic troop in selectedTroops)
             {
                 if (troop != null) troop.SetSelected(false);
             }
@@ -65,9 +65,9 @@ public class TroopController : MonoBehaviour
         Vector2 max = new Vector2(Mathf.Max(startMousePosition.x, endMousePosition.x), Mathf.Max(startMousePosition.y, endMousePosition.y));
         Rect selectionRect = new Rect(min.x, min.y, max.x - min.x, max.y - min.y);
 
-        TroopMovement[] allTroops = FindObjectsByType<TroopMovement>(FindObjectsSortMode.None);
+        TroopLogic[] allTroops = FindObjectsByType<TroopLogic>(FindObjectsSortMode.None);
 
-        foreach (TroopMovement troop in allTroops)
+        foreach (TroopLogic troop in allTroops)
         {
             Vector3 screenPos = Camera.main.WorldToScreenPoint(troop.transform.position);
 
@@ -91,7 +91,7 @@ public class TroopController : MonoBehaviour
         }
     }
 
-    private void SelectTroop(TroopMovement troop)
+    private void SelectTroop(TroopLogic troop)
     {
         troop.SetSelected(true);
         selectedTroops.Add(troop);
@@ -107,7 +107,7 @@ public class TroopController : MonoBehaviour
             Vector3 targetWorldPos = Camera.main.ScreenToWorldPoint(new Vector3(mouseScreenPos.x, mouseScreenPos.y, cameraDistance));
             targetWorldPos.z = 0;
 
-            foreach (TroopMovement troop in selectedTroops)
+            foreach (TroopLogic troop in selectedTroops)
             {
                 if (troop != null) troop.MoveTo(targetWorldPos);
             }

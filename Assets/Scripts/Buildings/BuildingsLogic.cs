@@ -5,18 +5,17 @@ using System;
 
 public class BuildingsLogic : MonoBehaviour
 {
+
     [Header("Placement Rules")]
     public List<char> invalidTiles = new List<char> { ' ', 'W' };
 
     [Header("Unit Production")]
     public List<GameObject> spawnableUnits;
 
-    [Tooltip("How many seconds does it take to train a unit?")]
-    public float timeToSpawn = 3f;
-
     private bool isSpawning = false;
     private float currentTimer = 0f;
     private int spawningUnitIndex = -1;
+    private float trainingTime = 0f;
 
     public static event Action<BuildingsLogic> OnBuildingSelected;
     public static event Action OnBuildingDeselected;
@@ -27,7 +26,7 @@ public class BuildingsLogic : MonoBehaviour
         {
             currentTimer += Time.deltaTime;
 
-            if (currentTimer >= timeToSpawn)
+            if (currentTimer >= trainingTime)
             {
                 FinishSpawningUnit();
             }
@@ -53,19 +52,22 @@ public class BuildingsLogic : MonoBehaviour
             Debug.Log("Already training a unit! Please wait.");
             return;
         }
+        GameObject prefabToSpawn = spawnableUnits[unitIndex];
+        TroopLogic stats = prefabToSpawn.GetComponent<TroopLogic>();
 
+        if (stats != null)
+        {
+            trainingTime = stats.timeToSpawn;
+        }
 
         spawningUnitIndex = unitIndex;
         currentTimer = 0f;
         isSpawning = true;
-
-        Debug.Log($"Training {spawnableUnits[unitIndex].name}...");
     }
 
     private void FinishSpawningUnit()
     {
         isSpawning = false;
-
         Vector3 spawnPosition = transform.position + new Vector3(0, -0.2f, 0);
         Instantiate(spawnableUnits[spawningUnitIndex], spawnPosition, Quaternion.identity);
         spawningUnitIndex = -1;

@@ -14,17 +14,17 @@ TagManager:
   - 
   - 
   - 
-  - 
   - Buildings
-  - Troops
+  - 
+  - Selection Ring
   - 
   - 
   - 
+  - Water Troops
   - 
+  - Ground Troops
   - 
-  - 
-  - 
-  - 
+  - Air Troops
   - 
   - 
   - 
@@ -41,8 +41,23 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Troop
+  - name: Building
     uniqueID: 2889580533
+    locked: 0
+  - name: Water
+    uniqueID: 475021847
+    locked: 0
+  - name: Ground
+    uniqueID: 2822576239
+    locked: 0
+  - name: Air
+    uniqueID: 3619228467
+    locked: 0
+  - name: New Layer 5
+    uniqueID: 3467490073
+    locked: 0
+  - name: New Layer 6
+    uniqueID: 4263369553
     locked: 0
   m_RenderingLayers:
   - Default

@@ -1,11 +1,14 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class TroopMovement : MonoBehaviour
+public class TroopLogic : MonoBehaviour
 {
     [Header("Settings")]
     public float moveSpeed = 5f;
     public GameObject selectionRing;
+
+    [Header("training time")]
+    public float timeToSpawn = 3f;
 
     private Pathfinder pathfinder;
     public List<char> invalidTiles = new List<char> { ' ', 'W' };
