@@ -117,6 +117,7 @@ public class BuildingsUI : MonoBehaviour
                     newButton.style.marginTop = 15;
                     newButton.style.marginBottom = 15;
                     newButton.style.position = Position.Relative;
+                    newButton.style.backgroundColor = new StyleColor(new Color(0f, 0f, 0f, 0f));
                 }
                 else
                 {
@@ -193,7 +194,7 @@ public class BuildingsUI : MonoBehaviour
         isDraggingBuilding = true;
         SetBuildingCollidersEnabled(currentBuilding, false);
 
-        SetBuildingSorting(currentBuilding, "Buildings", 10);
+        SetBuildingSorting(currentBuilding, "Buildings", 9);
 
         UpdateBuildingPosition();
     }

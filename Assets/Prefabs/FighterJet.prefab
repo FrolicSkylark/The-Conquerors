@@ -79,9 +79,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 11
+  m_SortingLayerID: -675738829
+  m_SortingLayer: 4
+  m_SortingOrder: 19
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 33d381814ac7dd94789fb0209bce627d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -108,7 +108,7 @@ MonoBehaviour:
   moveSpeed: 7
   selectionRing: {fileID: 8636858724457628213}
   invalidTiles: 2000
-  SteeringSpeed: 10
+  SteeringSpeed: 8
 --- !u!1 &8636858724457628213
 GameObject:
   m_ObjectHideFlags: 0
@@ -189,7 +189,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9a0a3520eb261d445bfeff8af1701457, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

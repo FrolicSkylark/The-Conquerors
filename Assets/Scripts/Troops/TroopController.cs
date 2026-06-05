@@ -11,12 +11,11 @@ public class TroopController : MonoBehaviour
     private List<TroopMovement> selectedTroops = new List<TroopMovement>();
 
     [Header("BuildingsUI Script")]
-    public BuildingsUI buildingsUI; // Reference to the BuildingsUI script to check if we're placing a building
+    public BuildingsUI buildingsUI;
 
     private void Update()
     {
         if (Mouse.current == null) return;
-
         if (buildingsUI.isDraggingBuilding == true)
         {
             return;

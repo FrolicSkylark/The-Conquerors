@@ -183,9 +183,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -1405386763
-  m_SortingLayer: 1
-  m_SortingOrder: 11
+  m_SortingLayerID: -1472391057
+  m_SortingLayer: 3
+  m_SortingOrder: 17
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8462403987273366276, guid: 64f7080fa5d6ce144a778a26263b7342, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -212,4 +212,4 @@ MonoBehaviour:
   moveSpeed: 3
   selectionRing: {fileID: 5558747637051916724}
   invalidTiles: 20005700
-  SteeringSpeed: 6
+  SteeringSpeed: 5
