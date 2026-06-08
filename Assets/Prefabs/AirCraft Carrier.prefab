@@ -154,4 +154,4 @@ MonoBehaviour:
   invalidTiles: 20004700
   spawnableUnits:
   - {fileID: 5561978611281646369, guid: 2901e50845bde5c45bb9b1bd81ca748e, type: 3}
-  timeToSpawn: 3
+  - {fileID: 1751576929467177418, guid: dc07eba63e1ef034995689375c92f560, type: 3}

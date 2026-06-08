@@ -16,12 +16,18 @@ public class BuildingsLogic : MonoBehaviour
     private float currentTimer = 0f;
     private int spawningUnitIndex = -1;
     private float trainingTime = 0f;
+    private Queue<int> trainingQueue = new Queue<int>();
 
     public static event Action<BuildingsLogic> OnBuildingSelected;
     public static event Action OnBuildingDeselected;
 
     private void Update()
     {
+        if (!isSpawning && trainingQueue.Count > 0)
+        {
+            BeginNextInQueue();
+        }
+
         if (isSpawning)
         {
             currentTimer += Time.deltaTime;
@@ -33,8 +39,35 @@ public class BuildingsLogic : MonoBehaviour
         }
     }
 
+    public void StartSpawningUnit(int unitIndex, int count)
+    {
+        if (unitIndex < 0 || unitIndex >= spawnableUnits.Count) return;
+
+        for (int i = 0; i < count; i++)
+        {
+            trainingQueue.Enqueue(unitIndex);
+        }
+    }
+
+    private void BeginNextInQueue()
+    {
+        int nextUnitIndex = trainingQueue.Dequeue();
+
+        GameObject prefabToSpawn = spawnableUnits[nextUnitIndex];
+        TroopLogic stats = prefabToSpawn.GetComponent<TroopLogic>();
+
+        if (stats != null)
+        {
+            trainingTime = stats.timeToSpawn;
+            spawningUnitIndex = nextUnitIndex;
+            currentTimer = 0f;
+            isSpawning = true;
+        }
+    }
+
     public void SelectBuilding()
     {
+        if (isSpawning) return;
         OnBuildingSelected?.Invoke(this);
     }
 
@@ -47,11 +80,7 @@ public class BuildingsLogic : MonoBehaviour
     {
         if (unitIndex < 0 || unitIndex >= spawnableUnits.Count) return;
 
-        if (isSpawning)
-        {
-            Debug.Log("Already training a unit! Please wait.");
-            return;
-        }
+        if (isSpawning) return;
         GameObject prefabToSpawn = spawnableUnits[unitIndex];
         TroopLogic stats = prefabToSpawn.GetComponent<TroopLogic>();
 

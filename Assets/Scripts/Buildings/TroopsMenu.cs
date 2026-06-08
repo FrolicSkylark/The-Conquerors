@@ -6,6 +6,8 @@ public class TroopsMenu : MonoBehaviour
     public UIDocument uiDocument;
     public Camera mainCamera;
     private VisualElement troopMenu;
+    private SliderInt slider;
+    private VisualElement menuWrapper;
     private BuildingsLogic SelectedBuilding;
 
     private void Awake()
@@ -22,16 +24,18 @@ public class TroopsMenu : MonoBehaviour
         {
             Debug.LogError("TroopsMenu: No UIDocument assigned!");
         }
-        troopMenu.style.display = DisplayStyle.None;
+        menuWrapper.style.display = DisplayStyle.None;
     }
 
     private void OnEnable()
     {
+        if (menuWrapper != null) menuWrapper.style.display = DisplayStyle.None;
+
         VisualElement root = uiDocument.rootVisualElement;
+        menuWrapper = root.Q<VisualElement>("MenuWrapper");
         troopMenu = root.Q<VisualElement>("TroopMenu");
-
-        if (troopMenu != null) troopMenu.style.display = DisplayStyle.None;
-
+        slider = root.Q<SliderInt>("Slider");
+        slider.showInputField = true;
         BuildingsLogic.OnBuildingSelected += ShowBuildingMenu;
         BuildingsLogic.OnBuildingDeselected += HideBuildingMenu;
     }
@@ -44,33 +48,33 @@ public class TroopsMenu : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (SelectedBuilding != null && troopMenu.style.display == DisplayStyle.Flex)
+        if (SelectedBuilding != null && menuWrapper.style.display == DisplayStyle.Flex)
         {
             Vector2 panelPosition = RuntimePanelUtils.CameraTransformWorldToPanel(
-                troopMenu.panel,
+                menuWrapper.panel,
                 SelectedBuilding.transform.position,
                 mainCamera
             );
-            float menuWidth = troopMenu.layout.width;
-            troopMenu.style.left = panelPosition.x - (menuWidth / 2f);
-            troopMenu.style.top = panelPosition.y - 130f;
+
+            float menuWidth = menuWrapper.layout.width;
+            menuWrapper.style.left = panelPosition.x - (menuWidth / 2f);
+            menuWrapper.style.top = panelPosition.y - 130f;
         }
     }
 
     private void ShowBuildingMenu(BuildingsLogic building)
     {
         SelectedBuilding = building;
-        troopMenu.style.display = DisplayStyle.Flex;
+        menuWrapper.style.display = DisplayStyle.Flex;
         troopMenu.Clear();
 
         for (int i = 0; i < building.spawnableUnits.Count; i++)
         {
             int unitIndex = i;
             GameObject troopPrefab = building.spawnableUnits[i];
-
             Button newButton = new Button();
-
             SpriteRenderer sr = troopPrefab.GetComponentInChildren<SpriteRenderer>();
+
             if (sr != null)
             {
                 newButton.style.backgroundImage = new StyleBackground(sr.sprite);
@@ -95,7 +99,8 @@ public class TroopsMenu : MonoBehaviour
 
             newButton.clicked += () =>
             {
-                SelectedBuilding.StartSpawningUnit(unitIndex);
+                int amountToSpawn = slider != null ? slider.value : 1;
+                SelectedBuilding.StartSpawningUnit(unitIndex, amountToSpawn);
                 HideBuildingMenu();
             };
 
@@ -106,6 +111,6 @@ public class TroopsMenu : MonoBehaviour
     private void HideBuildingMenu()
     {
         SelectedBuilding = null;
-        if (troopMenu != null) troopMenu.style.display = DisplayStyle.None;
+        if (menuWrapper != null) menuWrapper.style.display = DisplayStyle.None;
     }
 }
