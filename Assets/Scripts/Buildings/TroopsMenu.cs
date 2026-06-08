@@ -74,6 +74,12 @@ public class TroopsMenu : MonoBehaviour
             GameObject troopPrefab = building.spawnableUnits[i];
             Button newButton = new Button();
             SpriteRenderer sr = troopPrefab.GetComponentInChildren<SpriteRenderer>();
+            // Create a container for the button and cost label
+            VisualElement troopCell = new VisualElement();
+            troopCell.style.flexDirection = FlexDirection.Column;
+            troopCell.style.alignItems = Align.Center;
+            troopCell.style.marginRight = 5;
+            troopCell.style.marginBottom = 5;
 
             if (sr != null)
             {
@@ -104,7 +110,19 @@ public class TroopsMenu : MonoBehaviour
                 HideBuildingMenu();
             };
 
-            troopMenu.Add(newButton);
+            //Show troop cost below the button
+            int cost = 0;
+            TroopLogic logic = troopPrefab.GetComponent<TroopLogic>();
+            if (logic != null) cost = logic.cost;
+            Label costLabel = new Label();
+            costLabel.text = cost.ToString();
+            costLabel.style.color = new StyleColor(Color.white);
+            costLabel.style.fontSize = 16;
+            costLabel.style.marginTop = 2;
+
+            troopCell.Add(newButton);
+            troopCell.Add(costLabel);
+            troopMenu.Add(troopCell);
         }
     }
 

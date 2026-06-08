@@ -106,6 +106,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopLogic
   moveSpeed: 3
+  cost: 300
+  health: 100
+  attackDamage: 10
   selectionRing: {fileID: 4637371582541467604}
   timeToSpawn: 3
   invalidTiles: 2000

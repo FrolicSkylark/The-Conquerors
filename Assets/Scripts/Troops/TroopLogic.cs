@@ -3,8 +3,13 @@ using System.Collections.Generic;
 
 public class TroopLogic : MonoBehaviour
 {
-    [Header("Settings")]
+    [Header("Stats")]
     public float moveSpeed = 5f;
+    public int cost = 50;
+    public float health = 100f;
+    public float attackDamage = 10f;
+
+    [Header("Other sprites")]
     public GameObject selectionRing;
 
     [Header("training time")]
