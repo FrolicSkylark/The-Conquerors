@@ -218,6 +218,8 @@ MonoBehaviour:
     prefab: {fileID: 4086395943892294287, guid: 0f9824e3ca8785c44a932022bc8746fa, type: 3}
   - name: Factory
     prefab: {fileID: 147648957064710580, guid: ce85e673341a20c469b3af7d850948f5, type: 3}
+  - name: Naval Dock
+    prefab: {fileID: 8826953487303454478, guid: 195c79a03e57f7d43a807e59c5d8d0b3, type: 3}
   mainCamera: {fileID: 519420031}
   mapGenerator: {fileID: 1848279524}
   isDraggingBuilding: 0
@@ -900,7 +902,7 @@ MonoBehaviour:
     cornerSprite: {fileID: 21300000, guid: 44ba4d3b2c596d64898220868c858b27, type: 3}
     invertedCornerSprite: {fileID: 21300000, guid: 3cb787f4b35d989499c934f749c141d5, type: 3}
   - symbol: 46
-    sprite: {fileID: -5170452775693544624, guid: 4af96ec664792d94f9bdba633bfb07fd, type: 3}
+    sprite: {fileID: -8881664013382607373, guid: b8d5050e0de30d043b19f37500c03a8f, type: 3}
     edgeSprite: {fileID: -8881664013382607373, guid: b8d5050e0de30d043b19f37500c03a8f, type: 3}
     cornerSprite: {fileID: -8881664013382607373, guid: b8d5050e0de30d043b19f37500c03a8f, type: 3}
     invertedCornerSprite: {fileID: -8881664013382607373, guid: b8d5050e0de30d043b19f37500c03a8f, type: 3}
