@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using UnityEngine;
+using TheConquerors.Client.Data.Excel;
 
 namespace TheConquerors.Client.Data
 {
-    public class ResourceLoader
+    public class ResourceLoader : MonoBehaviour
     {
         private readonly JsonSerializerSettings jsonSettings;
 
@@ -19,13 +21,13 @@ namespace TheConquerors.Client.Data
 
             jsonSettings.Converters.Add(new StringEnumConverter());
 
-            loadFromFile("TheConquerors.Data/BuildingExcelConfigData.json", GameData.buildingDataMap, x => x.id);
-            loadFromFile("TheConquerors.Data/ProjectileExcelConfigData.json", GameData.projectileDataMap, x => x.id);
-            loadFromFile("TheConquerors.Data/TroopExcelConfigData.json", GameData.troopDataMap, x => x.id);
-            loadFromFile("TheConquerors.Data/AreaExcelConfigData.json", GameData.areaDataMap, x => x.id);
+            loadFromFile("Assets\\Resources\\Data\\BuildingExcelConfigData.json", GameData.buildingDataMap, x => x.id);
+            loadFromFile("Assets\\Resources\\Data\\ProjectileExcelConfigData.json", GameData.projectileDataMap, x => x.id);
+            loadFromFile("Assets\\Resources\\Data\\TroopExcelConfigData.json", GameData.troopDataMap, x => x.id);
+            loadFromFile("Assets\\Resources\\Data\\AreaExcelConfigData.json", GameData.areaDataMap, x => x.id);
         }
 
-        public void loadFromFile<T>(string filePath, Dictionary<int, T> targetMap, Func<T, int> keySelector)
+        public void loadFromFile<T>(string filePath, Dictionary<int, T> targetMap, Func<T, int> keySelector) where T : BaseExcel
         {
             if (!File.Exists(filePath))
                 throw new FileNotFoundException($"Config file not found: {filePath}");

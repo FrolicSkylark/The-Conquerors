@@ -11,9 +11,6 @@ public class CameraController : MonoBehaviour
     public float minZoom = 2f;
     public float maxZoom = 20f;
 
-    [Header("Map Boundaries")]
-    public MapGenerator mapGenerator;
-
     private Camera cam;
 
     private void Awake()
@@ -55,13 +52,13 @@ public class CameraController : MonoBehaviour
 
     private void HandleClamping()
     {
-        if (mapGenerator == null || mapGenerator.MapWorldWidth <= 0) return;
+        if (MapController.MapWorldWidth <= 0) return;
         float minX = 0f;
-        float maxX = (mapGenerator.MapWorldWidth - 1) * mapGenerator.tileSize;
-        float minY = (1 - mapGenerator.MapWorldHeight) * mapGenerator.tileSize;
+        float maxX = (MapController.MapWorldWidth - 1) * ClientGameConstants.TILE_SIZE;
+        float minY = (1 - MapController.MapWorldHeight) * ClientGameConstants.TILE_SIZE;
         float maxY = 0f;
-        if (maxX < minX) maxX = minX = mapGenerator.MapWorldWidth / 2f;
-        if (maxY < minY) maxY = minY = -mapGenerator.MapWorldHeight / 2f;
+        if (maxX < minX) maxX = minX = MapController.MapWorldWidth / 2f;
+        if (maxY < minY) maxY = minY = -MapController.MapWorldHeight / 2f;
         float clampedX = Mathf.Clamp(transform.position.x, minX, maxX);
         float clampedY = Mathf.Clamp(transform.position.y, minY, maxY);
         transform.position = new Vector3(clampedX, clampedY, transform.position.z);

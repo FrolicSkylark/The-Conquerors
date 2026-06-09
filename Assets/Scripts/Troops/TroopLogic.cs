@@ -16,7 +16,6 @@ public class TroopLogic : MonoBehaviour
     public float timeToSpawn = 3f;
 
     private Pathfinder pathfinder;
-    public List<char> invalidTiles = new List<char> { '.', 'W' };
     private bool isSelected = false;
     private bool isMoving = false;
     public float SteeringSpeed = 8f;
@@ -39,7 +38,7 @@ public class TroopLogic : MonoBehaviour
     {
         if (pathfinder == null) return;
 
-        currentPath = pathfinder.FindPath(transform.position, target, invalidTiles);
+        currentPath = pathfinder.FindPath(transform.position, target, ClientGameConstants.INVALID_TILES);
 
         if (currentPath != null && currentPath.Count > 0)
         {

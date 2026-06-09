@@ -1,31 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MapGenerator : MonoBehaviour
+public class MapController : MonoBehaviour
 {
-    [System.Serializable]
-    public class TileMapping
-    {
-        public char symbol;
-        public Sprite sprite;
-        public Sprite edgeSprite;
-        public Sprite cornerSprite;
-        public Sprite invertedCornerSprite;
-    }
-
     [Header("Map File")]
-    public string mapFileName = "Maps/map1";
+    public static string mapFileName = "Maps/map3";
 
     [Header("Tile Settings")]
-    public float tileSize = 1f;
+    public static float MapWorldWidth;
+    public static float MapWorldHeight;
+    private static char[,] mapGrid;
 
-    public List<TileMapping> tileMappings;
-    private Dictionary<char, TileMapping> tileMappingDict;
-    public float MapWorldWidth;
-    public float MapWorldHeight;
-    private char[,] mapGrid;
-
-    public char GetTile(int x, int y)
+    public static char GetTile(int x, int y)
     {
         if (x < 0 || x >= MapWorldWidth || y < 0 || y >= MapWorldHeight)
         {
@@ -37,28 +23,10 @@ public class MapGenerator : MonoBehaviour
 
     void Start()
     {
-        BuildDictionary();
         GenerateMap();
     }
 
-    void BuildDictionary()
-    {
-        tileMappingDict = new Dictionary<char, TileMapping>();
-
-        foreach (var mapping in tileMappings)
-        {
-            if (!tileMappingDict.ContainsKey(mapping.symbol))
-            {
-                tileMappingDict.Add(mapping.symbol, mapping);
-            }
-            else
-            {
-                Debug.LogWarning($"Duplicate tile mapping for symbol: {mapping.symbol}");
-            }
-        }
-    }
-
-    bool CheckNeighbor(string[] map, int x, int y, char tile)
+    static bool CheckNeighbor(string[] map, int x, int y, char tile)
     {
         if (y < 0 || y >= map.Length)
         {
@@ -85,16 +53,16 @@ public class MapGenerator : MonoBehaviour
         sr.sortingOrder = sortingOrder;
 
         Vector2 size = sprite.bounds.size;
-        obj.transform.localScale = new Vector3(tileSize / size.x, tileSize / size.y, 1f);
+        obj.transform.localScale = new Vector3(ClientGameConstants.TILE_SIZE / size.x, ClientGameConstants.TILE_SIZE / size.y, 1f);
     }
 
     void SpawnEdgesAndCorners(
-        char tileChar,
-        int x,
-        int y,
-        string[] lines,
-        Vector3 position,
-        TileMapping mapping
+       char tileChar,
+       int x,
+       int y,
+       string[] lines,
+       Vector3 position,
+       TileMapping mapping
     )
     {
         bool right = CheckNeighbor(lines, x + 1, y, tileChar);
@@ -107,22 +75,25 @@ public class MapGenerator : MonoBehaviour
         bool upLeft = CheckNeighbor(lines, x - 1, y - 1, tileChar);
 
         // Side edges
-        if (up) SpawnOverlaySprite(mapping.edgeSprite, $"Edge_Up_{x}_{y}", position, 0f, 1);
-        if (right) SpawnOverlaySprite(mapping.edgeSprite, $"Edge_Right_{x}_{y}", position, -90f, 1);
-        if (down) SpawnOverlaySprite(mapping.edgeSprite, $"Edge_Down_{x}_{y}", position, 180f, 1);
-        if (left) SpawnOverlaySprite(mapping.edgeSprite, $"Edge_Left_{x}_{y}", position, 90f, 1);
+        Sprite edgeSprite = Resources.Load<Sprite>(mapping.edgeSprite);
+        if (up) SpawnOverlaySprite(edgeSprite, $"Edge_Up_{x}_{y}", position, 0f, 1);
+        if (right) SpawnOverlaySprite(edgeSprite, $"Edge_Right_{x}_{y}", position, -90f, 1);
+        if (down) SpawnOverlaySprite(edgeSprite, $"Edge_Down_{x}_{y}", position, 180f, 1);
+        if (left) SpawnOverlaySprite(edgeSprite, $"Edge_Left_{x}_{y}", position, 90f, 1);
 
         // Corners
-        if (up && right) SpawnOverlaySprite(mapping.cornerSprite, $"Corner_UpRight_{x}_{y}", position, -90f, 2);
-        if (right && down) SpawnOverlaySprite(mapping.cornerSprite, $"Corner_RightDown_{x}_{y}", position, 180f, 2);
-        if (down && left) SpawnOverlaySprite(mapping.cornerSprite, $"Corner_DownLeft_{x}_{y}", position, 90f, 2);
-        if (left && up) SpawnOverlaySprite(mapping.cornerSprite, $"Corner_LeftUp_{x}_{y}", position, 0f, 2);
+        Sprite cornerSprite = Resources.Load<Sprite>(mapping.cornerSprite);
+        if (up && right) SpawnOverlaySprite(cornerSprite, $"Corner_UpRight_{x}_{y}", position, -90f, 2);
+        if (right && down) SpawnOverlaySprite(cornerSprite, $"Corner_RightDown_{x}_{y}", position, 180f, 2);
+        if (down && left) SpawnOverlaySprite(cornerSprite, $"Corner_DownLeft_{x}_{y}", position, 90f, 2);
+        if (left && up) SpawnOverlaySprite(cornerSprite, $"Corner_LeftUp_{x}_{y}", position, 0f, 2);
 
         // Inverted corners
-        if (!up && !right && upRight) SpawnOverlaySprite(mapping.invertedCornerSprite, $"InvertedCorner_UpRight_{x}_{y}", position, -90f, 3);
-        if (!right && !down && downRight) SpawnOverlaySprite(mapping.invertedCornerSprite, $"InvertedCorner_RightDown_{x}_{y}", position, 180f, 3);
-        if (!down && !left && downLeft) SpawnOverlaySprite(mapping.invertedCornerSprite, $"InvertedCorner_DownLeft_{x}_{y}", position, 90f, 3);
-        if (!left && !up && upLeft) SpawnOverlaySprite(mapping.invertedCornerSprite, $"InvertedCorner_LeftUp_{x}_{y}", position, 0f, 3);
+        Sprite invertedCornerSprite = Resources.Load<Sprite>(mapping.invertedCornerSprite);
+        if (!up && !right && upRight) SpawnOverlaySprite(invertedCornerSprite, $"InvertedCorner_UpRight_{x}_{y}", position, -90f, 3);
+        if (!right && !down && downRight) SpawnOverlaySprite(invertedCornerSprite, $"InvertedCorner_RightDown_{x}_{y}", position, 180f, 3);
+        if (!down && !left && downLeft) SpawnOverlaySprite(invertedCornerSprite, $"InvertedCorner_DownLeft_{x}_{y}", position, 90f, 3);
+        if (!left && !up && upLeft) SpawnOverlaySprite(invertedCornerSprite, $"InvertedCorner_LeftUp_{x}_{y}", position, 0f, 3);
     }
 
     void GenerateMap()
@@ -158,19 +129,19 @@ public class MapGenerator : MonoBehaviour
                 char tileChar = line[x];
                 mapGrid[x, y] = tileChar;
 
-                if (tileMappingDict.TryGetValue(tileChar, out TileMapping mapping))
+                if (ClientGameConstants.TILE_MAPPING_MAP.TryGetValue(tileChar, out TileMapping mapping))
                 {
-                    Sprite sprite = mapping.sprite;
-                    Vector3 position = new Vector3(x * tileSize, -y * tileSize, 0);
+                    Sprite sprite = Resources.Load<Sprite>(mapping.sprite);
+                    Vector3 position = new Vector3(x * ClientGameConstants.TILE_SIZE, -y * ClientGameConstants.TILE_SIZE, 0);
                     GameObject tile = new GameObject($"Tile_{tileChar}_{x}_{y}");
                     tile.transform.SetParent(transform);
-                    tile.transform.position = new Vector3(x * tileSize, -y * tileSize, 0f);
+                    tile.transform.position = new Vector3(x * ClientGameConstants.TILE_SIZE, -y * ClientGameConstants.TILE_SIZE, 0f);
 
                     SpriteRenderer sr = tile.AddComponent<SpriteRenderer>();
                     sr.sprite = sprite;
 
                     Vector2 size = sr.sprite.bounds.size;
-                    tile.transform.localScale = new Vector3(tileSize / size.x, tileSize / size.y, tileSize);
+                    tile.transform.localScale = new Vector3(ClientGameConstants.TILE_SIZE / size.x, ClientGameConstants.TILE_SIZE / size.y, ClientGameConstants.TILE_SIZE);
                     SpawnEdgesAndCorners(tileChar, x, y, lines, position, mapping);
                 }
                 else

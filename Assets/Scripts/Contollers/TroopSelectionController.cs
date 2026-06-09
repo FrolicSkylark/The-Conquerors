@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
-public class TroopController : MonoBehaviour
+public class TroopSelectionController : MonoBehaviour
 {
     [Header("UI References")]
     public RectTransform selectionBoxUI; // Transparent box
@@ -10,16 +10,10 @@ public class TroopController : MonoBehaviour
     private Vector2 startMousePosition;
     private List<TroopLogic> selectedTroops = new List<TroopLogic>();
 
-    [Header("BuildingsUI Script")]
-    public BuildingsUI buildingsUI;
-
     private void Update()
     {
         if (Mouse.current == null) return;
-        if (buildingsUI.isDraggingBuilding == true)
-        {
-            return;
-        }
+        if (BuildingController.isDraggingBuilding == true) return;
 
         HandleSelection();
         HandleMovementCommand();

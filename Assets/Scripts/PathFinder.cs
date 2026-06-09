@@ -3,20 +3,17 @@ using UnityEngine;
 
 public class Pathfinder : MonoBehaviour
 {
-    private MapGenerator mapGen;
-
     private void Awake()
     {
-        mapGen = GetComponent<MapGenerator>();
     }
 
     public List<Vector3> FindPath(Vector3 startWorldPos, Vector3 targetWorldPos, List<char> invalidTiles)
     {
         // Convert World Coordinates to Array Indexes
-        int startX = Mathf.RoundToInt(startWorldPos.x / mapGen.tileSize);
-        int startY = Mathf.RoundToInt(Mathf.Abs(startWorldPos.y) / mapGen.tileSize);
-        int targetX = Mathf.RoundToInt(targetWorldPos.x / mapGen.tileSize);
-        int targetY = Mathf.RoundToInt(Mathf.Abs(targetWorldPos.y) / mapGen.tileSize);
+        int startX = Mathf.RoundToInt(startWorldPos.x / ClientGameConstants.TILE_SIZE);
+        int startY = Mathf.RoundToInt(Mathf.Abs(startWorldPos.y) / ClientGameConstants.TILE_SIZE);
+        int targetX = Mathf.RoundToInt(targetWorldPos.x / ClientGameConstants.TILE_SIZE);
+        int targetY = Mathf.RoundToInt(Mathf.Abs(targetWorldPos.y) / ClientGameConstants.TILE_SIZE);
 
         if (!IsWalkable(targetX, targetY, invalidTiles)) return null;
 
@@ -80,8 +77,8 @@ public class Pathfinder : MonoBehaviour
 
         while (currentNode != startNode)
         {
-            float worldX = currentNode.x * mapGen.tileSize;
-            float worldY = -currentNode.y * mapGen.tileSize;
+            float worldX = currentNode.x * ClientGameConstants.TILE_SIZE;
+            float worldY = -currentNode.y * ClientGameConstants.TILE_SIZE;
             path.Add(new Vector3(worldX, worldY, 0));
 
             currentNode = currentNode.cameFrom;
@@ -111,9 +108,9 @@ public class Pathfinder : MonoBehaviour
 
     private bool IsWalkable(int x, int y, List<char> invalidTiles)
     {
-        if (x < 0 || x >= mapGen.MapWorldWidth || y < 0 || y >= mapGen.MapWorldHeight) return false;
+        if (x < 0 || x >= MapController.MapWorldWidth || y < 0 || y >= MapController.MapWorldHeight) return false;
 
-        char tile = mapGen.GetTile(x, y);
+        char tile = MapController.GetTile(x, y);
         return !invalidTiles.Contains(tile);
     }
 }

@@ -2,13 +2,13 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 
-public class Click : MonoBehaviour
+public class ClickBuilding : MonoBehaviour
 {
     private Camera mainCamera;
 
     private void Start()
     {
-        mainCamera = Camera.main;
+        if (mainCamera == null) mainCamera = Camera.main;
     }
 
     private void Update()

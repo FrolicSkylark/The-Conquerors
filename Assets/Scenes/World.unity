@@ -175,6 +175,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8217787522089954496, guid: a87a3cd2ad094264ea5fba46d2ebd660, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -211,21 +215,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildingsUI
   uiDocument: {fileID: 1887381401}
   buildingButtonContainer: BuildingButtons
-  buildings:
-  - name: Barracks
-    prefab: {fileID: 3542986375273646633, guid: b02283b91bc5a694b9508023888c3bb1, type: 3}
-  - name: AirForce
-    prefab: {fileID: 4086395943892294287, guid: 0f9824e3ca8785c44a932022bc8746fa, type: 3}
-  - name: Factory
-    prefab: {fileID: 147648957064710580, guid: ce85e673341a20c469b3af7d850948f5, type: 3}
-  - name: Naval Dock
-    prefab: {fileID: 8826953487303454478, guid: 195c79a03e57f7d43a807e59c5d8d0b3, type: 3}
-  mainCamera: {fileID: 519420031}
-  mapGenerator: {fileID: 1848279524}
-  isDraggingBuilding: 0
-  invalidTiles: 20005700
-  ClosedOffset: {x: 0, y: 0}
-  OpenOffset: {x: 0, y: -550}
 --- !u!4 &89223924
 Transform:
   m_ObjectHideFlags: 0
@@ -293,6 +282,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1908211108579264748, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3012886710693578360, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.768
@@ -337,10 +330,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: BaseUI
       objectReference: {fileID: 0}
+    - target: {fileID: 6551469162807881935, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6551469162807881935, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1887381403}
   m_SourcePrefab: {fileID: 100100000, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
 --- !u!1 &385267067
 GameObject:
@@ -577,8 +577,7 @@ MonoBehaviour:
   panSpeed: 10
   zoomSpeed: 200
   minZoom: 2
-  maxZoom: 6
-  mapGenerator: {fileID: 1848279524}
+  maxZoom: 8
 --- !u!114 &519420034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -592,7 +591,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopController
   selectionBoxUI: {fileID: 1006328284}
-  buildingsUI: {fileID: 89223923}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -721,6 +719,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &909307611 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6551469162807881935, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
+  m_PrefabInstance: {fileID: 359236106}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1006328283
 GameObject:
   m_ObjectHideFlags: 0
@@ -864,6 +867,7 @@ GameObject:
   - component: {fileID: 1848279525}
   - component: {fileID: 1848279524}
   - component: {fileID: 1848279526}
+  - component: {fileID: 1848279527}
   m_Layer: 0
   m_Name: Init
   m_TagString: Untagged
@@ -883,31 +887,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ea13395434aeae478c9b982d1dc57d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapGenerator
-  mapFileName: Maps/map2
-  tileSize: 2
-  tileMappings:
-  - symbol: 71
-    sprite: {fileID: -3023766824798548878, guid: c0a07aa2fa632c04d8e39690ed69e1a4, type: 3}
-    edgeSprite: {fileID: 21300000, guid: 69eaec6e0251e0a47977a7ad335f68ae, type: 3}
-    cornerSprite: {fileID: 21300000, guid: 3ea5d3f673a4a9947bb053b5cfb07392, type: 3}
-    invertedCornerSprite: {fileID: 21300000, guid: 22e0d71fa31d175498c56dca5c8d452d, type: 3}
-  - symbol: 83
-    sprite: {fileID: -8010440586615673751, guid: 5a1043b923922f0419fa4b3b47b73c64, type: 3}
-    edgeSprite: {fileID: 21300000, guid: 3147978e7eaf69147aa70e68e9c11959, type: 3}
-    cornerSprite: {fileID: 21300000, guid: d10ca733a77897443a9b0e3eb56ba783, type: 3}
-    invertedCornerSprite: {fileID: 21300000, guid: 3d2d42985b61a37439085a2518e9ddca, type: 3}
-  - symbol: 87
-    sprite: {fileID: 6830443256219181058, guid: 5ff00d46aa9603b44ae4c28758b68094, type: 3}
-    edgeSprite: {fileID: 21300000, guid: f724424f1f3ce64429836cf0f14152ea, type: 3}
-    cornerSprite: {fileID: 21300000, guid: 44ba4d3b2c596d64898220868c858b27, type: 3}
-    invertedCornerSprite: {fileID: 21300000, guid: 3cb787f4b35d989499c934f749c141d5, type: 3}
-  - symbol: 46
-    sprite: {fileID: -8881664013382607373, guid: b8d5050e0de30d043b19f37500c03a8f, type: 3}
-    edgeSprite: {fileID: -8881664013382607373, guid: b8d5050e0de30d043b19f37500c03a8f, type: 3}
-    cornerSprite: {fileID: -8881664013382607373, guid: b8d5050e0de30d043b19f37500c03a8f, type: 3}
-    invertedCornerSprite: {fileID: -8881664013382607373, guid: b8d5050e0de30d043b19f37500c03a8f, type: 3}
-  MapWorldWidth: 0
-  MapWorldHeight: 0
 --- !u!4 &1848279525
 Transform:
   m_ObjectHideFlags: 0
@@ -935,17 +914,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec9db3ee9fd978a4fa4859f22795c05b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pathfinder
+--- !u!114 &1848279527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1848279523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e60deed666a38604fb5fc2dd561f81e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheConquerors.Client.Data.ResourceLoader
 --- !u!114 &1887381401 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1908211108579264748, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
   m_PrefabInstance: {fileID: 359236106}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 909307611}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+--- !u!114 &1887381403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909307611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f8e9fc3c18f5e340bfba67698f72eab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingController
 --- !u!1 &1887383848
 GameObject:
   m_ObjectHideFlags: 0
