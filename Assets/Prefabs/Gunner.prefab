@@ -210,7 +210,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopMovement
   moveSpeed: 4
+  cost: 50
+  health: 100
+  attackDamage: 10
   selectionRing: {fileID: 2269285707128038134}
   timeToSpawn: 2
-  invalidTiles: 20005700
+  invalidTiles: 2e005700
   SteeringSpeed: 6

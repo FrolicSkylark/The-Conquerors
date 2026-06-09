@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1673ed923cc44a94f8452d2181bfc599, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopSpawner
-  invalidTiles: 20004700
+  invalidTiles: 2e0047005300
   spawnableUnits:
   - {fileID: 5561978611281646369, guid: 2901e50845bde5c45bb9b1bd81ca748e, type: 3}
   - {fileID: 1751576929467177418, guid: dc07eba63e1ef034995689375c92f560, type: 3}

@@ -7,10 +7,12 @@ public class BuildingsLogic : MonoBehaviour
 {
 
     [Header("Placement Rules")]
-    public List<char> invalidTiles = new List<char> { ' ', 'W' };
+    public List<char> invalidTiles = new List<char> { '.', 'W' };
 
     [Header("Unit Production")]
     public List<GameObject> spawnableUnits;
+    public float spawnOffsetY = -0.2f;
+    public float spawnOffsetX = 0f;
 
     private bool isSpawning = false;
     private float currentTimer = 0f;
@@ -97,7 +99,7 @@ public class BuildingsLogic : MonoBehaviour
     private void FinishSpawningUnit()
     {
         isSpawning = false;
-        Vector3 spawnPosition = transform.position + new Vector3(0, -0.2f, 0);
+        Vector3 spawnPosition = transform.position + new Vector3(spawnOffsetX, spawnOffsetY, 0);
         Instantiate(spawnableUnits[spawningUnitIndex], spawnPosition, Quaternion.identity);
         spawningUnitIndex = -1;
     }

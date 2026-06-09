@@ -111,7 +111,7 @@ MonoBehaviour:
   attackDamage: 10
   selectionRing: {fileID: 4637371582541467604}
   timeToSpawn: 3
-  invalidTiles: 2000
+  invalidTiles: 2e00
   SteeringSpeed: 0.5
 --- !u!1 &4637371582541467604
 GameObject:

@@ -16,7 +16,7 @@ public class TroopLogic : MonoBehaviour
     public float timeToSpawn = 3f;
 
     private Pathfinder pathfinder;
-    public List<char> invalidTiles = new List<char> { ' ', 'W' };
+    public List<char> invalidTiles = new List<char> { '.', 'W' };
     private bool isSelected = false;
     private bool isMoving = false;
     public float SteeringSpeed = 8f;

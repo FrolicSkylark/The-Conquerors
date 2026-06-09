@@ -183,8 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1673ed923cc44a94f8452d2181bfc599, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopSpawner
-  invalidTiles: 20005700
+  invalidTiles: 2e005700
   spawnableUnits:
   - {fileID: 8903225997466378284, guid: 1bfae4e1ca49fc94699fc0a55d58ef47, type: 3}
   - {fileID: 4059954006493229158, guid: 69049a522854acf4d968d678918a0bea, type: 3}
-  timeToSpawn: 3
