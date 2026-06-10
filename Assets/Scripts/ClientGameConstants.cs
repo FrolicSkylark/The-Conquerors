@@ -6,7 +6,7 @@ using System;
 public class ClientGameConstants
 {
     public static readonly List<char> INVALID_TILES = new List<char> { '.', 'W' };
-    public static readonly int TILE_SIZE = 2;
+    public static readonly int TILE_SIZE = 1;
 
     public static readonly float SPAWN_RADIUS = TILE_SIZE * 0.5f;
 
