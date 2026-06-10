@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TheConquerors.Client.Data;
 
 public class TroopsMenu : MonoBehaviour
 {
@@ -65,10 +66,10 @@ public class TroopsMenu : MonoBehaviour
         menuWrapper.style.display = DisplayStyle.Flex;
         troopMenu.Clear();
 
-        for (int i = 0; i < building.spawnableUnits.Count; i++)
+        for (int i = 0; i < building.size; i++)
         {
             int unitIndex = i;
-            GameObject troopPrefab = building.spawnableUnits[i];
+            GameObject troopPrefab = Resources.Load<GameObject>(GameData.troopDataMap[building.spawnableUnitsID[unitIndex]].prefabPath);
             Button newButton = new Button();
             SpriteRenderer sr = troopPrefab.GetComponentInChildren<SpriteRenderer>();
             // Create a container for the button and cost label
@@ -108,9 +109,7 @@ public class TroopsMenu : MonoBehaviour
             };
 
             //Show troop cost below the button
-            int cost = 0;
-            TroopLogic logic = troopPrefab.GetComponent<TroopLogic>();
-            if (logic != null) cost = logic.cost;
+            float cost = GameData.troopDataMap[SelectedBuilding.spawnableUnitsID[unitIndex]].cost;
             Label costLabel = new Label();
             costLabel.text = cost.ToString();
             costLabel.style.color = new StyleColor(Color.white);

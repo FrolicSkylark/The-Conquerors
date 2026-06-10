@@ -152,9 +152,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1673ed923cc44a94f8452d2181bfc599, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopSpawner
-  invalidTiles: 2e005700
-  spawnableUnits:
-  - {fileID: 8399645471796387647, guid: 1179e09bca8e1f94b896b08af7a9a143, type: 3}
+  buildingId: 1003
+  spawnableUnitsID: 
+  size: 0
 --- !u!1 &1642627195075146457
 GameObject:
   m_ObjectHideFlags: 0

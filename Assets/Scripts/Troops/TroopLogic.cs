@@ -1,24 +1,18 @@
 using UnityEngine;
 using System.Collections.Generic;
+using TheConquerors.Client.Data;
 
 public class TroopLogic : MonoBehaviour
 {
-    [Header("Stats")]
-    public float moveSpeed = 5f;
-    public int cost = 50;
-    public float health = 100f;
-    public float attackDamage = 10f;
+    [Header("Troop ID")]
+    [SerializeField] public int id = 100001;
 
     [Header("Other sprites")]
     public GameObject selectionRing;
 
-    [Header("training time")]
-    public float timeToSpawn = 3f;
-
     private Pathfinder pathfinder;
     private bool isSelected = false;
     private bool isMoving = false;
-    public float SteeringSpeed = 8f;
     private List<Vector3> currentPath;
     private int pathIndex = 0;
 
@@ -58,7 +52,7 @@ public class TroopLogic : MonoBehaviour
         {
             Vector3 currentWaypoint = currentPath[pathIndex];
             RotateTowards(currentWaypoint);
-            transform.position = Vector3.MoveTowards(transform.position, currentWaypoint, moveSpeed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, currentWaypoint, GameData.troopDataMap[id].speed * Time.deltaTime);
 
             if (Vector3.Distance(transform.position, currentWaypoint) < 0.1f)
             {
@@ -79,6 +73,6 @@ public class TroopLogic : MonoBehaviour
         if (direction.sqrMagnitude < 0.001f) return;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
         Quaternion targetRotation = Quaternion.AngleAxis(angle, Vector3.forward);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * SteeringSpeed);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * GameData.troopDataMap[id].steeringSpeed);
     }
 }

@@ -105,11 +105,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1673ed923cc44a94f8452d2181bfc599, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingsLogic
-  invalidTiles: 2e0047005300
-  spawnableUnits:
-  - {fileID: 4055255690375049396, guid: 880a78833f18d9242b4e164ff150b4c7, type: 3}
-  spawnOffsetY: 0
-  spawnOffsetX: 1
+  buildingId: 1005
+  spawnableUnitsID: 
+  size: 0
 --- !u!61 &8885873798781563826
 BoxCollider2D:
   m_ObjectHideFlags: 0

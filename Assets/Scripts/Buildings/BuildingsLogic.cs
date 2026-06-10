@@ -1,21 +1,36 @@
 using UnityEngine;
-//using System.Collections;
 using System.Collections.Generic;
 using System;
+using TheConquerors.Client.Data;
 
 public class BuildingsLogic : MonoBehaviour
 {
-    [Header("Unit Production")]
-    public List<GameObject> spawnableUnits;
+    [Header("ID")]
+    [SerializeField] public int buildingId = 1001;
 
+    public List<int> spawnableUnitsID = new List<int>();
+    public int size;
     private bool isSpawning = false;
     private float currentTimer = 0f;
-    private int spawningUnitIndex = -1;
     private float trainingTime = 0f;
     private Queue<int> trainingQueue = new Queue<int>();
+    private int spawnID = -1;
 
     public static event Action<BuildingsLogic> OnBuildingSelected;
     public static event Action OnBuildingDeselected;
+
+    private void Awake()
+    {
+        if (GameData.buildingDataMap.ContainsKey(buildingId))
+        {
+            spawnableUnitsID = GameData.buildingDataMap[buildingId].spawnables;
+            size = spawnableUnitsID.Count;
+        }
+        else
+        {
+            Debug.LogError($"Building ID {buildingId} not found in GameData!");
+        }
+    }
 
     private void Update()
     {
@@ -28,7 +43,7 @@ public class BuildingsLogic : MonoBehaviour
 
     public void StartSpawningUnit(int unitIndex, int count)
     {
-        if (unitIndex < 0 || unitIndex >= spawnableUnits.Count) return;
+        if (unitIndex < 0 || unitIndex >= size) return;
         for (int i = 0; i < count; i++) trainingQueue.Enqueue(unitIndex);
         BeginNextInQueue();
     }
@@ -37,28 +52,22 @@ public class BuildingsLogic : MonoBehaviour
     {
         if (trainingQueue.Count == 0) return;
 
-        int nextUnitIndex = trainingQueue.Dequeue();
-        GameObject prefabToSpawn = spawnableUnits[nextUnitIndex];
-        TroopLogic stats = prefabToSpawn.GetComponent<TroopLogic>();
-
-        if (stats != null)
-        {
-            trainingTime = stats.timeToSpawn;
-            spawningUnitIndex = nextUnitIndex;
-            currentTimer = 0f;
-            isSpawning = true;
-        }
+        spawnID = trainingQueue.Dequeue();
+        trainingTime = GameData.troopDataMap[spawnableUnitsID[spawnID]].trainingTime;
+        currentTimer = 0f;
+        isSpawning = true;
     }
 
     private void FinishSpawningUnit()
     {
+        GameObject prefabToSpawn = Resources.Load<GameObject>(GameData.troopDataMap[spawnableUnitsID[spawnID]].prefabPath);
         isSpawning = false;
         float theta = UnityEngine.Random.Range(0f, 360f) * Mathf.Deg2Rad;
         float spawnOffsetX = Mathf.Cos(theta) * ClientGameConstants.SPAWN_RADIUS;
         float spawnOffsetY = Mathf.Sin(theta) * ClientGameConstants.SPAWN_RADIUS;
         Vector3 spawnPosition = transform.position + new Vector3(spawnOffsetX, spawnOffsetY, 0f);
 
-        Instantiate(spawnableUnits[spawningUnitIndex], spawnPosition, Quaternion.identity);
+        Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
 
         BeginNextInQueue();
     }
