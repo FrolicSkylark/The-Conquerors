@@ -7,7 +7,7 @@
         "cost": 0,
         "terrainType": "LAND",
         "spawnables": [
-            100001
+            0
         ],
         "prefabPath": "Prefabs/Default"
     },
@@ -19,7 +19,8 @@
         "cost": 0,
         "terrainType": "LAND",
         "spawnables": [
-            100001
+            100001,
+            100002
         ],
         "prefabPath": "Prefabs/Buildings/Barracks"
     },
@@ -31,7 +32,7 @@
         "cost": 0,
         "terrainType": "LAND",
         "spawnables": [
-            100001
+            100003
         ],
         "prefabPath": "Prefabs/Buildings/Armoury"
     },
@@ -41,9 +42,10 @@
         "buildingType": "SPAWNER",
         "hp": 1000,
         "cost": 0,
-        "terrainType": "LAND",
+        "terrainType": "SEA",
         "spawnables": [
-            100001
+            100005,
+            100006
         ],
         "prefabPath": "Prefabs/Buildings/AirCraft Carrier"
     },
@@ -55,7 +57,7 @@
         "cost": 0,
         "terrainType": "SEA",
         "spawnables": [
-            100001
+            100004
         ],
         "prefabPath": "Prefabs/Buildings/Naval Dock"
     },
