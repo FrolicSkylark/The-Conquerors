@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TheConquerors.Client.Data;
 
 public class BuildingController : MonoBehaviour
 {
@@ -10,10 +11,16 @@ public class BuildingController : MonoBehaviour
     public static bool isDraggingBuilding;
     private static bool canPlace;
     private static Vector3 lastValidPosition;
+    private static int buildingID;
 
     public void Awake()
     {
         if (mainCamera == null) mainCamera = Camera.main;
+    }
+
+    public static void SetCurrentBuildingID(int k)
+    {
+        buildingID = k;
     }
 
     private void Update()
@@ -129,7 +136,7 @@ public class BuildingController : MonoBehaviour
         if (MapController.GetTile((int)(position.x / ClientGameConstants.TILE_SIZE), (int)(-position.y / ClientGameConstants.TILE_SIZE)) is char tile)
         {
             // TODO: Reference resource for building's valid placements
-            if (ClientGameConstants.INVALID_TILES.Contains(tile))
+            if (GameData.buildingDataMap[buildingID].invalidTile.Contains(tile))
             {
                 return false;
             }

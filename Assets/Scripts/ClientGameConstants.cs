@@ -5,8 +5,7 @@ using System;
 
 public class ClientGameConstants
 {
-    public static readonly List<char> INVALID_TILES = new List<char> { '.', 'W' };
-    public static readonly int TILE_SIZE = 1;
+    public static readonly int TILE_SIZE = 2;
 
     public static readonly float SPAWN_RADIUS = TILE_SIZE * 0.5f;
 
@@ -15,10 +14,10 @@ public class ClientGameConstants
         { '.', new TileMapping()
             {
                 symbol = '.',
-                sprite = "Sprites/Tiles/BlackTile",
-                edgeSprite = "Sprites/Tiles/BlackTile",
-                cornerSprite = "Sprites/Tiles/BlackTile",
-                invertedCornerSprite = "Sprites/Tiles/BlackTile"
+                sprite = "Sprites/Tiles/FullTransparentTile",
+                edgeSprite = "Sprites/Tiles/FullTransparentTile",
+                cornerSprite = "Sprites/Tiles/FullTransparentTile",
+                invertedCornerSprite = "Sprites/Tiles/FullTransparentTile"
             }
         },
         { 'G', new TileMapping()

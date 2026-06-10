@@ -16,6 +16,7 @@ namespace TheConquerors.Client.Data.Excel
         public TerrainType terrainType { get; set; }
         public List<TerrainType> targetType { get; set; } = new();
         public TargetGroupType targetGroupType { get; set; }
+        public List<char> invalidTile { get; set; } = new();
         public string prefabPath { get; set; } = "";
     }
 }

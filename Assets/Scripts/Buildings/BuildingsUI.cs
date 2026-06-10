@@ -81,6 +81,8 @@ public class BuildingsUI : MonoBehaviour
                 // Left mouse button
                 if (evt.button != 0) return;
 
+                // Pass building ID to BuildingController when button is clicked
+                BuildingController.SetCurrentBuildingID(k);
                 BuildingController.BeginBuildingDrag(buildingData);
 
                 // Set pointer to stay at button until release

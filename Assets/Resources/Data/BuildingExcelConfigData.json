@@ -9,6 +9,10 @@
         "spawnables": [
             0
         ],
+        "invalidTile": [
+            ".",
+            "W"
+        ],
         "prefabPath": "Prefabs/Default"
     },
     {
@@ -22,6 +26,10 @@
             100001,
             100002
         ],
+        "invalidTile": [
+            ".",
+            "W"
+        ],
         "prefabPath": "Prefabs/Buildings/Barracks"
     },
     {
@@ -33,6 +41,10 @@
         "terrainType": "LAND",
         "spawnables": [
             100003
+        ],
+        "invalidTile": [
+            ".",
+            "W"
         ],
         "prefabPath": "Prefabs/Buildings/Armoury"
     },
@@ -47,6 +59,11 @@
             100005,
             100006
         ],
+        "invalidTile": [
+            ".",
+            "G",
+            "S"
+        ],
         "prefabPath": "Prefabs/Buildings/AirCraft Carrier"
     },
     {
@@ -58,6 +75,11 @@
         "terrainType": "SEA",
         "spawnables": [
             100004
+        ],
+        "invalidTile": [
+            ".",
+            "G",
+            "S"
         ],
         "prefabPath": "Prefabs/Buildings/Naval Dock"
     },
