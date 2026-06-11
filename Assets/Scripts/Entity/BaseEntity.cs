@@ -18,6 +18,8 @@ namespace TheConquerors.Client.Game.Entity
         public Dictionary<FightPropType, float> fightProps = new Dictionary<FightPropType, float>(); // Fill in World.cs
         public List<Ability> abilities = new List<Ability>(); // Fill in World.cs
 
+        public GameObject gameObject;
+
         public BaseEntity(int controllerID, int teamID)
         {
             // entityID = World.getNextEntityId();

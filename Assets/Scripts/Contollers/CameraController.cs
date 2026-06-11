@@ -52,13 +52,13 @@ public class CameraController : MonoBehaviour
 
     private void HandleClamping()
     {
-        if (MapController.MapWorldWidth <= 0) return;
+        if (MapController.mapWorldWidth <= 0) return;
         float minX = 0f;
-        float maxX = (MapController.MapWorldWidth - 1) * ClientGameConstants.TILE_SIZE;
-        float minY = (1 - MapController.MapWorldHeight) * ClientGameConstants.TILE_SIZE;
+        float maxX = (MapController.mapWorldWidth - 1) * ClientGameConstants.TILE_SIZE;
+        float minY = (1 - MapController.mapWorldHeight) * ClientGameConstants.TILE_SIZE;
         float maxY = 0f;
-        if (maxX < minX) maxX = minX = MapController.MapWorldWidth / 2f;
-        if (maxY < minY) maxY = minY = -MapController.MapWorldHeight / 2f;
+        if (maxX < minX) maxX = minX = MapController.mapWorldWidth / 2f;
+        if (maxY < minY) maxY = minY = -MapController.mapWorldHeight / 2f;
         float clampedX = Mathf.Clamp(transform.position.x, minX, maxX);
         float clampedY = Mathf.Clamp(transform.position.y, minY, maxY);
         transform.position = new Vector3(clampedX, clampedY, transform.position.z);

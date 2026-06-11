@@ -14,6 +14,7 @@ namespace TheConquerors.Client.Game.Entity
             this.entityType = EntityType.BUILDING;
             this.buildingID = buildingID;
             this.buildingData = GameData.buildingDataMap[buildingID];
+            // TODO: Instantiate GO here to keep ref to it
         }
     }
 }

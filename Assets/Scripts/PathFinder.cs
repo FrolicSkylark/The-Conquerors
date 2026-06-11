@@ -108,7 +108,7 @@ public class Pathfinder : MonoBehaviour
 
     private bool IsWalkable(int x, int y, List<char> invalidTiles)
     {
-        if (x < 0 || x >= MapController.MapWorldWidth || y < 0 || y >= MapController.MapWorldHeight) return false;
+        if (x < 0 || x >= MapController.mapWorldWidth || y < 0 || y >= MapController.mapWorldHeight) return false;
 
         char tile = MapController.GetTile(x, y);
         return !invalidTiles.Contains(tile);

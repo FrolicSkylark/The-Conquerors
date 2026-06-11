@@ -47,6 +47,7 @@ public class BuildingController : MonoBehaviour
         }
 
         BuildingsUI.ToggleMenu();
+
         currentBuilding = Instantiate(selectedBuilding);
         isDraggingBuilding = true;
         SetBuildingCollidersEnabled(currentBuilding, false);
@@ -58,10 +59,7 @@ public class BuildingController : MonoBehaviour
 
     public static void FinishBuildingDrag()
     {
-        if (!isDraggingBuilding || currentBuilding == null)
-        {
-            return;
-        }
+        if (!isDraggingBuilding || currentBuilding == null) return;
 
         UpdateBuildingPosition();
 
@@ -127,8 +125,8 @@ public class BuildingController : MonoBehaviour
     public static bool IsValidPlacement(Vector3 position)
     {
         float minX = 0;
-        float maxX = MapController.MapWorldWidth * ClientGameConstants.TILE_SIZE;
-        float minY = -MapController.MapWorldHeight * ClientGameConstants.TILE_SIZE;
+        float maxX = MapController.mapWorldWidth * ClientGameConstants.TILE_SIZE;
+        float minY = -MapController.mapWorldHeight * ClientGameConstants.TILE_SIZE;
         float maxY = 0;
 
         if (position.x < minX || position.x > maxX || position.y < minY || position.y > maxY) return false;
@@ -157,16 +155,9 @@ public class BuildingController : MonoBehaviour
 
     public static void SetBuildingCollidersEnabled(GameObject obj, bool enabled)
     {
-        if (obj == null)
-        {
-            return;
-        }
+        if (obj == null) return;
 
         Collider2D[] colliders = obj.GetComponentsInChildren<Collider2D>();
-
-        foreach (Collider2D col in colliders)
-        {
-            col.enabled = enabled;
-        }
+        foreach (Collider2D col in colliders) col.enabled = enabled;
     }
 }
