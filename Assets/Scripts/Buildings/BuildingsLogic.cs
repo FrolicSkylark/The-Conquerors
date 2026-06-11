@@ -8,13 +8,12 @@ public class BuildingsLogic : MonoBehaviour
     [Header("ID")]
     [SerializeField] public int buildingId = 1001;
 
-    public List<int> spawnableUnitsID = new List<int>();
-    public int size;
+    public List<int> spawnableUnitsID = new();
     private bool isSpawning = false;
     private float currentTimer = 0f;
     private float trainingTime = 0f;
-    private Queue<int> trainingQueue = new Queue<int>();
-    private int spawnID = -1;
+    private Queue<int> trainingQueue = new();
+    private int spawnId = -1;
 
     public static event Action<BuildingsLogic> OnBuildingSelected;
     public static event Action OnBuildingDeselected;
@@ -24,7 +23,6 @@ public class BuildingsLogic : MonoBehaviour
         if (GameData.buildingDataMap.ContainsKey(buildingId))
         {
             spawnableUnitsID = GameData.buildingDataMap[buildingId].spawnables;
-            size = spawnableUnitsID.Count;
         }
         else
         {
@@ -41,10 +39,10 @@ public class BuildingsLogic : MonoBehaviour
         }
     }
 
-    public void StartSpawningUnit(int unitIndex, int count)
+    public void StartSpawningUnit(int troopId, int count)
     {
-        if (unitIndex < 0 || unitIndex >= size) return;
-        for (int i = 0; i < count; i++) trainingQueue.Enqueue(unitIndex);
+        if (!spawnableUnitsID.Contains(troopId)) return;
+        for (int i = 0; i < count; i++) trainingQueue.Enqueue(troopId);
         BeginNextInQueue();
     }
 
@@ -52,15 +50,15 @@ public class BuildingsLogic : MonoBehaviour
     {
         if (trainingQueue.Count == 0) return;
 
-        spawnID = trainingQueue.Dequeue();
-        trainingTime = GameData.troopDataMap[spawnableUnitsID[spawnID]].trainingTime;
+        spawnId = trainingQueue.Dequeue();
+        trainingTime = GameData.troopDataMap[spawnId].trainingTime;
         currentTimer = 0f;
         isSpawning = true;
     }
 
     private void FinishSpawningUnit()
     {
-        GameObject prefabToSpawn = Resources.Load<GameObject>(GameData.troopDataMap[spawnableUnitsID[spawnID]].prefabPath);
+        GameObject prefabToSpawn = Resources.Load<GameObject>(GameData.troopDataMap[spawnId].prefabPath);
         isSpawning = false;
         float theta = UnityEngine.Random.Range(0f, 360f) * Mathf.Deg2Rad;
         float spawnOffsetX = Mathf.Cos(theta) * ClientGameConstants.SPAWN_RADIUS;

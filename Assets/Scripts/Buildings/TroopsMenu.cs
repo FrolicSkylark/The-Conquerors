@@ -66,10 +66,9 @@ public class TroopsMenu : MonoBehaviour
         menuWrapper.style.display = DisplayStyle.Flex;
         troopMenu.Clear();
 
-        for (int i = 0; i < building.size; i++)
+        foreach (int unitId in building.spawnableUnitsID)
         {
-            int unitIndex = i;
-            GameObject troopPrefab = Resources.Load<GameObject>(GameData.troopDataMap[building.spawnableUnitsID[unitIndex]].prefabPath);
+            GameObject troopPrefab = Resources.Load<GameObject>(GameData.troopDataMap[unitId].prefabPath);
             Button newButton = new Button();
             SpriteRenderer sr = troopPrefab.GetComponentInChildren<SpriteRenderer>();
             // Create a container for the button and cost label
@@ -104,12 +103,12 @@ public class TroopsMenu : MonoBehaviour
             newButton.clicked += () =>
             {
                 int amountToSpawn = slider != null ? slider.value : 1;
-                SelectedBuilding.StartSpawningUnit(unitIndex, amountToSpawn);
+                SelectedBuilding.StartSpawningUnit(unitId, amountToSpawn);
                 HideBuildingMenu();
             };
 
             //Show troop cost below the button
-            float cost = GameData.troopDataMap[SelectedBuilding.spawnableUnitsID[unitIndex]].cost;
+            float cost = GameData.troopDataMap[unitId].cost;
             Label costLabel = new Label();
             costLabel.text = cost.ToString();
             costLabel.style.color = new StyleColor(Color.white);
