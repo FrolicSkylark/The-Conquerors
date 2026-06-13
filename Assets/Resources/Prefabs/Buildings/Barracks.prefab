@@ -185,4 +185,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TroopSpawner
   buildingId: 1002
   spawnableUnitsID: 
-  size: 0

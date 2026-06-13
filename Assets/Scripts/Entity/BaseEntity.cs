@@ -6,7 +6,7 @@ using TheConquerors.Client.Game.World;
 
 namespace TheConquerors.Client.Game.Entity
 {
-    public abstract class BaseEntity
+    public abstract class BaseEntity : MonoBehaviour
     {
         public int entityID { get; } = 0;
         public int controllerID { get; } = 0;
@@ -18,11 +18,14 @@ namespace TheConquerors.Client.Game.Entity
         public Dictionary<FightPropType, float> fightProps = new Dictionary<FightPropType, float>(); // Fill in World.cs
         public List<Ability> abilities = new List<Ability>(); // Fill in World.cs
 
-        public BaseEntity(int controllerID, int teamID)
+        public GameObject gameObject;
+
+        public BaseEntity(int controllerID, int teamID, Position2D pos)
         {
             // entityID = World.getNextEntityId();
             this.controllerID = controllerID;
             this.teamID = teamID;
+            this.pos = pos;
         }
 
         public float GetFightProp(FightPropType type)

@@ -5,7 +5,7 @@ public class PathNode
 
     public int gCost;
     public int hCost;
-    public int fCost { get { return gCost + hCost; } }
+    public int fCost => gCost + hCost;
 
     public PathNode cameFrom;
 

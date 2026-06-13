@@ -65,6 +65,7 @@ public class BuildingsLogic : MonoBehaviour
         float spawnOffsetY = Mathf.Sin(theta) * ClientGameConstants.SPAWN_RADIUS;
         Vector3 spawnPosition = transform.position + new Vector3(spawnOffsetX, spawnOffsetY, 0f);
 
+        // Should be server sided
         Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
 
         BeginNextInQueue();

@@ -887,6 +887,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ea13395434aeae478c9b982d1dc57d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapGenerator
+  grid: {fileID: 0}
+  baseTilemap: {fileID: 0}
+  edgeUpTilemap: {fileID: 0}
+  edgeRightTilemap: {fileID: 0}
+  edgeDownTilemap: {fileID: 0}
+  edgeLeftTilemap: {fileID: 0}
+  cornerUpRightTilemap: {fileID: 0}
+  cornerRightDownTilemap: {fileID: 0}
+  cornerDownLeftTilemap: {fileID: 0}
+  cornerLeftUpTilemap: {fileID: 0}
+  invCornerUpRightTilemap: {fileID: 0}
+  invCornerRightDownTilemap: {fileID: 0}
+  invCornerDownLeftTilemap: {fileID: 0}
+  invCornerLeftUpTilemap: {fileID: 0}
 --- !u!4 &1848279525
 Transform:
   m_ObjectHideFlags: 0

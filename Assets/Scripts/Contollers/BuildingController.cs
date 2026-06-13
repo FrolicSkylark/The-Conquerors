@@ -1,6 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TheConquerors.Client.Data;
+using TheConquerors.Client.Game.Enum;
+using TheConquerors.Client.Data.Excel;
+using TheConquerors.Client.Game.Entity;
+using TheConquerors.Client.Game.World;
+using System.Collections.Generic;
+using Unity.VisualScripting.FullSerializer.Internal;
 
 public class BuildingController : MonoBehaviour
 {
@@ -8,19 +14,14 @@ public class BuildingController : MonoBehaviour
     [SerializeField] private static Camera mainCamera;
 
     private static GameObject currentBuilding;
+    private static BuildingData buildingData;
     public static bool isDraggingBuilding;
     private static bool canPlace;
     private static Vector3 lastValidPosition;
-    private static int buildingID;
 
     public void Awake()
     {
         if (mainCamera == null) mainCamera = Camera.main;
-    }
-
-    public static void SetCurrentBuildingID(int k)
-    {
-        buildingID = k;
     }
 
     private void Update()
@@ -33,43 +34,50 @@ public class BuildingController : MonoBehaviour
         }
     }
 
-    public static void BeginBuildingDrag(GameObject selectedBuilding)
+    public static void BeginBuildingDrag(int buildingId)
     {
+        buildingData = GameData.buildingDataMap[buildingId];
+        if (buildingData == null) return;
+
+        GameObject selectedBuilding = Resources.Load<GameObject>(buildingData.prefabPath);
+
         if (selectedBuilding == null)
         {
             Debug.LogWarning("Selected building is null.");
             return;
         }
 
-        if (currentBuilding != null)
-        {
-            Destroy(currentBuilding);
-        }
+        if (currentBuilding != null) Destroy(currentBuilding);
 
         BuildingsUI.ToggleMenu();
+
         currentBuilding = Instantiate(selectedBuilding);
+        SpriteRenderer sr = currentBuilding.GetComponent<SpriteRenderer>();
+        Vector2 spriteSize = sr.sprite.bounds.size;
+        currentBuilding.transform.localScale = new Vector3(
+            buildingData.dimensions[0] / spriteSize.x,
+            buildingData.dimensions[1] / spriteSize.y,
+            1f
+        );
+        BuildingsUI.SetBuildingSorting(currentBuilding, "Building", 10);
+
         isDraggingBuilding = true;
-        SetBuildingCollidersEnabled(currentBuilding, false);
-
-        BuildingsUI.SetBuildingSorting(currentBuilding, "Buildings", 9);
-
         UpdateBuildingPosition();
     }
 
     public static void FinishBuildingDrag()
     {
-        if (!isDraggingBuilding || currentBuilding == null)
-        {
-            return;
-        }
+        if (!isDraggingBuilding || currentBuilding == null) return;
 
         UpdateBuildingPosition();
 
         if (canPlace)
         {
             currentBuilding.transform.position = lastValidPosition;
-            SetBuildingCollidersEnabled(currentBuilding, true);
-
+            // [S] Send Req to server
+            Destroy(currentBuilding);
+            Building entity = new Building(1, 1, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
+            MapController.AddObstacleToMap(entity);
             currentBuilding = null;
             isDraggingBuilding = false;
         }
@@ -111,8 +119,21 @@ public class BuildingController : MonoBehaviour
         mouseWorldPosition.z = 0f;
         lastValidPosition = SnapToGrid(mouseWorldPosition);
         currentBuilding.transform.position = lastValidPosition;
-        if (IsValidPlacement(lastValidPosition)) canPlace = true;
-        else canPlace = false;
+        SpriteRenderer sr = currentBuilding.GetComponent<SpriteRenderer>();
+        Color color = sr.color;
+
+        if (IsValidPlacement(lastValidPosition))
+        {
+            color.a = 1f;
+            sr.color = color;
+            canPlace = true;
+        }
+        else
+        {
+            color.a = 0.5f;
+            sr.color = color;
+            canPlace = false;
+        }
     }
 
     public static Vector3 SnapToGrid(Vector3 position)
@@ -126,47 +147,26 @@ public class BuildingController : MonoBehaviour
 
     public static bool IsValidPlacement(Vector3 position)
     {
-        float minX = 0;
-        float maxX = MapController.MapWorldWidth * ClientGameConstants.TILE_SIZE;
-        float minY = -MapController.MapWorldHeight * ClientGameConstants.TILE_SIZE;
-        float maxY = 0;
+        int radiusX = buildingData.dimensions[0] / 2;
+        int radiusY = buildingData.dimensions[1] / 2;
+        int minX = Mathf.FloorToInt(position.x) - radiusX;
+        int maxX = Mathf.FloorToInt(position.x) + radiusX;
+        int minY = -(Mathf.FloorToInt(position.y) + radiusY);
+        int maxY = -(Mathf.FloorToInt(position.y) - radiusY);
+        //Debug.Log($"radiusX: {radiusX} radiusY: {radiusY} minX: {minX} maxX: {maxX} minY: {minY} maxY: {maxY}");
+        Debug.Log($"center=({Mathf.FloorToInt(position.x)},{Mathf.FloorToInt(position.x)}) size=({buildingData.dimensions[0]},{buildingData.dimensions[1]})");
+        Debug.Log($"min=({minX},{minY}) max=({maxX},{maxY})");
 
-        if (position.x < minX || position.x > maxX || position.y < minY || position.y > maxY) return false;
+        if (minX < 0 || minY < 0 || maxX > MapController.mapWorldWidth || maxY > MapController.mapWorldHeight) return false;
 
-        if (MapController.GetTile((int)(position.x / ClientGameConstants.TILE_SIZE), (int)(-position.y / ClientGameConstants.TILE_SIZE)) is char tile)
+        for (int i = minX; i <= maxX; i++)
         {
-            // TODO: Reference resource for building's valid placements
-            if (GameData.buildingDataMap[buildingID].invalidTile.Contains(tile))
+            for (int j = minY; j <= maxY; j++)
             {
-                return false;
+                TileData tileData = MapController.GetTileData(i, j);
+                if (tileData == null || tileData.blockedByBuilding || !buildingData.terrainType.isValidPosition(tileData)) return false;
             }
         }
-        else
-        {
-            return false;
-        }
-
-        Collider2D hit = Physics2D.OverlapBox(position, new Vector2(ClientGameConstants.TILE_SIZE * 0.9f, ClientGameConstants.TILE_SIZE * 0.9f), 0);
-        if (hit != null)
-        {
-            return false;
-        }
-
         return true;
-    }
-
-    public static void SetBuildingCollidersEnabled(GameObject obj, bool enabled)
-    {
-        if (obj == null)
-        {
-            return;
-        }
-
-        Collider2D[] colliders = obj.GetComponentsInChildren<Collider2D>();
-
-        foreach (Collider2D col in colliders)
-        {
-            col.enabled = enabled;
-        }
     }
 }

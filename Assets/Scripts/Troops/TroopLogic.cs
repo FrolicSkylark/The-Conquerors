@@ -32,7 +32,7 @@ public class TroopLogic : MonoBehaviour
     {
         if (pathfinder == null) return;
 
-        currentPath = pathfinder.FindPath(transform.position, target, GameData.troopDataMap[id].invalidTile);
+        currentPath = pathfinder.FindPath(transform.position, target, GameData.troopDataMap[id].terrainType);
 
         if (currentPath != null && currentPath.Count > 0)
         {
