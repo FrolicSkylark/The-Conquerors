@@ -1,13 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TheConquerors.Client.Game.Enum;
 
 public class Pathfinder : MonoBehaviour
 {
-    private void Awake()
-    {
-    }
-
-    public List<Vector3> FindPath(Vector3 startWorldPos, Vector3 targetWorldPos, List<char> invalidTiles)
+    public List<Vector3> FindPath(Vector3 startWorldPos, Vector3 targetWorldPos, TerrainType terrainType)
     {
         // Convert World Coordinates to Array Indexes
         int startX = Mathf.RoundToInt(startWorldPos.x / ClientGameConstants.TILE_SIZE);
@@ -15,7 +12,7 @@ public class Pathfinder : MonoBehaviour
         int targetX = Mathf.RoundToInt(targetWorldPos.x / ClientGameConstants.TILE_SIZE);
         int targetY = Mathf.RoundToInt(Mathf.Abs(targetWorldPos.y) / ClientGameConstants.TILE_SIZE);
 
-        if (!IsWalkable(targetX, targetY, invalidTiles)) return null;
+        if (!IsWalkable(targetX, targetY, terrainType)) return null;
 
         PathNode startNode = new PathNode(startX, startY);
         PathNode targetNode = new PathNode(targetX, targetY);
@@ -44,7 +41,7 @@ public class Pathfinder : MonoBehaviour
 
             foreach (PathNode neighbor in GetNeighbors(currentNode))
             {
-                if (closedList.Contains($"{neighbor.x},{neighbor.y}") || !IsWalkable(neighbor.x, neighbor.y, invalidTiles))
+                if (closedList.Contains($"{neighbor.x},{neighbor.y}") || !IsWalkable(neighbor.x, neighbor.y, terrainType))
                 {
                     continue;
                 }
@@ -106,11 +103,18 @@ public class Pathfinder : MonoBehaviour
         return dstX + dstY;
     }
 
-    private bool IsWalkable(int x, int y, List<char> invalidTiles)
+    private bool IsWalkable(int x, int y, TerrainType myTerrainType)
     {
+        // Checks if the coordinate is out of bounds
         if (x < 0 || x >= MapController.mapWorldWidth || y < 0 || y >= MapController.mapWorldHeight) return false;
 
-        char tile = MapController.GetTile(x, y);
-        return !invalidTiles.Contains(tile);
+        TileData tile = MapController.mapGrid[x, y];
+
+        // Sanity check and check if the tile is occupied by a building
+        if (tile == null) return false;
+        if (tile.blockedByBuilding) return false;
+
+        // Check if the tile's terrain type is walkable by the troop (myTerrainType)
+        return myTerrainType.isValidPosition(tile);
     }
 }

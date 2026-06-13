@@ -18,8 +18,8 @@ namespace TheConquerors.Client.Data.Excel
         public List<TerrainType> targetType { get; set; } = new();
         public TargetGroupType targetGroupType { get; set; } = default;
         public TroopType troopType { get; set; } = default;
-        public List<char> invalidTile { get; set; } = new();
         public int maxCapIncreasePerLevel { get; set; } = 0;
+        public List<int> dimensions { get; set; } = new();
         public string prefabPath { get; set; } = "Prefabs/Default";
     }
 }

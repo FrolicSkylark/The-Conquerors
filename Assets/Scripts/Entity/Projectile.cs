@@ -1,6 +1,7 @@
 using TheConquerors.Client.Data;
 using TheConquerors.Client.Data.Excel;
 using TheConquerors.Client.Game.Enum;
+using TheConquerors.Client.Game.World;
 
 namespace TheConquerors.Client.Game.Entity
 {
@@ -9,7 +10,7 @@ namespace TheConquerors.Client.Game.Entity
         public int projectileID { get; } = 0;
         public ProjectileData projectileData { get; }
 
-        public Projectile(int controllerID, int teamID, int projectileID) : base(controllerID, teamID)
+        public Projectile(int controllerID, int teamID, Position2D pos, int projectileID) : base(controllerID, teamID, pos)
         {
             this.entityType = EntityType.PROJECTILE;
             this.projectileID = projectileID;

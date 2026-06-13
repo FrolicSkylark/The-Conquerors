@@ -10,7 +10,7 @@ namespace TheConquerors.Client.Game.Entity
         public int areaID { get; } = 0;
         public AreaData areaData { get; }
 
-        public Area(int controllerID, int teamID, int areaID) : base(controllerID, teamID)
+        public Area(int controllerID, int teamID, Position2D pos, int areaID) : base(controllerID, teamID, pos)
         {
             this.entityType = EntityType.AREA;
             this.areaID = areaID;

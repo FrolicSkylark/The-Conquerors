@@ -9,9 +9,9 @@
         "spawnables": [
             0
         ],
-        "invalidTile": [
-            ".",
-            "W"
+        "dimensions": [
+            3,
+            3
         ],
         "prefabPath": "Prefabs/Default"
     },
@@ -26,9 +26,9 @@
             100001,
             100002
         ],
-        "invalidTile": [
-            ".",
-            "W"
+        "dimensions": [
+            3,
+            3
         ],
         "prefabPath": "Prefabs/Buildings/Barracks"
     },
@@ -42,9 +42,9 @@
         "spawnables": [
             100003
         ],
-        "invalidTile": [
-            ".",
-            "W"
+        "dimensions": [
+            1,
+            1
         ],
         "prefabPath": "Prefabs/Buildings/Armoury"
     },
@@ -59,10 +59,9 @@
             100005,
             100006
         ],
-        "invalidTile": [
-            ".",
-            "G",
-            "S"
+        "dimensions": [
+            3,
+            3
         ],
         "prefabPath": "Prefabs/Buildings/AirCraft Carrier"
     },
@@ -76,10 +75,9 @@
         "spawnables": [
             100004
         ],
-        "invalidTile": [
-            ".",
-            "G",
-            "S"
+        "dimensions": [
+            3,
+            3
         ],
         "prefabPath": "Prefabs/Buildings/Naval Dock"
     },
@@ -96,6 +94,10 @@
                 "amountPerLevel": 1
             }
         ],
+        "dimensions": [
+            3,
+            3
+        ],
         "prefabPath": "Prefabs/Default"
     },
     {
@@ -110,6 +112,10 @@
                 "resourceType": "COIN",
                 "amountPerLevel": 1
             }
+        ],
+        "dimensions": [
+            3,
+            3
         ],
         "prefabPath": "Prefabs/Default"
     },
@@ -126,6 +132,10 @@
                 "amountPerLevel": 1
             }
         ],
+        "dimensions": [
+            3,
+            3
+        ],
         "prefabPath": "Prefabs/Default"
     },
     {
@@ -136,6 +146,10 @@
         "cost": 0,
         "terrainType": "LAND",
         "damagePerLevel": 0,
+        "dimensions": [
+            3,
+            3
+        ],
         "prefabPath": "Prefabs/Default"
     },
     {
@@ -146,6 +160,10 @@
         "cost": 0,
         "terrainType": "LAND",
         "damagePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
         "prefabPath": "Prefabs/Default"
     },
     {
@@ -156,6 +174,10 @@
         "cost": 0,
         "terrainType": "LAND",
         "damagePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
         "prefabPath": "Prefabs/Default"
     },
     {
@@ -166,6 +188,10 @@
         "cost": 0,
         "terrainType": "LAND",
         "healPerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
         "prefabPath": "Prefabs/Default"
     },
     {
@@ -177,6 +203,10 @@
         "terrainType": "LAND",
         "troopId": 1,
         "maxCapIncreasePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
         "prefabPath": "Prefabs/Default"
     },
     {
@@ -188,6 +218,10 @@
         "terrainType": "LAND",
         "troopId": 2,
         "maxCapIncreasePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
         "prefabPath": "Prefabs/Default"
     },
     {
@@ -199,6 +233,10 @@
         "terrainType": "LAND",
         "troopId": 3,
         "maxCapIncreasePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
         "prefabPath": "Prefabs/Default"
     },
     {
@@ -210,6 +248,10 @@
         "terrainType": "LAND",
         "troopId": 4,
         "maxCapIncreasePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
         "prefabPath": "Prefabs/Default"
     }
 ]

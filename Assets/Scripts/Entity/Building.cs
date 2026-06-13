@@ -1,20 +1,32 @@
+using UnityEngine;
 using TheConquerors.Client.Data;
 using TheConquerors.Client.Data.Excel;
 using TheConquerors.Client.Game.Enum;
+using TheConquerors.Client.Game.World;
 
 namespace TheConquerors.Client.Game.Entity
 {
     public class Building : BaseEntity
     {
-        private int buildingID { get; } = 0;
-        private BuildingData buildingData;
+        public int buildingID { get; } = 0;
+        public BuildingData buildingData;
 
-        public Building(int controllerID, int teamID, int buildingID) : base(controllerID, teamID)
+        public Building(int controllerID, int teamID, Position2D pos, int buildingID) : base(controllerID, teamID, pos)
         {
             this.entityType = EntityType.BUILDING;
             this.buildingID = buildingID;
             this.buildingData = GameData.buildingDataMap[buildingID];
             // TODO: Instantiate GO here to keep ref to it
+            this.gameObject = Instantiate(Resources.Load<GameObject>(buildingData.prefabPath));
+            gameObject.transform.position = pos.ToUnityVector();
+
+            SpriteRenderer sr = gameObject.GetComponent<SpriteRenderer>();
+            Vector2 spriteSize = sr.sprite.bounds.size;
+            gameObject.transform.localScale = new Vector3(
+                buildingData.dimensions[0] / spriteSize.x,
+                buildingData.dimensions[1] / spriteSize.y,
+                1f
+            );
         }
     }
 }

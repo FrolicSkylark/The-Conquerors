@@ -44,14 +44,14 @@ public class BuildingsUI : MonoBehaviour
 
         foreach (var (k, v) in GameData.buildingDataMap)
         {
-            GameObject buildingData = Resources.Load<GameObject>(v.prefabPath);
-            if (buildingData == null) continue;
+            GameObject buildingPrefab = Resources.Load<GameObject>(v.prefabPath);
+            if (buildingPrefab == null) continue;
             Button newButton = new Button();
             newButton.text = "";
-            if (buildingData != null && buildingData != null)
+            if (buildingPrefab != null)
             {
                 // For making button
-                SpriteRenderer sr = buildingData.GetComponentInChildren<SpriteRenderer>();
+                SpriteRenderer sr = buildingPrefab.GetComponentInChildren<SpriteRenderer>();
                 if (sr != null && sr.sprite != null)
                 {
                     newButton.style.backgroundImage = new StyleBackground(sr.sprite);
@@ -71,7 +71,7 @@ public class BuildingsUI : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning($"Prefab for {buildingData} is missing a SpriteRenderer!");
+                    Debug.LogWarning($"Prefab for {buildingPrefab} is missing a SpriteRenderer!");
                 }
             }
 
@@ -82,8 +82,7 @@ public class BuildingsUI : MonoBehaviour
                 if (evt.button != 0) return;
 
                 // Pass building ID to BuildingController when button is clicked
-                BuildingController.SetCurrentBuildingID(k);
-                BuildingController.BeginBuildingDrag(buildingData);
+                BuildingController.BeginBuildingDrag(k);
 
                 // Set pointer to stay at button until release
                 newButton.CapturePointer(evt.pointerId);

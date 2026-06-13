@@ -13,10 +13,6 @@
         "targetType": [
             "LAND"
         ],
-        "invalidTile": [
-            ".",
-            "W"
-        ],
         "targetGroupType": "ENEMY",
         "prefabPath": "Prefabs/Troops/Gunner"
     },
@@ -35,10 +31,6 @@
             "LAND",
             "AIR"
         ],
-        "invalidTile": [
-            ".",
-            "W"
-        ],
         "targetGroupType": "ENEMY",
         "prefabPath": "Prefabs/Troops/Sniper"
     },
@@ -55,10 +47,6 @@
         "terrainType": "LAND",
         "targetType": [
             "LAND"
-        ],
-        "invalidTile": [
-            ".",
-            "W"
         ],
         "targetGroupType": "ENEMY",
         "prefabPath": "Prefabs/Troops/Tank"
@@ -79,11 +67,6 @@
             "SEA",
             "AIR"
         ],
-        "invalidTile": [
-            ".",
-            "G",
-            "S"
-        ],
         "targetGroupType": "ENEMY",
         "prefabPath": "Prefabs/Troops/Navy Ship"
     },
@@ -103,9 +86,6 @@
             "SEA",
             "AIR"
         ],
-        "invalidTile": [
-            "."
-        ],
         "targetGroupType": "ENEMY",
         "prefabPath": "Prefabs/Troops/Bomber Plane"
     },
@@ -124,9 +104,6 @@
             "LAND",
             "SEA",
             "AIR"
-        ],
-        "invalidTile": [
-            "."
         ],
         "targetGroupType": "ENEMY",
         "prefabPath": "Prefabs/Troops/Fighter Jet"
