@@ -14,6 +14,7 @@ namespace TheConquerors.Client.Game.Entity
         public Building(int controllerID, int teamID, Position2D pos, int buildingID) : base(controllerID, teamID, pos)
         {
             this.entityType = EntityType.BUILDING;
+            this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.buildingID = buildingID;
             this.buildingData = GameData.buildingDataMap[buildingID];
             // TODO: Instantiate GO here to keep ref to it

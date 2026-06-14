@@ -4,26 +4,44 @@ using TheConquerors.Client.Game.Entity;
 using TheConquerors.Client.Game.Enum;
 using TheConquerors.Client.Game.Player;
 using TheConquerors.Shared.Network;
+using UnityEngine;
 
 namespace TheConquerors.Client.Game.World
 {
-    public class World
+    public class GameWorld : MonoBehaviour
     {
-        private uint worldId { get; set; }
-        private string mapData { get; set; } = "";
-        private readonly Dictionary<uint, PlayerData> players = new();
-        private Dictionary<int, BaseEntity> entities = new();
+        public static uint worldId;
+        public static int nextEntityId = 0;
+        public static Camera mainCamera;
+        public static readonly Dictionary<uint, PlayerData> players = new();
+        public static readonly Dictionary<int, BaseEntity> entities = new();
+
+        private void Awake()
+        {
+            if (mainCamera == null) mainCamera = Camera.main;
+        }
 
         public BaseEntity getEntityById(int id)
         {
             return entities.TryGetValue(id, out BaseEntity entity) ? entity : null;
         }
 
-        public RetCode placeBuilding(Position2D pos)
+        public static int getNextEntityId(Enum.EntityType type)
         {
-            // TODO: Implement placement snap and checking the terrain
-            return RetCode.SUCCESS;
+            return ((int)type << ClientGameConstants.ENTITY_BITWISE_SHIFT_CONSTANT) + ++nextEntityId;
         }
+
+        public static void addEntity(BaseEntity entity)
+        {
+            // [S] Sync to other clients
+            entities[entity.entityID] = entity;
+        }
+
+        // public RetCode placeBuilding(Position2D pos)
+        // {
+        //     // TODO: Implement placement snap and checking the terrain
+        //     return RetCode.SUCCESS;
+        // }
 
         public List<SceneEntityInfo> getInitialEntities()
         {

@@ -337,10 +337,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6551469162807881935, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1887381403}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
 --- !u!1 &385267067
 GameObject:
@@ -719,11 +716,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &909307611 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6551469162807881935, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
-  m_PrefabInstance: {fileID: 359236106}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1006328283
 GameObject:
   m_ObjectHideFlags: 0
@@ -868,8 +860,10 @@ GameObject:
   - component: {fileID: 1848279524}
   - component: {fileID: 1848279526}
   - component: {fileID: 1848279527}
+  - component: {fileID: 1848279528}
+  - component: {fileID: 1848279529}
   m_Layer: 0
-  m_Name: Init
+  m_Name: WorldInit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -887,20 +881,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ea13395434aeae478c9b982d1dc57d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapGenerator
-  grid: {fileID: 0}
-  baseTilemap: {fileID: 0}
-  edgeUpTilemap: {fileID: 0}
-  edgeRightTilemap: {fileID: 0}
-  edgeDownTilemap: {fileID: 0}
-  edgeLeftTilemap: {fileID: 0}
-  cornerUpRightTilemap: {fileID: 0}
-  cornerRightDownTilemap: {fileID: 0}
-  cornerDownLeftTilemap: {fileID: 0}
-  cornerLeftUpTilemap: {fileID: 0}
-  invCornerUpRightTilemap: {fileID: 0}
-  invCornerRightDownTilemap: {fileID: 0}
-  invCornerDownLeftTilemap: {fileID: 0}
-  invCornerLeftUpTilemap: {fileID: 0}
 --- !u!4 &1848279525
 Transform:
   m_ObjectHideFlags: 0
@@ -940,29 +920,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e60deed666a38604fb5fc2dd561f81e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TheConquerors.Client.Data.ResourceLoader
---- !u!114 &1887381401 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1908211108579264748, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
-  m_PrefabInstance: {fileID: 359236106}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 909307611}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
---- !u!114 &1887381403
+--- !u!114 &1848279528
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 909307611}
+  m_GameObject: {fileID: 1848279523}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0f8e9fc3c18f5e340bfba67698f72eab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingController
+--- !u!114 &1848279529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1848279523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be8efd4d0c991646ab36484bd3a04f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheConquerors.Client.Game.World.World
+--- !u!114 &1887381401 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1908211108579264748, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
+  m_PrefabInstance: {fileID: 359236106}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
 --- !u!1 &1887383848
 GameObject:
   m_ObjectHideFlags: 0

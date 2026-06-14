@@ -6,14 +6,14 @@ public class Pathfinder : MonoBehaviour
 {
     private static readonly Vector2Int[] NeighborOffsets =
     {
-        new Vector2Int(0, -1),   // Up
-        new Vector2Int(0, 1),    // Down
-        new Vector2Int(-1, 0),   // Left
-        new Vector2Int(1, 0),    // Right
-        new Vector2Int(-1, -1),  // UpLeft
-        new Vector2Int(1, -1),   // UpRight
-        new Vector2Int(-1, 1),   // DownLeft
-        new Vector2Int(1, 1)     // DownRight
+        new Vector2Int(0, -1),
+        new Vector2Int(0, 1),
+        new Vector2Int(-1, 0),
+        new Vector2Int(1, 0),
+        new Vector2Int(-1, -1),
+        new Vector2Int(1, -1),
+        new Vector2Int(-1, 1),
+        new Vector2Int(1, 1)
     };
 
     public List<Vector3> FindPath(Vector3 startWorldPos, Vector3 targetWorldPos, TerrainType terrainType)
@@ -23,9 +23,31 @@ public class Pathfinder : MonoBehaviour
         int targetX = Mathf.RoundToInt(targetWorldPos.x / ClientGameConstants.TILE_SIZE);
         int targetY = Mathf.RoundToInt(Mathf.Abs(targetWorldPos.y) / ClientGameConstants.TILE_SIZE);
 
-        if (!IsWalkable(targetX, targetY, terrainType))
+        List<Vector2Int> gridPath = null;
+
+        if (IsWalkable(targetX, targetY, terrainType))
+        {
+            gridPath = FindPathToGridTarget(startX, startY, targetX, targetY, terrainType);
+        }
+        else
+        {
+            Vector2Int? bestTarget = FindNearestReachableTarget(startX, startY, targetX, targetY, terrainType);
+
+            if (bestTarget.HasValue)
+            {
+                gridPath = FindPathToGridTarget(startX, startY, bestTarget.Value.x, bestTarget.Value.y, terrainType);
+            }
+        }
+
+        if (gridPath == null)
             return null;
 
+        List<Vector2Int> smoothPath = SmoothPath(gridPath, terrainType);
+        return ConvertGridPathToWorldPath(smoothPath);
+    }
+
+    private List<Vector2Int> FindPathToGridTarget(int startX, int startY, int targetX, int targetY, TerrainType terrainType)
+    {
         PathNode startNode = new PathNode(startX, startY);
         PathNode targetNode = new PathNode(targetX, targetY);
 
@@ -53,14 +75,15 @@ public class Pathfinder : MonoBehaviour
 
             if (currentNode.x == targetNode.x && currentNode.y == targetNode.y)
             {
-                return RetracePath(startNode, currentNode);
+                return RetraceGridPath(startNode, currentNode);
             }
 
             foreach (PathNode neighbor in GetNeighbors(currentNode, terrainType))
             {
                 string neighborKey = GetNodeKey(neighbor.x, neighbor.y);
 
-                if (closedList.Contains(neighborKey)) continue;
+                if (closedList.Contains(neighborKey))
+                    continue;
 
                 int tentativeGCost = currentNode.gCost + GetStepCost(currentNode, neighbor);
 
@@ -84,22 +107,143 @@ public class Pathfinder : MonoBehaviour
         return null;
     }
 
-    private List<Vector3> RetracePath(PathNode startNode, PathNode endNode)
+    private Vector2Int? FindNearestReachableTarget(int startX, int startY, int targetX, int targetY, TerrainType terrainType)
     {
-        List<Vector3> path = new List<Vector3>();
+        int maxRadius = Mathf.Max(MapController.mapWorldWidth, MapController.mapWorldHeight);
+
+        for (int radius = 1; radius <= maxRadius; radius++)
+        {
+            List<Vector2Int> candidates = GetRingTiles(targetX, targetY, radius);
+
+            candidates.Sort((a, b) =>
+            {
+                int distA = Mathf.Abs(a.x - targetX) + Mathf.Abs(a.y - targetY);
+                int distB = Mathf.Abs(b.x - targetX) + Mathf.Abs(b.y - targetY);
+                return distA.CompareTo(distB);
+            });
+
+            foreach (Vector2Int candidate in candidates)
+            {
+                if (!IsWalkable(candidate.x, candidate.y, terrainType))
+                    continue;
+
+                List<Vector2Int> testPath = FindPathToGridTarget(startX, startY, candidate.x, candidate.y, terrainType);
+
+                if (testPath != null)
+                    return candidate;
+            }
+        }
+
+        return null;
+    }
+
+    private List<Vector2Int> GetRingTiles(int centerX, int centerY, int radius)
+    {
+        List<Vector2Int> tiles = new List<Vector2Int>();
+
+        for (int y = centerY - radius; y <= centerY + radius; y++)
+        {
+            for (int x = centerX - radius; x <= centerX + radius; x++)
+            {
+                bool isOnRing = x == centerX - radius || x == centerX + radius ||
+                                y == centerY - radius || y == centerY + radius;
+
+                if (!isOnRing)
+                    continue;
+
+                if (x < 0 || x >= MapController.mapWorldWidth || y < 0 || y >= MapController.mapWorldHeight)
+                    continue;
+
+                tiles.Add(new Vector2Int(x, y));
+            }
+        }
+
+        return tiles;
+    }
+
+    private List<Vector2Int> RetraceGridPath(PathNode startNode, PathNode endNode)
+    {
+        List<Vector2Int> path = new List<Vector2Int>();
         PathNode currentNode = endNode;
 
         while (currentNode != null && currentNode != startNode)
         {
-            float worldX = currentNode.x * ClientGameConstants.TILE_SIZE;
-            float worldY = -currentNode.y * ClientGameConstants.TILE_SIZE;
-            path.Add(new Vector3(worldX, worldY, 0f));
-
+            path.Add(new Vector2Int(currentNode.x, currentNode.y));
             currentNode = currentNode.cameFrom;
         }
 
         path.Reverse();
         return path;
+    }
+
+    private List<Vector2Int> SmoothPath(List<Vector2Int> rawPath, TerrainType terrainType)
+    {
+        if (rawPath == null || rawPath.Count <= 2)
+            return rawPath;
+
+        List<Vector2Int> smoothPath = new List<Vector2Int>();
+        int currentIndex = 0;
+
+        smoothPath.Add(rawPath[currentIndex]);
+
+        while (currentIndex < rawPath.Count - 1)
+        {
+            int farthestReachableIndex = currentIndex + 1;
+
+            for (int i = currentIndex + 1; i < rawPath.Count; i++)
+            {
+                if (HasLineOfSight(rawPath[currentIndex], rawPath[i], terrainType))
+                {
+                    farthestReachableIndex = i;
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+            smoothPath.Add(rawPath[farthestReachableIndex]);
+            currentIndex = farthestReachableIndex;
+        }
+
+        return smoothPath;
+    }
+
+    private bool HasLineOfSight(Vector2Int from, Vector2Int to, TerrainType terrainType)
+    {
+        Vector2 start = new Vector2(from.x + 0.5f, from.y + 0.5f);
+        Vector2 end = new Vector2(to.x + 0.5f, to.y + 0.5f);
+
+        float distance = Vector2.Distance(start, end);
+        int steps = Mathf.CeilToInt(distance * 2f);
+
+        for (int i = 0; i <= steps; i++)
+        {
+            float t = steps == 0 ? 0f : (float)i / steps;
+            Vector2 sample = Vector2.Lerp(start, end, t);
+
+            int sampleX = Mathf.FloorToInt(sample.x);
+            int sampleY = Mathf.FloorToInt(sample.y);
+
+            if (!IsWalkable(sampleX, sampleY, terrainType))
+                return false;
+        }
+
+        return true;
+    }
+
+    private List<Vector3> ConvertGridPathToWorldPath(List<Vector2Int> gridPath)
+    {
+        List<Vector3> worldPath = new List<Vector3>();
+
+        foreach (Vector2Int point in gridPath)
+        {
+            float worldX = point.x * ClientGameConstants.TILE_SIZE;
+            float worldY = -point.y * ClientGameConstants.TILE_SIZE;
+            worldPath.Add(new Vector3(worldX, worldY, 0f));
+        }
+
+        return worldPath;
     }
 
     private List<PathNode> GetNeighbors(PathNode node, TerrainType terrainType)
@@ -133,8 +277,6 @@ public class Pathfinder : MonoBehaviour
         if (!isDiagonal)
             return true;
 
-        // Prevent cutting through corners:
-        // To move diagonally, both adjacent side tiles must also be walkable.
         bool sideA = IsWalkable(fromX + dx, fromY, terrainType);
         bool sideB = IsWalkable(fromX, fromY + dy, terrainType);
 
@@ -146,10 +288,7 @@ public class Pathfinder : MonoBehaviour
         int dx = Mathf.Abs(fromNode.x - toNode.x);
         int dy = Mathf.Abs(fromNode.y - toNode.y);
 
-        if (dx == 1 && dy == 1)
-            return 14; // diagonal
-
-        return 10; // straight
+        return (dx == 1 && dy == 1) ? 14 : 10;
     }
 
     private int GetDistance(PathNode nodeA, PathNode nodeB)

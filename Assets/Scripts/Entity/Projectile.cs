@@ -13,6 +13,7 @@ namespace TheConquerors.Client.Game.Entity
         public Projectile(int controllerID, int teamID, Position2D pos, int projectileID) : base(controllerID, teamID, pos)
         {
             this.entityType = EntityType.PROJECTILE;
+            this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.projectileID = projectileID;
             this.projectileData = GameData.projectileDataMap[projectileID];
         }

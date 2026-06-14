@@ -13,6 +13,7 @@ namespace TheConquerors.Client.Game.Entity
         public Troop(int controllerID, int teamID, Position2D pos, int troopID) : base(controllerID, teamID, pos)
         {
             this.entityType = EntityType.TROOP;
+            this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.troopID = troopID;
             this.troopData = GameData.troopDataMap[troopID];
         }

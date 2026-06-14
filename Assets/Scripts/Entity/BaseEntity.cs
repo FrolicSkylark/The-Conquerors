@@ -8,9 +8,9 @@ namespace TheConquerors.Client.Game.Entity
 {
     public abstract class BaseEntity : MonoBehaviour
     {
-        public int entityID { get; } = 0;
-        public int controllerID { get; } = 0;
-        public int teamID { get; } = 0;
+        public int entityID = 0;
+        public int controllerID = 0;
+        public int teamID = 0;
         public EntityType entityType = EntityType.INVALID; // Assigned in the subclass
         public Position2D pos = Position2D.ZERO; // Position assigned in the World.cs
 
@@ -26,6 +26,11 @@ namespace TheConquerors.Client.Game.Entity
             this.controllerID = controllerID;
             this.teamID = teamID;
             this.pos = pos;
+        }
+
+        public Enum.EntityType getEntityTypeById(int entityId)
+        {
+            return (Enum.EntityType)(entityId >> ClientGameConstants.ENTITY_BITWISE_SHIFT_CONSTANT);
         }
 
         public float GetFightProp(FightPropType type)

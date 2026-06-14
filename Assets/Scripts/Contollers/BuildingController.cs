@@ -19,7 +19,7 @@ public class BuildingController : MonoBehaviour
     private static bool canPlace;
     private static Vector3 lastValidPosition;
 
-    public void Awake()
+    void Awake()
     {
         if (mainCamera == null) mainCamera = Camera.main;
     }
@@ -77,6 +77,7 @@ public class BuildingController : MonoBehaviour
             // [S] Send Req to server
             Destroy(currentBuilding);
             Building entity = new Building(1, 1, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
+            GameWorld.addEntity(entity);
             MapController.AddObstacleToMap(entity);
             currentBuilding = null;
             isDraggingBuilding = false;

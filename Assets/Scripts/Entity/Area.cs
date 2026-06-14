@@ -13,6 +13,7 @@ namespace TheConquerors.Client.Game.Entity
         public Area(int controllerID, int teamID, Position2D pos, int areaID) : base(controllerID, teamID, pos)
         {
             this.entityType = EntityType.AREA;
+            this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.areaID = areaID;
             this.areaData = GameData.areaDataMap[areaID];
         }

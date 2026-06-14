@@ -10,23 +10,23 @@ public class MapController : MonoBehaviour
     public static string mapFileName = "Maps/map3";
 
     [Header("Tilemaps")]
-    [SerializeField] private GameObject grid;
-    [SerializeField] private Tilemap baseTilemap;
+    [SerializeField] private static GameObject grid;
+    [SerializeField] private static Tilemap baseTilemap;
 
-    [SerializeField] private Tilemap edgeUpTilemap;
-    [SerializeField] private Tilemap edgeRightTilemap;
-    [SerializeField] private Tilemap edgeDownTilemap;
-    [SerializeField] private Tilemap edgeLeftTilemap;
+    [SerializeField] private static Tilemap edgeUpTilemap;
+    [SerializeField] private static Tilemap edgeRightTilemap;
+    [SerializeField] private static Tilemap edgeDownTilemap;
+    [SerializeField] private static Tilemap edgeLeftTilemap;
 
-    [SerializeField] private Tilemap cornerUpRightTilemap;
-    [SerializeField] private Tilemap cornerRightDownTilemap;
-    [SerializeField] private Tilemap cornerDownLeftTilemap;
-    [SerializeField] private Tilemap cornerLeftUpTilemap;
+    [SerializeField] private static Tilemap cornerUpRightTilemap;
+    [SerializeField] private static Tilemap cornerRightDownTilemap;
+    [SerializeField] private static Tilemap cornerDownLeftTilemap;
+    [SerializeField] private static Tilemap cornerLeftUpTilemap;
 
-    [SerializeField] private Tilemap invCornerUpRightTilemap;
-    [SerializeField] private Tilemap invCornerRightDownTilemap;
-    [SerializeField] private Tilemap invCornerDownLeftTilemap;
-    [SerializeField] private Tilemap invCornerLeftUpTilemap;
+    [SerializeField] private static Tilemap invCornerUpRightTilemap;
+    [SerializeField] private static Tilemap invCornerRightDownTilemap;
+    [SerializeField] private static Tilemap invCornerDownLeftTilemap;
+    [SerializeField] private static Tilemap invCornerLeftUpTilemap;
 
     [Header("Tile Settings")]
     public static int mapWorldWidth;
@@ -39,7 +39,7 @@ public class MapController : MonoBehaviour
         return mapGrid[x, y];
     }
 
-    private void Awake()
+    void Awake()
     {
         GameObject gridPrefab = Resources.Load<GameObject>("Prefabs/MapLoading/Grid");
 
@@ -71,14 +71,11 @@ public class MapController : MonoBehaviour
         invCornerLeftUpTilemap = grid.transform.Find("Tilemap_InvCorner_LeftUp")?.GetComponent<Tilemap>();
 
         ValidateTilemaps();
-    }
 
-    void Start()
-    {
         GenerateMap();
     }
 
-    void ValidateTilemaps()
+    static void ValidateTilemaps()
     {
         if (baseTilemap == null) Debug.LogError("Tilemap_Base not found");
 
@@ -98,7 +95,7 @@ public class MapController : MonoBehaviour
         if (invCornerLeftUpTilemap == null) Debug.LogError("Tilemap_InvCorner_LeftUp not found");
     }
 
-    void ClearAllTilemaps()
+    static void ClearAllTilemaps()
     {
         baseTilemap?.ClearAllTiles();
 
@@ -119,7 +116,7 @@ public class MapController : MonoBehaviour
     }
 
 
-    void GenerateMap()
+    static void GenerateMap()
     {
         TextAsset mapData = Resources.Load<TextAsset>(mapFileName);
 
@@ -165,7 +162,7 @@ public class MapController : MonoBehaviour
         }
     }
 
-    void SpawnEdgesAndCorners(
+    static void SpawnEdgesAndCorners(
         char tileChar,
         int x,
         int y,
@@ -208,7 +205,7 @@ public class MapController : MonoBehaviour
         }
     }
 
-    bool CheckNeighbor(string[] map, int x, int y, char tile)
+    static bool CheckNeighbor(string[] map, int x, int y, char tile)
     {
         if (y < 0 || y >= map.Length)
         {
@@ -221,11 +218,12 @@ public class MapController : MonoBehaviour
         return map[y][x] != tile;
     }
 
-    void PlaceRotatedTile(Tilemap tilemap, Vector3Int pos, TileBase tile, float rotationZ)
+    static void PlaceRotatedTile(Tilemap tilemap, Vector3Int pos, TileBase tile, float rotationZ)
     {
         tilemap.SetTile(pos, tile);
         tilemap.SetTransformMatrix(pos, Matrix4x4.TRS(Vector3.zero, Quaternion.Euler(0, 0, rotationZ), Vector3.one));
     }
+
     public static void AddObstacleToMap(Building entity)
     {
         int radiusX = entity.buildingData.dimensions[0] / 2;
