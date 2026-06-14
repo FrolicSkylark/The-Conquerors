@@ -14,14 +14,14 @@ namespace TheConquerors.Client.Network
         private readonly EventBasedNetListener listener;
         private readonly NetManager client;
         private readonly GameSession session;
-        private readonly PacketRouter packetRouter = new();
+        public PacketRouter packetRouter = new();
 
         public GameClient(int port)
         {
             listener = new EventBasedNetListener();
             client = new NetManager(listener);
             client.Start();
-            client.Connect("localhost", 9050, "TheConquerorsKey");
+            client.Connect("localhost", port, "TheConquerorsKey");
 
             listener.NetworkReceiveEvent += (peer, reader, channel, deliveryMethod) =>
             {
@@ -30,7 +30,7 @@ namespace TheConquerors.Client.Network
                     byte[] bytes = reader.GetRemainingBytes();
                     BasePacket packet = BasePacket.FromBytes(bytes);
                     if (session == null) return;
-                    packetRouter.HandlePacket(session, packet, (s, msg) => SendPacket(s, msg));
+                    packetRouter.HandlePacket(session, packet);
                 }
                 catch (Exception ex)
                 {

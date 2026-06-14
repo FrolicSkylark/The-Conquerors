@@ -2,20 +2,53 @@ using TheConquerors.Client.Data;
 using TheConquerors.Client.Data.Excel;
 using TheConquerors.Client.Game.Enum;
 using TheConquerors.Client.Game.World;
+using TheConquerors.Shared.Network;
 
 namespace TheConquerors.Client.Game.Entity
 {
     public class Area : BaseEntity
     {
-        public int areaID { get; } = 0;
+        public uint areaID { get; } = 0;
         public AreaData areaData { get; }
 
-        public Area(int controllerID, int teamID, Position2D pos, int areaID) : base(controllerID, teamID, pos)
+        public Area(uint controllerID, uint teamID, Position2D pos, uint areaID) : base(controllerID, teamID, pos)
         {
-            this.entityType = EntityType.AREA;
+            this.entityType = Enum.EntityType.AREA;
             this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.areaID = areaID;
             this.areaData = GameData.areaDataMap[areaID];
+        }
+
+        public static Area FromSceneEntityInfo(SceneEntityInfo info)
+        {
+            Area entity = new Area(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), info.Building.BuildingId);
+
+            foreach (var (k, v) in info.FightPropMap)
+            {
+                entity.SetFightProp((Enum.FightPropType)k, v);
+            }
+
+            return entity;
+        }
+
+        public override SceneEntityInfo ToSceneEntityInfo()
+        {
+            SceneEntityInfo proto = new SceneEntityInfo
+            {
+                EntityId = this.entityID,
+                ControllerId = this.controllerID,
+                TeamId = this.teamID,
+                EntityType = (Shared.Network.EntityType)this.entityType,
+                Pos = this.pos.ToProtoVector(),
+                Area = new SceneAreaInfo { AreaId = this.areaID }
+            };
+
+            foreach (var (k, v) in this.fightProps)
+            {
+                proto.FightPropMap[(uint)k] = v;
+            }
+
+            return proto;
         }
 
         public bool IsInRegion(Position2D pos)

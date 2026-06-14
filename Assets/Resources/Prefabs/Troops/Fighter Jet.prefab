@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1485928934130570957}
   - component: {fileID: 7304466333365940412}
-  - component: {fileID: 5669970958041563586}
   - component: {fileID: 5804827076650854560}
   - component: {fileID: 9015844988251561623}
   m_Layer: 11
@@ -28,14 +27,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5561978611281646369}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.71600705, w: 0.69809306}
-  m_LocalPosition: {x: 0.06, y: 0.07, z: 0}
-  m_LocalScale: {x: 2.7766, y: 2.7766, z: 2.7766}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1159883661957155774}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -91.452}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7304466333365940412
 SpriteRenderer:
   serializedVersion: 2
@@ -95,20 +94,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &5669970958041563586
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5561978611281646369}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: daa4a6e19bb786349b0598d1cbb47ae8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TroopMovement
-  id: 100006
-  selectionRing: {fileID: 8636858724457628213}
 --- !u!50 &5804827076650854560
 Rigidbody2D:
   serializedVersion: 5
@@ -222,13 +207,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8636858724457628213}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.7204853, w: 0.69347024}
-  m_LocalPosition: {x: 0.037, y: -0.002, z: 0}
-  m_LocalScale: {x: 0.9763189, y: 1.2448065, z: 0.9763189}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1485928934130570957}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 92.189}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &449371808041439711
 SpriteRenderer:
   serializedVersion: 2

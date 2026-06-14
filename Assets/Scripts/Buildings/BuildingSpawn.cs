@@ -2,20 +2,22 @@ using UnityEngine;
 using System.Collections.Generic;
 using System;
 using TheConquerors.Client.Data;
+using TheConquerors.Client.Game.Entity;
+using TheConquerors.Client.Game.World;
 
-public class BuildingsLogic : MonoBehaviour
+public class BuildingSpawn : MonoBehaviour
 {
     [Header("ID")]
-    [SerializeField] public int buildingId = 1001;
+    [SerializeField] public uint buildingId;
 
-    public List<int> spawnableUnitsID = new();
+    public List<uint> spawnableUnitsID = new();
     private bool isSpawning = false;
     private float currentTimer = 0f;
     private float trainingTime = 0f;
-    private Queue<int> trainingQueue = new();
-    private int spawnId = -1;
+    private Queue<uint> trainingQueue = new();
+    private uint spawnId = 0;
 
-    public static event Action<BuildingsLogic> OnBuildingSelected;
+    public static event Action<BuildingSpawn> OnBuildingSelected;
     public static event Action OnBuildingDeselected;
 
     private void Awake()
@@ -39,7 +41,7 @@ public class BuildingsLogic : MonoBehaviour
         }
     }
 
-    public void StartSpawningUnit(int troopId, int count)
+    public void StartSpawningUnit(uint troopId, int count)
     {
         if (!spawnableUnitsID.Contains(troopId)) return;
         for (int i = 0; i < count; i++) trainingQueue.Enqueue(troopId);
@@ -51,7 +53,7 @@ public class BuildingsLogic : MonoBehaviour
         if (trainingQueue.Count == 0) return;
 
         spawnId = trainingQueue.Dequeue();
-        trainingTime = GameData.troopDataMap[spawnId].trainingTime;
+        trainingTime = DebugConstants.IS_INSTANT_TRAINING ? 0f : GameData.troopDataMap[spawnId].trainingTime;
         currentTimer = 0f;
         isSpawning = true;
     }
@@ -66,7 +68,8 @@ public class BuildingsLogic : MonoBehaviour
         Vector3 spawnPosition = transform.position + new Vector3(spawnOffsetX, spawnOffsetY, 0f);
 
         // Should be server sided
-        Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
+        Troop entity = new Troop(1, 1, Position2D.FromUnityVector(spawnPosition), spawnId);
+        GameWorld.addEntity(entity);
 
         BeginNextInQueue();
     }

@@ -7,9 +7,9 @@ public class CameraController : MonoBehaviour
     public float panSpeed = 15f;
 
     [Header("Zoom")]
-    public float zoomSpeed = 100f;
+    public float zoomSpeed = 200f;
     public float minZoom = 2f;
-    public float maxZoom = 20f;
+    public float maxZoom = 10f;
 
     private Camera cam;
 

@@ -27,7 +27,7 @@ namespace TheConquerors.Client.Data
             loadFromFile("Assets\\Resources\\Data\\AreaExcelConfigData.json", GameData.areaDataMap, x => x.id);
         }
 
-        public void loadFromFile<T>(string filePath, Dictionary<int, T> targetMap, Func<T, int> keySelector) where T : BaseExcel
+        public void loadFromFile<T>(string filePath, Dictionary<uint, T> targetMap, Func<T, uint> keySelector) where T : BaseExcel
         {
             if (!File.Exists(filePath))
                 throw new FileNotFoundException($"Config file not found: {filePath}");
@@ -43,7 +43,7 @@ namespace TheConquerors.Client.Data
 
             foreach (T item in items)
             {
-                int key = keySelector(item);
+                uint key = keySelector(item);
                 targetMap[key] = item;
             }
         }

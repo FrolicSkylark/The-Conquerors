@@ -43,8 +43,8 @@
             100003
         ],
         "dimensions": [
-            1,
-            1
+            3,
+            3
         ],
         "prefabPath": "Prefabs/Buildings/Armoury"
     },

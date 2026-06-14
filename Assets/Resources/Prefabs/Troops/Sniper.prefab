@@ -27,8 +27,8 @@ Transform:
   m_GameObject: {fileID: 5558747637051916724}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.008, y: -0.021, z: 0.1}
-  m_LocalScale: {x: 0.7267507, y: 1.1237404, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.7, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 803082660403535861}
@@ -114,7 +114,6 @@ GameObject:
   m_Component:
   - component: {fileID: 803082660403535861}
   - component: {fileID: 3875281621101580878}
-  - component: {fileID: 4950793201928361392}
   - component: {fileID: 7711412025772961919}
   - component: {fileID: 9172540875085537282}
   m_Layer: 11
@@ -133,8 +132,8 @@ Transform:
   m_GameObject: {fileID: 8903225997466378284}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.173, y: -0.173, z: 0}
-  m_LocalScale: {x: 1.50696, y: 1.4644936, z: 1.3312368}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2385631305882266055}
@@ -199,20 +198,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &4950793201928361392
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8903225997466378284}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: daa4a6e19bb786349b0598d1cbb47ae8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TroopMovement
-  id: 100002
-  selectionRing: {fileID: 5558747637051916724}
 --- !u!50 &7711412025772961919
 Rigidbody2D:
   serializedVersion: 5

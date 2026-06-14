@@ -14,27 +14,44 @@ namespace TheConquerors.Client.Game.World
         public static int nextEntityId = 0;
         public static Camera mainCamera;
         public static readonly Dictionary<uint, PlayerData> players = new();
-        public static readonly Dictionary<int, BaseEntity> entities = new();
+        public static readonly Dictionary<uint, BaseEntity> entities = new();
 
         private void Awake()
         {
             if (mainCamera == null) mainCamera = Camera.main;
         }
 
-        public BaseEntity getEntityById(int id)
+        public BaseEntity getEntityById(uint entityId)
         {
-            return entities.TryGetValue(id, out BaseEntity entity) ? entity : null;
+            return entities.TryGetValue(entityId, out BaseEntity entity) ? entity : null;
         }
 
-        public static int getNextEntityId(Enum.EntityType type)
+        public static uint getNextEntityId(Enum.EntityType type)
         {
-            return ((int)type << ClientGameConstants.ENTITY_BITWISE_SHIFT_CONSTANT) + ++nextEntityId;
+            return (uint)(((int)type << ClientGameConstants.ENTITY_BITWISE_SHIFT_CONSTANT) + ++nextEntityId);
         }
 
         public static void addEntity(BaseEntity entity)
         {
             // [S] Sync to other clients
             entities[entity.entityID] = entity;
+        }
+
+        public static BaseEntity createEntity(SceneEntityInfo info)
+        {
+            switch (info.EntityType)
+            {
+                case Shared.Network.EntityType.Building:
+                    return Building.FromSceneEntityInfo(info);
+                case Shared.Network.EntityType.Troop:
+                    return Troop.FromSceneEntityInfo(info);
+                case Shared.Network.EntityType.Area:
+                    return Area.FromSceneEntityInfo(info);
+                case Shared.Network.EntityType.Projectile:
+                    return Projectile.FromSceneEntityInfo(info);
+                default:
+                    return null;
+            }
         }
 
         // public RetCode placeBuilding(Position2D pos)

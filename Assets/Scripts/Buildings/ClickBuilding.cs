@@ -27,7 +27,7 @@ public class ClickBuilding : MonoBehaviour
             RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero);
             if (hit.collider != null)
             {
-                BuildingsLogic clickedBuilding = hit.collider.GetComponent<BuildingsLogic>();
+                BuildingSpawn clickedBuilding = hit.collider.GetComponent<BuildingSpawn>();
 
                 if (clickedBuilding != null)
                 {
@@ -36,7 +36,7 @@ public class ClickBuilding : MonoBehaviour
                 }
             }
 
-            BuildingsLogic.DeselectBuilding();
+            BuildingSpawn.DeselectBuilding();
         }
     }
 }

@@ -1,5 +1,6 @@
 using System.Numerics;
 using UnityEngine;
+using TheConquerors.Shared.Network;
 
 namespace TheConquerors.Client.Game.World
 {
@@ -23,6 +24,20 @@ namespace TheConquerors.Client.Game.World
         public static Position2D FromUnityVector(UnityEngine.Vector3 pos)
         {
             return new Position2D(pos.x, pos.y);
+        }
+
+        public Shared.Network.Vector2 ToProtoVector()
+        {
+            return new Shared.Network.Vector2
+            {
+                X = x,
+                Y = y
+            };
+        }
+
+        public static Position2D FromProtoVector(Shared.Network.Vector2 pos)
+        {
+            return new Position2D(pos.X, pos.Y);
         }
 
         public static float Distance(Position2D a, Position2D b)
