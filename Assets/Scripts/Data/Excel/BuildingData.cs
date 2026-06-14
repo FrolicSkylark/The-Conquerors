@@ -12,7 +12,7 @@ namespace TheConquerors.Client.Data.Excel
         public float cost { get; set; } = 0f;
         public TerrainType terrainType { get; set; } = default;
         public int damagePerLevel { get; set; } = 0;
-        public List<int> spawnables { get; set; } = new();
+        public List<uint> spawnables { get; set; } = new();
         public List<ResourceData> resources { get; set; } = new();
         public int healPerLevel { get; set; } = 0;
         public List<TerrainType> targetType { get; set; } = new();

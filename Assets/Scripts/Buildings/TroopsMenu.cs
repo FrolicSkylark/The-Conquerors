@@ -9,7 +9,7 @@ public class TroopsMenu : MonoBehaviour
     private VisualElement troopMenu;
     private SliderInt slider;
     private VisualElement menuWrapper;
-    private BuildingsLogic SelectedBuilding;
+    private BuildingSpawn SelectedBuilding;
 
     private void Awake()
     {
@@ -34,14 +34,14 @@ public class TroopsMenu : MonoBehaviour
         troopMenu = root.Q<VisualElement>("TroopMenu");
         slider = root.Q<SliderInt>("Slider");
         slider.showInputField = true;
-        BuildingsLogic.OnBuildingSelected += ShowBuildingMenu;
-        BuildingsLogic.OnBuildingDeselected += HideBuildingMenu;
+        BuildingSpawn.OnBuildingSelected += ShowBuildingMenu;
+        BuildingSpawn.OnBuildingDeselected += HideBuildingMenu;
     }
 
     private void OnDisable()
     {
-        BuildingsLogic.OnBuildingSelected -= ShowBuildingMenu;
-        BuildingsLogic.OnBuildingDeselected -= HideBuildingMenu;
+        BuildingSpawn.OnBuildingSelected -= ShowBuildingMenu;
+        BuildingSpawn.OnBuildingDeselected -= HideBuildingMenu;
     }
 
     private void LateUpdate()
@@ -60,13 +60,13 @@ public class TroopsMenu : MonoBehaviour
         }
     }
 
-    private void ShowBuildingMenu(BuildingsLogic building)
+    private void ShowBuildingMenu(BuildingSpawn building)
     {
         SelectedBuilding = building;
         menuWrapper.style.display = DisplayStyle.Flex;
         troopMenu.Clear();
 
-        foreach (int unitId in building.spawnableUnitsID)
+        foreach (uint unitId in building.spawnableUnitsID)
         {
             GameObject troopPrefab = Resources.Load<GameObject>(GameData.troopDataMap[unitId].prefabPath);
             Button newButton = new Button();

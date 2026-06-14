@@ -43,8 +43,8 @@
             100003
         ],
         "dimensions": [
-            1,
-            1
+            3,
+            3
         ],
         "prefabPath": "Prefabs/Buildings/Armoury"
     },
@@ -60,7 +60,7 @@
             100006
         ],
         "dimensions": [
-            3,
+            2,
             3
         ],
         "prefabPath": "Prefabs/Buildings/AirCraft Carrier"

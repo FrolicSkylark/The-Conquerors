@@ -4,7 +4,7 @@ using UnityEngine;
 public class GameClientManager : MonoBehaviour
 {
     private static GameClientManager instance;
-    private GameClient client;
+    public static GameClient client;
 
     private void Awake()
     {

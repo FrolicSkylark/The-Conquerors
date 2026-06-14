@@ -11,6 +11,8 @@ public class ClientGameConstants
 
     public static readonly float SPAWN_RADIUS = TILE_SIZE * 0.5f;
 
+    public static readonly int ENTITY_BITWISE_SHIFT_CONSTANT = 21;
+
     public static readonly Dictionary<char, TileMapping> TILE_MAPPING_MAP = new()
     {
         { 'G', new TileMapping {

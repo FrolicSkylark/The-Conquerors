@@ -8,6 +8,7 @@
         "steeringSpeed": 6,
         "damage": 20,
         "range": 2,
+        "mass": 1,
         "trainingTime": 2,
         "terrainType": "LAND",
         "targetType": [
@@ -25,6 +26,7 @@
         "steeringSpeed": 4,
         "damage": 60,
         "range": 4,
+        "mass": 1,
         "trainingTime": 3,
         "terrainType": "LAND",
         "targetType": [
@@ -43,6 +45,7 @@
         "steeringSpeed": 1,
         "damage": 60,
         "range": 3,
+        "mass": 10,
         "trainingTime": 10,
         "terrainType": "LAND",
         "targetType": [
@@ -60,6 +63,7 @@
         "steeringSpeed": 4,
         "damage": 60,
         "range": 4,
+        "mass": 20,
         "trainingTime": 5,
         "terrainType": "SEA",
         "targetType": [
@@ -79,6 +83,7 @@
         "steeringSpeed": 0.5,
         "damage": 200,
         "range": 3,
+        "mass": 10,
         "trainingTime": 15,
         "terrainType": "AIR",
         "targetType": [
@@ -98,6 +103,7 @@
         "steeringSpeed": 8,
         "damage": 60,
         "range": 4,
+        "mass": 10,
         "trainingTime": 10,
         "terrainType": "AIR",
         "targetType": [

@@ -19,7 +19,7 @@ public class BuildingController : MonoBehaviour
     private static bool canPlace;
     private static Vector3 lastValidPosition;
 
-    public void Awake()
+    void Awake()
     {
         if (mainCamera == null) mainCamera = Camera.main;
     }
@@ -34,7 +34,7 @@ public class BuildingController : MonoBehaviour
         }
     }
 
-    public static void BeginBuildingDrag(int buildingId)
+    public static void BeginBuildingDrag(uint buildingId)
     {
         buildingData = GameData.buildingDataMap[buildingId];
         if (buildingData == null) return;
@@ -49,7 +49,7 @@ public class BuildingController : MonoBehaviour
 
         if (currentBuilding != null) Destroy(currentBuilding);
 
-        BuildingsUI.ToggleMenu();
+        BuildingUI.ToggleMenu();
 
         currentBuilding = Instantiate(selectedBuilding);
         SpriteRenderer sr = currentBuilding.GetComponent<SpriteRenderer>();
@@ -59,7 +59,7 @@ public class BuildingController : MonoBehaviour
             buildingData.dimensions[1] / spriteSize.y,
             1f
         );
-        BuildingsUI.SetBuildingSorting(currentBuilding, "Building", 10);
+        BuildingUI.SetBuildingSorting(currentBuilding, "Building", 10);
 
         isDraggingBuilding = true;
         UpdateBuildingPosition();
@@ -77,6 +77,7 @@ public class BuildingController : MonoBehaviour
             // [S] Send Req to server
             Destroy(currentBuilding);
             Building entity = new Building(1, 1, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
+            GameWorld.addEntity(entity);
             MapController.AddObstacleToMap(entity);
             currentBuilding = null;
             isDraggingBuilding = false;
@@ -153,9 +154,6 @@ public class BuildingController : MonoBehaviour
         int maxX = Mathf.FloorToInt(position.x) + radiusX;
         int minY = -(Mathf.FloorToInt(position.y) + radiusY);
         int maxY = -(Mathf.FloorToInt(position.y) - radiusY);
-        //Debug.Log($"radiusX: {radiusX} radiusY: {radiusY} minX: {minX} maxX: {maxX} minY: {minY} maxY: {maxY}");
-        Debug.Log($"center=({Mathf.FloorToInt(position.x)},{Mathf.FloorToInt(position.x)}) size=({buildingData.dimensions[0]},{buildingData.dimensions[1]})");
-        Debug.Log($"min=({minX},{minY}) max=({maxX},{maxY})");
 
         if (minX < 0 || minY < 0 || maxX > MapController.mapWorldWidth || maxY > MapController.mapWorldHeight) return false;
 

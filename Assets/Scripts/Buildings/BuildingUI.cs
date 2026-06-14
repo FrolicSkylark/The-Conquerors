@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 using System.Collections.Generic;
 using TheConquerors.Client.Data;
 
-public class BuildingsUI : MonoBehaviour
+public class BuildingUI : MonoBehaviour
 {
     [Header("UI")]
     public UIDocument uiDocument;

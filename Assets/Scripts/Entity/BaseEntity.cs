@@ -3,24 +3,25 @@ using System.Collections.Generic;
 using TheConquerors.Client.Game.Enum;
 using TheConquerors.Client.Game.Skill;
 using TheConquerors.Client.Game.World;
+using TheConquerors.Shared.Network;
 
 namespace TheConquerors.Client.Game.Entity
 {
     public abstract class BaseEntity : MonoBehaviour
     {
-        public int entityID { get; } = 0;
-        public int controllerID { get; } = 0;
-        public int teamID { get; } = 0;
-        public EntityType entityType = EntityType.INVALID; // Assigned in the subclass
+        public uint entityID = 0;
+        public uint controllerID = 0;
+        public uint teamID = 0;
+        public Enum.EntityType entityType = Enum.EntityType.INVALID; // Assigned in the subclass
         public Position2D pos = Position2D.ZERO; // Position assigned in the World.cs
 
-        public TerrainType terrainType = TerrainType.INVALID; // Load from resources, done in subclasses
-        public Dictionary<FightPropType, float> fightProps = new Dictionary<FightPropType, float>(); // Fill in World.cs
-        public List<Ability> abilities = new List<Ability>(); // Fill in World.cs
+        public Enum.TerrainType terrainType = Enum.TerrainType.INVALID; // Load from resources, done in subclasses
+        public Dictionary<Enum.FightPropType, float> fightProps = new Dictionary<Enum.FightPropType, float>(); // Fill in World.cs
+        public List<Skill.Ability> abilities = new List<Skill.Ability>(); // Fill in World.cs
 
         public GameObject gameObject;
 
-        public BaseEntity(int controllerID, int teamID, Position2D pos)
+        public BaseEntity(uint controllerID, uint teamID, Position2D pos)
         {
             // entityID = World.getNextEntityId();
             this.controllerID = controllerID;
@@ -28,12 +29,17 @@ namespace TheConquerors.Client.Game.Entity
             this.pos = pos;
         }
 
-        public float GetFightProp(FightPropType type)
+        public Enum.EntityType getEntityTypeById(uint entityId)
+        {
+            return (Enum.EntityType)(entityId >> ClientGameConstants.ENTITY_BITWISE_SHIFT_CONSTANT);
+        }
+
+        public float GetFightProp(Enum.FightPropType type)
         {
             return fightProps.TryGetValue(type, out float value) ? value : 0f;
         }
 
-        public void SetFightProp(FightPropType type, float value)
+        public void SetFightProp(Enum.FightPropType type, float value)
         {
             fightProps[type] = value;
         }
@@ -46,9 +52,9 @@ namespace TheConquerors.Client.Game.Entity
         public void Damage(int damage)
         {
             // [S]
-            float curHealthPoints = GetFightProp(FightPropType.CUR_HP);
+            float curHealthPoints = GetFightProp(Enum.FightPropType.CUR_HP);
             curHealthPoints = Mathf.Max(curHealthPoints - damage, 0);
-            SetFightProp(FightPropType.CUR_HP, curHealthPoints);
+            SetFightProp(Enum.FightPropType.CUR_HP, curHealthPoints);
 
             if (curHealthPoints <= 0)
             {
@@ -60,9 +66,9 @@ namespace TheConquerors.Client.Game.Entity
         public void Heal(int heal)
         {
             // [S]
-            float curHealthPoints = GetFightProp(FightPropType.CUR_HP);
-            curHealthPoints = Mathf.Min(curHealthPoints + heal, GetFightProp(FightPropType.MAX_HP));
-            SetFightProp(FightPropType.CUR_HP, curHealthPoints);
+            float curHealthPoints = GetFightProp(Enum.FightPropType.CUR_HP);
+            curHealthPoints = Mathf.Min(curHealthPoints + heal, GetFightProp(Enum.FightPropType.MAX_HP));
+            SetFightProp(Enum.FightPropType.CUR_HP, curHealthPoints);
             // TODO: [C] Fire heal event
         }
 
@@ -73,5 +79,7 @@ namespace TheConquerors.Client.Game.Entity
             // TODO: Start ability timer
             return RetCode.SUCCESS;
         }
+
+        public abstract SceneEntityInfo ToSceneEntityInfo();
     }
 }

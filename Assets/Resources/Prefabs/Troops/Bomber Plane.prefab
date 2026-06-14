@@ -10,9 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4188041749384107836}
   - component: {fileID: 5072375222551614508}
-  - component: {fileID: 2752667184457396661}
-  - component: {fileID: -2691546729806015693}
-  - component: {fileID: 7934017383838327191}
+  - component: {fileID: 59002219012246304}
+  - component: {fileID: 7359028631372728975}
   m_Layer: 0
   m_Name: Bomber Plane
   m_TagString: Untagged
@@ -29,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 1751576929467177418}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.25849, y: -0.18595, z: 0}
-  m_LocalScale: {x: 3.5441148, y: 3.5441148, z: 3.5441148}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6728310587471794916}
@@ -95,22 +94,35 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &2752667184457396661
-MonoBehaviour:
+--- !u!50 &59002219012246304
+Rigidbody2D:
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1751576929467177418}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: daa4a6e19bb786349b0598d1cbb47ae8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TroopLogic
-  id: 100005
-  selectionRing: {fileID: 4637371582541467604}
---- !u!58 &-2691546729806015693
-CircleCollider2D:
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!60 &7359028631372728975
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -143,35 +155,62 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.00000007450581, y: -0.24595484}
-  m_Radius: 0.50000006
---- !u!50 &7934017383838327191
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1751576929467177418}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0.305, z: 0, w: 0}
+    pivot: {x: 0.50000006, y: 0.7459548}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 2, y: 2}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.039999925, y: -0.2759548}
+      - {x: 0.049999923, y: -0.22595482}
+      - {x: 0.069999926, y: -0.11595482}
+      - {x: 0.16499992, y: -0.11095481}
+      - {x: 0.45999992, y: -0.06595482}
+      - {x: 0.48499992, y: -0.035954818}
+      - {x: 0.48499992, y: -0.005954819}
+      - {x: 0.4649999, y: 0.02404518}
+      - {x: 0.3749999, y: 0.04404518}
+      - {x: 0.12999992, y: 0.09404518}
+      - {x: 0.059999924, y: 0.10404518}
+      - {x: 0.05499992, y: 0.13904518}
+      - {x: 0.039999925, y: 0.16904518}
+      - {x: 0.10499992, y: 0.16404518}
+      - {x: 0.11499992, y: 0.19404517}
+      - {x: 0.08999992, y: 0.20404518}
+      - {x: 0.0049999235, y: 0.23404518}
+      - {x: -0.0050000763, y: 0.23404518}
+      - {x: -0.035000075, y: 0.21404518}
+      - {x: -0.11500008, y: 0.20404518}
+      - {x: -0.11500008, y: 0.17904517}
+      - {x: -0.055000074, y: 0.15404518}
+      - {x: -0.09500007, y: 0.10904518}
+      - {x: -0.18500008, y: 0.08404518}
+      - {x: -0.37500006, y: 0.04404518}
+      - {x: -0.43500006, y: 0.029045181}
+      - {x: -0.46500006, y: 0.019045182}
+      - {x: -0.48500007, y: -0.005954819}
+      - {x: -0.48500007, y: -0.030954817}
+      - {x: -0.47000006, y: -0.055954818}
+      - {x: -0.42000008, y: -0.070954815}
+      - {x: -0.21000007, y: -0.100954816}
+      - {x: -0.055000074, y: -0.11595482}
+      - {x: -0.060000073, y: -0.15595481}
+      - {x: -0.045000076, y: -0.2809548}
+      - {x: -0.13500008, y: -0.3059548}
+      - {x: -0.16500007, y: -0.3409548}
+      - {x: -0.14500007, y: -0.4009548}
+      - {x: -0.040000074, y: -0.42095482}
+      - {x: 0.05499992, y: -0.42095482}
+      - {x: 0.14999992, y: -0.39095482}
+      - {x: 0.16499992, y: -0.3409548}
+      - {x: 0.12999992, y: -0.3109548}
+  m_UseDelaunayMesh: 1
 --- !u!1 &4637371582541467604
 GameObject:
   m_ObjectHideFlags: 0
@@ -199,8 +238,8 @@ Transform:
   m_GameObject: {fileID: 4637371582541467604}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.007, y: -0.072, z: 0}
-  m_LocalScale: {x: 0.5553407, y: 0.85348517, z: 0.27008107}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.85, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4188041749384107836}

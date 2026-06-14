@@ -5,9 +5,9 @@ namespace TheConquerors.Client.Data
 {
     public class GameData
     {
-        public static Dictionary<int, AreaData> areaDataMap = new Dictionary<int, AreaData>();
-        public static Dictionary<int, BuildingData> buildingDataMap = new Dictionary<int, BuildingData>();
-        public static Dictionary<int, ProjectileData> projectileDataMap = new Dictionary<int, ProjectileData>();
-        public static Dictionary<int, TroopData> troopDataMap = new Dictionary<int, TroopData>();
+        public static Dictionary<uint, AreaData> areaDataMap = new Dictionary<uint, AreaData>();
+        public static Dictionary<uint, BuildingData> buildingDataMap = new Dictionary<uint, BuildingData>();
+        public static Dictionary<uint, ProjectileData> projectileDataMap = new Dictionary<uint, ProjectileData>();
+        public static Dictionary<uint, TroopData> troopDataMap = new Dictionary<uint, TroopData>();
     }
 }
