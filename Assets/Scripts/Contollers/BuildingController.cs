@@ -78,12 +78,13 @@ public class BuildingController : MonoBehaviour
             Destroy(currentBuilding);
             Building entity = new Building(1, 1, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
             GameWorld.addEntity(entity);
-            MapController.AddObstacleToMap(entity);
+            //MapController.AddObstacleToMap(entity);
             currentBuilding = null;
             isDraggingBuilding = false;
         }
         else
         {
+            Debug.Log("Building Placement is invalid!");
             CancelBuildingDrag();
         }
     }

@@ -10,6 +10,7 @@ public class BuildingSpawn : MonoBehaviour
     [Header("ID")]
     [SerializeField] public uint buildingId;
 
+    public Building building;
     public List<uint> spawnableUnitsID = new();
     private bool isSpawning = false;
     private float currentTimer = 0f;
@@ -20,8 +21,10 @@ public class BuildingSpawn : MonoBehaviour
     public static event Action<BuildingSpawn> OnBuildingSelected;
     public static event Action OnBuildingDeselected;
 
-    private void Awake()
+    public void Initialize(Building building)
     {
+        this.building = building;
+        buildingId = building.buildingID;
         if (GameData.buildingDataMap.ContainsKey(buildingId))
         {
             spawnableUnitsID = GameData.buildingDataMap[buildingId].spawnables;

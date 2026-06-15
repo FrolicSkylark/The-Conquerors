@@ -3,19 +3,28 @@ using UnityEngine.InputSystem;
 
 public class CameraController : MonoBehaviour
 {
+    public static CameraController Instance { get; private set; }
+
     [Header("Movement")]
-    public float panSpeed = 15f;
+    public float panSpeed;
 
     [Header("Zoom")]
-    public float zoomSpeed = 200f;
-    public float minZoom = 2f;
-    public float maxZoom = 10f;
+    public float zoomSpeed;
+    public float minZoom;
+    public float maxZoom;
 
     private Camera cam;
 
     private void Awake()
     {
+        Instance = this;
+
         cam = GetComponent<Camera>();
+
+        panSpeed = ClientGameConstants.PAN_SPEED;
+        zoomSpeed = ClientGameConstants.ZOOM_SPEED;
+        minZoom = ClientGameConstants.MIN_ZOOM;
+        maxZoom = ClientGameConstants.MAX_ZOOM;
     }
 
     private void LateUpdate()
@@ -62,5 +71,17 @@ public class CameraController : MonoBehaviour
         float clampedX = Mathf.Clamp(transform.position.x, minX, maxX);
         float clampedY = Mathf.Clamp(transform.position.y, minY, maxY);
         transform.position = new Vector3(clampedX, clampedY, transform.position.z);
+    }
+
+    public void MoveToPosition(Vector2 targetPosition)
+    {
+        transform.position = new Vector3(targetPosition.x, targetPosition.y, transform.position.z);
+        HandleClamping();
+    }
+
+    public static void MoveCameraTo(Vector2 targetPosition)
+    {
+        if (Instance == null) return;
+        Instance.MoveToPosition(targetPosition);
     }
 }

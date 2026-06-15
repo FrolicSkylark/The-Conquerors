@@ -3,11 +3,12 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using TheConquerors.Client.Game.Entity;
 using TheConquerors.Client.Game.Enum;
+using TheConquerors.Client.Data;
 
 public class MapController : MonoBehaviour
 {
     [Header("Map File")]
-    public static string mapFileName = "Maps/map3";
+    public static string mapFileName;
 
     [Header("Tilemaps")]
     [SerializeField] private static GameObject grid;
@@ -41,6 +42,8 @@ public class MapController : MonoBehaviour
 
     void Awake()
     {
+        mapFileName = GameData.mapDataMap[ClientGameConstants.mapId].fileName;
+
         GameObject gridPrefab = Resources.Load<GameObject>("Prefabs/MapLoading/Grid");
 
         if (gridPrefab == null)
@@ -71,8 +74,8 @@ public class MapController : MonoBehaviour
         invCornerLeftUpTilemap = grid.transform.Find("Tilemap_InvCorner_LeftUp")?.GetComponent<Tilemap>();
 
         ValidateTilemaps();
-
         GenerateMap();
+        CreateMapBounds();
     }
 
     static void ValidateTilemaps()
@@ -224,7 +227,59 @@ public class MapController : MonoBehaviour
         tilemap.SetTransformMatrix(pos, Matrix4x4.TRS(Vector3.zero, Quaternion.Euler(0, 0, rotationZ), Vector3.one));
     }
 
-    public static void AddObstacleToMap(Building entity)
+    static void CreateMapBounds()
+    {
+        float tileSize = ClientGameConstants.TILE_SIZE;
+        float halfTile = tileSize * 0.5f;
+        float thickness = tileSize;
+
+        float leftEdge = -halfTile;
+        float rightEdge = ((mapWorldWidth - 1) * tileSize) + halfTile;
+        float topEdge = halfTile;
+        float bottomEdge = -((mapWorldHeight - 1) * tileSize) - halfTile;
+
+        GameObject boundsRoot = new GameObject("MapBounds");
+
+        CreateBoundaryCollider(
+            boundsRoot.transform,
+            "TopBoundary",
+            new Vector2((leftEdge + rightEdge) * 0.5f, topEdge + thickness * 0.5f),
+            new Vector2((rightEdge - leftEdge) + thickness * 2f, thickness)
+        );
+
+        CreateBoundaryCollider(
+            boundsRoot.transform,
+            "BottomBoundary",
+            new Vector2((leftEdge + rightEdge) * 0.5f, bottomEdge - thickness * 0.5f),
+            new Vector2((rightEdge - leftEdge) + thickness * 2f, thickness)
+        );
+
+        CreateBoundaryCollider(
+            boundsRoot.transform,
+            "LeftBoundary",
+            new Vector2(leftEdge - thickness * 0.5f, (topEdge + bottomEdge) * 0.5f),
+            new Vector2(thickness, (topEdge - bottomEdge) + thickness * 2f)
+        );
+
+        CreateBoundaryCollider(
+            boundsRoot.transform,
+            "RightBoundary",
+            new Vector2(rightEdge + thickness * 0.5f, (topEdge + bottomEdge) * 0.5f),
+            new Vector2(thickness, (topEdge - bottomEdge) + thickness * 2f)
+        );
+    }
+
+    static void CreateBoundaryCollider(Transform parent, string name, Vector2 position, Vector2 size)
+    {
+        GameObject obj = new GameObject(name);
+        obj.transform.SetParent(parent);
+        obj.transform.position = position;
+
+        BoxCollider2D box = obj.AddComponent<BoxCollider2D>();
+        box.size = size;
+    }
+
+    public static void ModifyObstacleToMap(Building entity, bool flag)
     {
         int radiusX = entity.buildingData.dimensions[0] / 2;
         int radiusY = entity.buildingData.dimensions[1] / 2;
@@ -242,9 +297,33 @@ public class MapController : MonoBehaviour
             {
                 if (i < 0 || j < 0 || i > mapWorldWidth || j > mapWorldHeight) continue;
                 TileData tileData = GetTileData(i, j);
-                if (tileData == null || tileData.blockedByBuilding || !entity.buildingData.terrainType.isValidPosition(tileData)) continue;
-                tileData.blockedByBuilding = true;
+                if (tileData == null || !entity.buildingData.terrainType.isValidPosition(tileData)) continue;
+                tileData.blockedByBuilding = flag;
             }
         }
     }
+
+    // public static void AddObstacleToMap(Building entity)
+    // {
+    //     int radiusX = entity.buildingData.dimensions[0] / 2;
+    //     int radiusY = entity.buildingData.dimensions[1] / 2;
+
+    //     int minX = (int)entity.pos.x - radiusX;
+    //     int maxX = (int)entity.pos.x + radiusX;
+    //     int minY = -((int)entity.pos.y + radiusY);
+    //     int maxY = -((int)entity.pos.y - radiusY);
+
+    //     if (minX < 0 || minY < 0 || maxX > mapWorldWidth || maxY > mapWorldHeight) return;
+
+    //     for (int i = minX; i <= maxX; i++)
+    //     {
+    //         for (int j = minY; j <= maxY; j++)
+    //         {
+    //             if (i < 0 || j < 0 || i > mapWorldWidth || j > mapWorldHeight) continue;
+    //             TileData tileData = GetTileData(i, j);
+    //             if (tileData == null || tileData.blockedByBuilding || !entity.buildingData.terrainType.isValidPosition(tileData)) continue;
+    //             tileData.blockedByBuilding = true;
+    //         }
+    //     }
+    // }
 }

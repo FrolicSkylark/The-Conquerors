@@ -34,7 +34,7 @@ namespace TheConquerors.Client.Game.Entity
 
         public static Troop FromSceneEntityInfo(SceneEntityInfo info)
         {
-            Troop entity = new Troop(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), info.Building.BuildingId);
+            Troop entity = new Troop(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), info.Troop.TroopId);
 
             foreach (var (k, v) in info.FightPropMap)
             {
@@ -62,6 +62,16 @@ namespace TheConquerors.Client.Game.Entity
             }
 
             return proto;
+        }
+
+        public override void onCreate()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public override void onDestory()
+        {
+            Destroy(this.gameObject);
         }
     }
 }
