@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3012886710693578360}
   - component: {fileID: 1908211108579264748}
   m_Layer: 5
-  m_Name: BaseUI
+  m_Name: BuildingsUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
