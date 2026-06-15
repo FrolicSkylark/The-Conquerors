@@ -114,8 +114,8 @@
             }
         ],
         "dimensions": [
-            3,
-            3
+            2,
+            2
         ],
         "prefabPath": "Prefabs/Buildings/Mining Rig"
     },

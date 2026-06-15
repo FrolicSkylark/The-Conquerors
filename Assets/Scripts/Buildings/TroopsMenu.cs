@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using TheConquerors.Client.Data;
+using System.Collections.Generic;
 
 public class TroopsMenu : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class TroopsMenu : MonoBehaviour
     private SliderInt slider;
     private VisualElement menuWrapper;
     private BuildingSpawn SelectedBuilding;
+    private List<Label> costLabels = new List<Label>();
 
     private void Awake()
     {
@@ -18,22 +20,20 @@ public class TroopsMenu : MonoBehaviour
 
     private void Start()
     {
-        if (uiDocument == null)
-        {
-            Debug.LogError("TroopsMenu: No UIDocument assigned!");
-        }
+        if (uiDocument == null) Debug.LogError("TroopsMenu: No UIDocument assigned!");
         menuWrapper.style.display = DisplayStyle.None;
     }
 
     private void OnEnable()
     {
-        if (menuWrapper != null) menuWrapper.style.display = DisplayStyle.None;
-
         VisualElement root = uiDocument.rootVisualElement;
         menuWrapper = root.Q<VisualElement>("MenuWrapper");
         troopMenu = root.Q<VisualElement>("TroopMenu");
         slider = root.Q<SliderInt>("Slider");
-        slider.showInputField = true;
+
+        if (slider != null) slider.showInputField = true;
+        if (menuWrapper != null) menuWrapper.style.display = DisplayStyle.None;
+
         BuildingSpawn.OnBuildingSelected += ShowBuildingMenu;
         BuildingSpawn.OnBuildingDeselected += HideBuildingMenu;
     }
@@ -60,14 +60,42 @@ public class TroopsMenu : MonoBehaviour
         }
     }
 
+    private void UpdateAllCosts(int multiplier)
+    {
+        if (SelectedBuilding == null) return;
+
+        for (int i = 0; i < costLabels.Count; i++)
+        {
+            uint unitID = SelectedBuilding.spawnableUnitsID[i];
+            float baseCost = GameData.troopDataMap[unitID].cost;
+
+            costLabels[i].text = (baseCost * multiplier).ToString();
+        }
+    }
+
+    private void OnSliderMoved(ChangeEvent<int> evt)
+    {
+        UpdateAllCosts(evt.newValue);
+    }
+
     private void ShowBuildingMenu(BuildingSpawn building)
     {
         SelectedBuilding = building;
         menuWrapper.style.display = DisplayStyle.Flex;
+
+        if (slider != null)
+        {
+            slider.UnregisterValueChangedCallback(OnSliderMoved);
+            slider.RegisterValueChangedCallback(OnSliderMoved);
+        }
+
         troopMenu.Clear();
+        costLabels.Clear();
+        int currentMultiplier = slider != null ? slider.value : 1;
 
         foreach (uint unitId in building.spawnableUnitsID)
         {
+            float baseCost = GameData.troopDataMap[unitId].cost;
             GameObject troopPrefab = Resources.Load<GameObject>(GameData.troopDataMap[unitId].prefabPath);
             Button newButton = new Button();
             SpriteRenderer sr = troopPrefab.GetComponentInChildren<SpriteRenderer>();
@@ -103,18 +131,27 @@ public class TroopsMenu : MonoBehaviour
             newButton.clicked += () =>
             {
                 int amountToSpawn = slider != null ? slider.value : 1;
-                SelectedBuilding.StartSpawningUnit(unitId, amountToSpawn);
-                HideBuildingMenu();
+                int totalCost = (int)baseCost * amountToSpawn;
+
+                if (ResourcesManager.Instance.SpendGold(totalCost))
+                {
+                    SelectedBuilding.StartSpawningUnit(unitId, amountToSpawn);
+                    HideBuildingMenu();
+                }
+                else
+                {
+                    Debug.LogWarning("Not enough gold to spawn these troops!");
+                }
             };
 
             //Show troop cost below the button
-            float cost = GameData.troopDataMap[unitId].cost;
             Label costLabel = new Label();
-            costLabel.text = cost.ToString();
+            costLabel.text = (baseCost * currentMultiplier).ToString();
             costLabel.style.color = new StyleColor(Color.white);
             costLabel.style.fontSize = 16;
             costLabel.style.marginTop = 2;
 
+            costLabels.Add(costLabel);
             troopCell.Add(newButton);
             troopCell.Add(costLabel);
             troopMenu.Add(troopCell);
