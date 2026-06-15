@@ -102,7 +102,7 @@
     },
     {
         "id": 2002,
-        "name": "OilRig",
+        "name": "MiningRig",
         "buildingType": "RESOURCE",
         "hp": 1000,
         "cost": 0,
@@ -114,10 +114,10 @@
             }
         ],
         "dimensions": [
-            3,
-            3
+            2,
+            2
         ],
-        "prefabPath": "Prefabs/Default"
+        "prefabPath": "Prefabs/Buildings/Mining Rig"
     },
     {
         "id": 2003,
