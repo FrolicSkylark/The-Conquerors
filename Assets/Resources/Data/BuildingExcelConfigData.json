@@ -20,7 +20,7 @@
         "name": "Barracks",
         "buildingType": "SPAWNER",
         "hp": 1000,
-        "cost": 0,
+        "cost": 100,
         "terrainType": "LAND",
         "spawnables": [
             100001,
@@ -37,7 +37,7 @@
         "name": "Armoury",
         "buildingType": "SPAWNER",
         "hp": 1000,
-        "cost": 0,
+        "cost": 1000,
         "terrainType": "LAND",
         "spawnables": [
             100003
@@ -53,7 +53,7 @@
         "name": "AirCraft Carrier",
         "buildingType": "SPAWNER",
         "hp": 1000,
-        "cost": 0,
+        "cost": 1250,
         "terrainType": "SEA",
         "spawnables": [
             100005,
@@ -70,7 +70,7 @@
         "name": "Naval Dock",
         "buildingType": "SPAWNER",
         "hp": 1000,
-        "cost": 0,
+        "cost": 750,
         "terrainType": "SEA",
         "spawnables": [
             100004

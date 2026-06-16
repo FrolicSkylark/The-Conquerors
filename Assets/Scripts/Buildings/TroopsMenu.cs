@@ -7,6 +7,7 @@ public class TroopsMenu : MonoBehaviour
 {
     public UIDocument uiDocument;
     public Camera mainCamera;
+    public Sprite coinSprite;
     private VisualElement troopMenu;
     private SliderInt slider;
     private VisualElement menuWrapper;
@@ -131,7 +132,7 @@ public class TroopsMenu : MonoBehaviour
             newButton.clicked += () =>
             {
                 int amountToSpawn = slider != null ? slider.value : 1;
-                int totalCost = (int)baseCost * amountToSpawn;
+                float totalCost = baseCost * amountToSpawn;
 
                 if (ResourcesManager.Instance.SpendGold(totalCost))
                 {
@@ -145,15 +146,28 @@ public class TroopsMenu : MonoBehaviour
             };
 
             //Show troop cost below the button
+            VisualElement costContainer = new VisualElement();
+            costContainer.style.flexDirection = FlexDirection.Row;
+            costContainer.style.alignItems = Align.Center;
+
+            VisualElement goldIcon = new VisualElement();
+            if (coinSprite != null)
+            {
+                goldIcon.style.backgroundImage = new StyleBackground(coinSprite);
+                goldIcon.style.width = 36;
+                goldIcon.style.height = 32;
+            }
+
             Label costLabel = new Label();
             costLabel.text = (baseCost * currentMultiplier).ToString();
             costLabel.style.color = new StyleColor(Color.white);
             costLabel.style.fontSize = 16;
-            costLabel.style.marginTop = 2;
 
+            costContainer.Add(costLabel);
             costLabels.Add(costLabel);
+            costContainer.Add(goldIcon);
             troopCell.Add(newButton);
-            troopCell.Add(costLabel);
+            troopCell.Add(costContainer);
             troopMenu.Add(troopCell);
         }
     }

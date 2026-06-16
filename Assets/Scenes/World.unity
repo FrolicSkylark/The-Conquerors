@@ -214,6 +214,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingsUI
   uiDocument: {fileID: 1887381401}
+  coinSprite: {fileID: 21300000, guid: 99de1c481df749449b3434d6c9e18203, type: 3}
   buildingButtonContainer: BuildingButtons
 --- !u!4 &89223924
 Transform:
@@ -900,6 +901,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TroopsMenu
   uiDocument: {fileID: 1544115239}
   mainCamera: {fileID: 519420031}
+  coinSprite: {fileID: 21300000, guid: 99de1c481df749449b3434d6c9e18203, type: 3}
 --- !u!4 &1845812386
 Transform:
   m_ObjectHideFlags: 0
