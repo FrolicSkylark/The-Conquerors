@@ -8,6 +8,7 @@ public class BuildingUI : MonoBehaviour
 {
     [Header("UI")]
     public UIDocument uiDocument;
+    public Sprite coinSprite;
 
     [SerializeField] private string buildingButtonContainer = "BuildingButtons";
 
@@ -17,6 +18,7 @@ public class BuildingUI : MonoBehaviour
     public static Vector2 ClosedOffset = new Vector2(0, 0);
     public static Vector2 OpenOffset = new Vector2(0, -550);
     private static bool isMenuOpen = false;
+    private List<Label> costLabels = new List<Label>();
 
     private void Start()
     {
@@ -32,7 +34,7 @@ public class BuildingUI : MonoBehaviour
         }
 
         VisualElement root = uiDocument.rootVisualElement;
-        VisualElement buttonContainer = root.Q<VisualElement>(buildingButtonContainer);
+        ScrollView buttonContainer = root.Q<ScrollView>(buildingButtonContainer);
 
         if (buttonContainer == null)
         {
@@ -40,6 +42,9 @@ public class BuildingUI : MonoBehaviour
             return;
         }
 
+        buttonContainer.contentContainer.style.flexDirection = FlexDirection.Row;
+        buttonContainer.contentContainer.style.flexWrap = Wrap.Wrap;
+        buttonContainer.contentContainer.style.justifyContent = Justify.FlexStart;
         buttonContainer.Clear();
 
         foreach (var (k, v) in GameData.buildingDataMap)
@@ -48,6 +53,14 @@ public class BuildingUI : MonoBehaviour
             if (buildingPrefab == null) continue;
             Button newButton = new Button();
             newButton.text = "";
+            float baseCost = GameData.buildingDataMap[k].cost;
+            // Create a container for the button and cost label
+            VisualElement buildingCell = new VisualElement();
+            buildingCell.style.flexDirection = FlexDirection.Column;
+            buildingCell.style.alignItems = Align.Center;
+            buildingCell.style.marginRight = 5;
+            buildingCell.style.marginBottom = 5;
+
             if (buildingPrefab != null)
             {
                 // For making button
@@ -73,6 +86,28 @@ public class BuildingUI : MonoBehaviour
                 {
                     Debug.LogWarning($"Prefab for {buildingPrefab} is missing a SpriteRenderer!");
                 }
+
+                VisualElement costContainer = new VisualElement();
+                costContainer.style.flexDirection = FlexDirection.Row;
+                costContainer.style.alignItems = Align.Center;
+                VisualElement goldIcon = new VisualElement();
+
+                if (coinSprite != null)
+                {
+                    goldIcon.style.backgroundImage = new StyleBackground(coinSprite);
+                    goldIcon.style.width = 54;
+                    goldIcon.style.height = 48;
+                }
+
+                Label costLabel = new Label();
+                costLabel.text = baseCost.ToString();
+                costLabel.style.color = new StyleColor(Color.white);
+                costLabel.style.fontSize = 16;
+
+                costContainer.Add(costLabel);
+                costContainer.Add(goldIcon);
+                buildingCell.Add(newButton);
+                buildingCell.Add(costContainer);
             }
 
             // Begin building dragging using left mouse
@@ -81,14 +116,22 @@ public class BuildingUI : MonoBehaviour
                 // Left mouse button
                 if (evt.button != 0) return;
 
-                // Pass building ID to BuildingController when button is clicked
-                BuildingController.BeginBuildingDrag(k);
+                // Check if have enough gold
+                if (ResourcesManager.Instance.SpendGold(baseCost))
+                {
+                    // Pass building ID to BuildingController when button is clicked
+                    BuildingController.BeginBuildingDrag(k);
 
-                // Set pointer to stay at button until release
-                newButton.CapturePointer(evt.pointerId);
+                    // Set pointer to stay at button until release
+                    newButton.CapturePointer(evt.pointerId);
 
-                // Prevent clicking things on the map while dragging
-                evt.StopPropagation();
+                    // Prevent clicking things on the map while dragging
+                    evt.StopPropagation();
+                }
+                else
+                {
+                    Debug.LogWarning("Not enough gold to by this building!");
+                }
             }, TrickleDown.TrickleDown);
 
             // Stop dragging and attempt to place building
@@ -101,7 +144,7 @@ public class BuildingUI : MonoBehaviour
                 evt.StopPropagation();
             });
 
-            buttonContainer.Add(newButton);
+            buttonContainer.Add(buildingCell);
         }
     }
 
