@@ -21,6 +21,7 @@ namespace TheConquerors.Client.Data
 
             jsonSettings.Converters.Add(new StringEnumConverter());
 
+            loadFromFile("Assets\\Resources\\Data\\MapExcelConfigData.json", GameData.mapDataMap, x => x.id);
             loadFromFile("Assets\\Resources\\Data\\BuildingExcelConfigData.json", GameData.buildingDataMap, x => x.id);
             loadFromFile("Assets\\Resources\\Data\\ProjectileExcelConfigData.json", GameData.projectileDataMap, x => x.id);
             loadFromFile("Assets\\Resources\\Data\\TroopExcelConfigData.json", GameData.troopDataMap, x => x.id);

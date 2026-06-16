@@ -4,7 +4,7 @@ namespace TheConquerors.Client.Data.Common
 {
     public record ResourceData
     {
-        public ResourceType resourceType { get; } = default;
-        public int amountPerLevel { get; } = 0;
+        public ResourceType resourceType { get; set; } = default;
+        public int amountPerLevel { get; set; } = 0;
     }
 }

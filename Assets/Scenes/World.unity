@@ -594,10 +594,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209e067be902e344aa8b7e44f6368b9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
-  panSpeed: 10
+  panSpeed: 15
   zoomSpeed: 200
   minZoom: 2
-  maxZoom: 8
+  maxZoom: 10
 --- !u!114 &519420034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -931,6 +931,7 @@ GameObject:
   - component: {fileID: 1848279527}
   - component: {fileID: 1848279528}
   - component: {fileID: 1848279529}
+  - component: {fileID: 1848279530}
   m_Layer: 0
   m_Name: WorldInit
   m_TagString: Untagged
@@ -1013,6 +1014,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4be8efd4d0c991646ab36484bd3a04f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TheConquerors.Client.Game.World.World
+--- !u!114 &1848279530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1848279523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 837d5ccbabfe7634085ba6a0f2ada450, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestSpawn
+  toCall: 0
 --- !u!114 &1887381401 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1908211108579264748, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}

@@ -21,7 +21,7 @@ namespace TheConquerors.Client.Game.Entity
 
         public static Area FromSceneEntityInfo(SceneEntityInfo info)
         {
-            Area entity = new Area(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), info.Building.BuildingId);
+            Area entity = new Area(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), info.Area.AreaId);
 
             foreach (var (k, v) in info.FightPropMap)
             {
@@ -56,6 +56,16 @@ namespace TheConquerors.Client.Game.Entity
             // TODO: Switch case for each area type
 
             return true;
+        }
+
+        public override void onCreate()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public override void onDestroy()
+        {
+            Destroy(this.gameObject);
         }
     }
 }

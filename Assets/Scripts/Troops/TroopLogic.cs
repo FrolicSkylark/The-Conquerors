@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using TheConquerors.Client.Data;
 using TheConquerors.Client.Game.Entity;
+using System;
 
 public class TroopLogic : MonoBehaviour
 {
@@ -28,27 +29,31 @@ public class TroopLogic : MonoBehaviour
     private void Start()
     {
         SetSelected(false);
-        pathfinder = Object.FindFirstObjectByType<Pathfinder>();
+        pathfinder = UnityEngine.Object.FindFirstObjectByType<Pathfinder>();
     }
 
     private void Update()
     {
         if (isMoving && currentPath != null)
         {
-            Vector3 currentWaypoint = currentPath[pathIndex];
-            RotateTowards(currentWaypoint);
-            transform.position = Vector3.MoveTowards(transform.position, currentWaypoint, GameData.troopDataMap[troopId].speed * Time.deltaTime);
-
-            if (Vector3.Distance(transform.position, currentWaypoint) < 0.1f)
+            try
             {
-                pathIndex++;
+                Vector3 currentWaypoint = currentPath[pathIndex];
+                RotateTowards(currentWaypoint);
+                transform.position = Vector3.MoveTowards(transform.position, currentWaypoint, GameData.troopDataMap[troopId].speed * Time.deltaTime);
 
-                if (pathIndex >= currentPath.Count)
+                if (Vector3.Distance(transform.position, currentWaypoint) < 0.1f)
                 {
-                    isMoving = false;
-                    currentPath = null;
+                    pathIndex++;
+
+                    if (pathIndex >= currentPath.Count)
+                    {
+                        isMoving = false;
+                        currentPath = null;
+                    }
                 }
             }
+            catch (Exception ignored) { }
         }
     }
 
@@ -66,7 +71,7 @@ public class TroopLogic : MonoBehaviour
 
         if (currentPath != null && currentPath.Count > 0)
         {
-            Vector3 randomOffset = new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(-0.5f, 0.5f), 0);
+            Vector3 randomOffset = new Vector3(UnityEngine.Random.Range(-0.5f, 0.5f), UnityEngine.Random.Range(-0.5f, 0.5f), 0);
             for (int i = 0; i < currentPath.Count; i++)
             {
                 currentPath[i] += randomOffset;

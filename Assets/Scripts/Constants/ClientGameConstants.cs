@@ -7,6 +7,13 @@ using UnityEngine.Tilemaps;
 
 public class ClientGameConstants
 {
+    public static readonly uint mapId = 101;
+
+    public static readonly float PAN_SPEED = 15f;
+    public static readonly float ZOOM_SPEED = 200f;
+    public static readonly float MIN_ZOOM = 2f;
+    public static readonly float MAX_ZOOM = 10f;
+
     public static readonly int TILE_SIZE = 1;
 
     public static readonly float SPAWN_RADIUS = TILE_SIZE * 0.5f;

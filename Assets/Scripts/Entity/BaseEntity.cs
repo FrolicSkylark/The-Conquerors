@@ -81,5 +81,9 @@ namespace TheConquerors.Client.Game.Entity
         }
 
         public abstract SceneEntityInfo ToSceneEntityInfo();
+
+        public abstract void onCreate();
+
+        public abstract void onDestroy();
     }
 }

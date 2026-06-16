@@ -21,7 +21,7 @@ namespace TheConquerors.Client.Game.Entity
 
         public static Projectile FromSceneEntityInfo(SceneEntityInfo info)
         {
-            Projectile entity = new Projectile(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), info.Building.BuildingId);
+            Projectile entity = new Projectile(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), info.Projectile.ProjectileId);
 
             foreach (var (k, v) in info.FightPropMap)
             {
@@ -49,6 +49,16 @@ namespace TheConquerors.Client.Game.Entity
             }
 
             return proto;
+        }
+
+        public override void onCreate()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public override void onDestroy()
+        {
+            Destroy(this.gameObject);
         }
     }
 }

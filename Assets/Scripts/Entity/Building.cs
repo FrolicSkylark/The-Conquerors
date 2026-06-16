@@ -21,9 +21,12 @@ namespace TheConquerors.Client.Game.Entity
             this.buildingID = buildingID;
             this.buildingData = GameData.buildingDataMap[buildingID];
 
-            // TODO: Instantiate GO here to keep ref to it
+            // Instantiate Game Object
             this.gameObject = Instantiate(Resources.Load<GameObject>(buildingData.prefabPath));
             gameObject.transform.position = pos.ToUnityVector();
+
+            BuildingSpawn logic = gameObject.AddComponent<BuildingSpawn>();
+            logic.Initialize(this);
 
             SpriteRenderer sr = gameObject.GetComponent<SpriteRenderer>();
             UnityEngine.Vector2 spriteSize = sr.sprite.bounds.size;
@@ -32,6 +35,9 @@ namespace TheConquerors.Client.Game.Entity
                 buildingData.dimensions[1] / spriteSize.y,
                 1f
             );
+
+            // Mark the tiles as occupied
+            onCreate();
         }
 
         public static Building FromSceneEntityInfo(SceneEntityInfo info)
@@ -64,6 +70,17 @@ namespace TheConquerors.Client.Game.Entity
             }
 
             return proto;
+        }
+
+        public override void onCreate()
+        {
+            MapController.ModifyObstacleToMap(this, true);
+        }
+
+        public override void onDestroy()
+        {
+            Destroy(this.gameObject);
+            MapController.ModifyObstacleToMap(this, false);
         }
     }
 }
