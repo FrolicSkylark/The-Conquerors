@@ -8,8 +8,7 @@ namespace TheConquerors.Client.Data.Excel
     {
         public string name { get; set; } = "";
         public string fileName { get; set; } = "";
-        public float camPosX { get; set; } = 0;
-        public float camPosY { get; set; } = 0;
+        public List<PlayerSpawnData> playerSpawns { get; set; } = new();
         public List<InitialSpawnData> initialSpawns { get; set; } = new();
     }
 }

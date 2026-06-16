@@ -73,15 +73,10 @@ public class CameraController : MonoBehaviour
         transform.position = new Vector3(clampedX, clampedY, transform.position.z);
     }
 
-    public void MoveToPosition(Vector2 targetPosition)
-    {
-        transform.position = new Vector3(targetPosition.x, targetPosition.y, transform.position.z);
-        HandleClamping();
-    }
-
     public static void MoveCameraTo(Vector2 targetPosition)
     {
         if (Instance == null) return;
-        Instance.MoveToPosition(targetPosition);
+        Instance.transform.position = new Vector3(targetPosition.x, targetPosition.y, Instance.transform.position.z);
+        Instance.HandleClamping();
     }
 }

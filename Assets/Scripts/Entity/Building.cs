@@ -77,7 +77,7 @@ namespace TheConquerors.Client.Game.Entity
             MapController.ModifyObstacleToMap(this, true);
         }
 
-        public override void onDestory()
+        public override void onDestroy()
         {
             Destroy(this.gameObject);
             MapController.ModifyObstacleToMap(this, false);

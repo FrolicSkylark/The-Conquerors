@@ -56,7 +56,7 @@ namespace TheConquerors.Client.Game.Entity
             throw new System.NotImplementedException();
         }
 
-        public override void onDestory()
+        public override void onDestroy()
         {
             Destroy(this.gameObject);
         }

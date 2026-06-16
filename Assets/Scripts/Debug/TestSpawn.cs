@@ -12,73 +12,70 @@ public class TestSpawn : MonoBehaviour
 
     private void Start()
     {
-        Spawn();
-        MoveCam();
+        Spawn(1);
+        MoveCam(1);
     }
 
-    private void Update()
-    {
-        if (!toCall) return;
+    // private void Update()
+    // {
+    //     if (!toCall) return;
 
-        toCall = false;
-        Spawn();
-    }
+    //     toCall = false;
+    //     Spawn(1);
+    // }
 
-    public void Spawn()
+    public void Spawn(int controllerId)
     {
         SceneEntityAppearNotify proto = new SceneEntityAppearNotify();
 
+        float camX = GameData.mapDataMap[ClientGameConstants.mapId].playerSpawns[controllerId - 1].camPosX;
+        float camY = GameData.mapDataMap[ClientGameConstants.mapId].playerSpawns[controllerId - 1].camPosY;
+
         foreach (InitialSpawnData data in GameData.mapDataMap[ClientGameConstants.mapId].initialSpawns)
         {
-            Debug.Log($"Spawning: {data.entityType}");
-            Debug.Log($"Spawning: {data.resourceId}");
-
+            BaseEntity temp;
+            float posX = camX - data.offsetX;
+            float posY = camY + data.offsetY;
             switch (data.entityType)
             {
                 case TheConquerors.Client.Game.Enum.EntityType.AREA:
                     {
-                        Area temp = new Area(1, 1, new Position2D(data.offsetX, data.offsetY), data.resourceId);
-                        proto.EntityList.Add(temp.ToSceneEntityInfo());
-                        temp.onDestory();
+                        temp = new Area(1, 1, new Position2D(posX, posY), data.resourceId);
                         break;
                     }
                 case TheConquerors.Client.Game.Enum.EntityType.BUILDING:
                     {
-                        Building temp = new Building(1, 1, new Position2D(data.offsetX, data.offsetY), data.resourceId);
-                        proto.EntityList.Add(temp.ToSceneEntityInfo());
-                        temp.onDestory();
+                        temp = new Building(1, 1, new Position2D(posX, posY), data.resourceId);
                         break;
                     }
                 case TheConquerors.Client.Game.Enum.EntityType.PROJECTILE:
                     {
-                        Projectile temp = new Projectile(1, 1, new Position2D(data.offsetX, data.offsetY), data.resourceId);
-                        proto.EntityList.Add(temp.ToSceneEntityInfo());
-                        temp.onDestory();
+                        temp = new Projectile(1, 1, new Position2D(posX, posY), data.resourceId);
                         break;
                     }
                 case TheConquerors.Client.Game.Enum.EntityType.TROOP:
                     {
-                        Troop temp = new Troop(1, 1, new Position2D(data.offsetX, data.offsetY), data.resourceId);
-                        proto.EntityList.Add(temp.ToSceneEntityInfo());
-                        temp.onDestory();
+                        temp = new Troop(1, 1, new Position2D(posX, posY), data.resourceId);
                         break;
                     }
                 default:
                     Debug.Log("[Test Spawn] Unknown entity type!");
-                    break;
+                    return;
             }
+            proto.EntityList.Add(temp.ToSceneEntityInfo());
+            temp.onDestroy();
         }
         BasePacket packet = new BasePacket(1, PacketOpCodes.SceneEntityAppearNotify, proto.ToByteArray());
         GameClientManager.client.packetRouter.HandlePacket(null, packet);
         toCall = false;
     }
 
-    public void MoveCam()
+    public void MoveCam(int controllerId)
     {
         CameraController.MoveCameraTo(
             new UnityEngine.Vector2(
-                GameData.mapDataMap[ClientGameConstants.mapId].camPosX,
-                GameData.mapDataMap[ClientGameConstants.mapId].camPosY
+                GameData.mapDataMap[ClientGameConstants.mapId].playerSpawns[controllerId - 1].camPosX,
+                GameData.mapDataMap[ClientGameConstants.mapId].playerSpawns[controllerId - 1].camPosY
                 )
             );
     }
