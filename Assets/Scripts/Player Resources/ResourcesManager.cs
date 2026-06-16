@@ -6,10 +6,7 @@ public class ResourcesManager : MonoBehaviour
     public static ResourcesManager Instance { get; private set; }
 
     [Header("Gold")]
-    [SerializeField] private int startingGold = 500;
-    private float currentGold;
-
-    public static event Action<int> OnGoldChanged;
+    public int currentGold;
 
     private void Awake()
     {
@@ -20,28 +17,29 @@ public class ResourcesManager : MonoBehaviour
     //Starting gold
     private void Start()
     {
-        currentGold = startingGold;
-        OnGoldChanged?.Invoke((int)currentGold);
+        currentGold = ClientGameConstants.INITIAL_GOLD;
+        ResourcesUI.UpdateGoldDisplay(currentGold);
     }
 
     //Mining Rigs call this
-    public void AddGold(float amount)
+    public void AddGold(int amount)
     {
         currentGold += amount;
-        OnGoldChanged?.Invoke((int)currentGold);
+        ResourcesUI.UpdateGoldDisplay(currentGold);
+    }
+
+
+    public bool IsCanAfford(int amount)
+    {
+        if (currentGold >= amount) return true;
+        else return false;
     }
 
     //Check whether can afford stuff, if yes, then buy stuff
-    public bool SpendGold(float amount)
+    public void SpendGold(int amount)
     {
-        if (currentGold >= amount)
-        {
-            currentGold -= amount;
-            OnGoldChanged?.Invoke((int)currentGold);
-            return true;
-        }
-
-        //Purchase denied
-        return false;
+        if (!IsCanAfford(amount)) return;
+        currentGold -= amount;
+        ResourcesUI.UpdateGoldDisplay(currentGold);
     }
 }

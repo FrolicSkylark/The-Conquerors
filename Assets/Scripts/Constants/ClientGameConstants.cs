@@ -20,6 +20,8 @@ public class ClientGameConstants
 
     public static readonly int ENTITY_BITWISE_SHIFT_CONSTANT = 21;
 
+    public static readonly int INITIAL_GOLD = 500;
+
     public static readonly Dictionary<char, TileMapping> TILE_MAPPING_MAP = new()
     {
         { 'G', new TileMapping {

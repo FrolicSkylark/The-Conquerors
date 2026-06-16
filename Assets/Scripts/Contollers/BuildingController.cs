@@ -78,7 +78,7 @@ public class BuildingController : MonoBehaviour
             Destroy(currentBuilding);
             Building entity = new Building(1, 1, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
             GameWorld.addEntity(entity);
-            //MapController.AddObstacleToMap(entity);
+            ResourcesManager.Instance.SpendGold(entity.buildingData.cost);
             currentBuilding = null;
             isDraggingBuilding = false;
         }

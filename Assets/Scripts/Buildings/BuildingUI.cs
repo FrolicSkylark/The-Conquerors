@@ -53,7 +53,7 @@ public class BuildingUI : MonoBehaviour
             if (buildingPrefab == null) continue;
             Button newButton = new Button();
             newButton.text = "";
-            float baseCost = GameData.buildingDataMap[k].cost;
+            int baseCost = GameData.buildingDataMap[k].cost;
             // Create a container for the button and cost label
             VisualElement buildingCell = new VisualElement();
             buildingCell.style.flexDirection = FlexDirection.Column;
@@ -117,7 +117,7 @@ public class BuildingUI : MonoBehaviour
                 if (evt.button != 0) return;
 
                 // Check if have enough gold
-                if (ResourcesManager.Instance.SpendGold(baseCost))
+                if (ResourcesManager.Instance.IsCanAfford(baseCost))
                 {
                     // Pass building ID to BuildingController when button is clicked
                     BuildingController.BeginBuildingDrag(k);

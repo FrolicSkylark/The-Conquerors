@@ -96,7 +96,7 @@ public class TroopsMenu : MonoBehaviour
 
         foreach (uint unitId in building.spawnableUnitsID)
         {
-            float baseCost = GameData.troopDataMap[unitId].cost;
+            int baseCost = GameData.troopDataMap[unitId].cost;
             GameObject troopPrefab = Resources.Load<GameObject>(GameData.troopDataMap[unitId].prefabPath);
             Button newButton = new Button();
             SpriteRenderer sr = troopPrefab.GetComponentInChildren<SpriteRenderer>();
@@ -132,10 +132,11 @@ public class TroopsMenu : MonoBehaviour
             newButton.clicked += () =>
             {
                 int amountToSpawn = slider != null ? slider.value : 1;
-                float totalCost = baseCost * amountToSpawn;
+                int totalCost = baseCost * amountToSpawn;
 
-                if (ResourcesManager.Instance.SpendGold(totalCost))
+                if (ResourcesManager.Instance.IsCanAfford(totalCost))
                 {
+                    ResourcesManager.Instance.SpendGold(totalCost);
                     SelectedBuilding.StartSpawningUnit(unitId, amountToSpawn);
                     HideBuildingMenu();
                 }
