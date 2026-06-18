@@ -76,9 +76,15 @@ public class BuildingController : MonoBehaviour
             currentBuilding.transform.position = lastValidPosition;
             // [S] Send Req to server
             Destroy(currentBuilding);
-            Building entity = new Building(1, 1, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
+            GameObject prefabToSpawn = Resources.Load<GameObject>(buildingData.prefabPath);
+            GameObject spawnedBuilding = Instantiate(prefabToSpawn, lastValidPosition, Quaternion.identity);
+            Building entity = spawnedBuilding.GetComponent<Building>();
+            if (entity == null)
+            {
+                entity = spawnedBuilding.AddComponent<Building>();
+            }
+            entity.InitializeBuilding(1, 1, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
             GameWorld.addEntity(entity);
-            //MapController.AddObstacleToMap(entity);
             currentBuilding = null;
             isDraggingBuilding = false;
         }

@@ -11,38 +11,48 @@ namespace TheConquerors.Client.Game.Entity
 {
     public class Building : BaseEntity
     {
-        public uint buildingID { get; } = 0;
+        public uint buildingID { get; private set; } = 0;
         public BuildingData buildingData;
 
-        public Building(uint controllerID, uint teamID, Position2D pos, uint buildingID) : base(controllerID, teamID, pos)
+        public void InitializeBuilding(uint controllerID, uint teamID, Position2D pos, uint buildingID)
         {
+            base.InitializeEntity(controllerID, teamID, pos);
+
             this.entityType = Enum.EntityType.BUILDING;
             this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.buildingID = buildingID;
             this.buildingData = GameData.buildingDataMap[buildingID];
 
-            // Instantiate Game Object
-            this.gameObject = Instantiate(Resources.Load<GameObject>(buildingData.prefabPath));
-            gameObject.transform.position = pos.ToUnityVector();
+            BuildingSpawn logic = this.gameObject.GetComponent<BuildingSpawn>();
+            if (logic == null) logic = this.gameObject.AddComponent<BuildingSpawn>();
 
-            BuildingSpawn logic = gameObject.AddComponent<BuildingSpawn>();
             logic.Initialize(this);
+            SpriteRenderer sr = this.gameObject.GetComponent<SpriteRenderer>();
 
-            SpriteRenderer sr = gameObject.GetComponent<SpriteRenderer>();
-            UnityEngine.Vector2 spriteSize = sr.sprite.bounds.size;
-            gameObject.transform.localScale = new Vector3(
-                buildingData.dimensions[0] / spriteSize.x,
-                buildingData.dimensions[1] / spriteSize.y,
-                1f
-            );
+            if (sr != null && sr.sprite != null)
+            {
+                UnityEngine.Vector2 spriteSize = sr.sprite.bounds.size;
+                this.gameObject.transform.localScale = new Vector3(
+                    buildingData.dimensions[0] / spriteSize.x,
+                    buildingData.dimensions[1] / spriteSize.y,
+                    1f
+                );
+            }
 
-            // Mark the tiles as occupied
             onCreate();
         }
 
         public static Building FromSceneEntityInfo(SceneEntityInfo info)
         {
-            Building entity = new Building(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), info.Building.BuildingId);
+            uint bId = info.Building.BuildingId;
+            BuildingData data = GameData.buildingDataMap[bId];
+            GameObject spawnedBuilding = Instantiate(Resources.Load<GameObject>(data.prefabPath));
+            spawnedBuilding.transform.position = Position2D.FromProtoVector(info.Pos).ToUnityVector();
+            Building entity = spawnedBuilding.GetComponent<Building>();
+
+            if (entity == null) entity = spawnedBuilding.AddComponent<Building>();
+
+            entity.InitializeBuilding(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), bId);
 
             foreach (var (k, v) in info.FightPropMap)
             {

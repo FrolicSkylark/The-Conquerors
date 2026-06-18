@@ -9,6 +9,7 @@
             "SEA",
             "AIR"
         ],
-        "targetGroupType": "ENEMY"
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Projectiles/sniper-projectile"
     }
 ]

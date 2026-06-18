@@ -69,9 +69,10 @@ public class BuildingSpawn : MonoBehaviour
         float spawnOffsetX = Mathf.Cos(theta) * ClientGameConstants.SPAWN_RADIUS;
         float spawnOffsetY = Mathf.Sin(theta) * ClientGameConstants.SPAWN_RADIUS;
         Vector3 spawnPosition = transform.position + new Vector3(spawnOffsetX, spawnOffsetY, 0f);
-
-        // Should be server sided
-        Troop entity = new Troop(1, 1, Position2D.FromUnityVector(spawnPosition), spawnId);
+        GameObject spawnedUnit = Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
+        Troop entity = spawnedUnit.GetComponent<Troop>();
+        entity.InitializeEntity(1, 1, Position2D.FromUnityVector(spawnPosition));
+        entity.entityID = spawnId;
         GameWorld.addEntity(entity);
 
         BeginNextInQueue();

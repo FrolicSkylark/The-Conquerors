@@ -18,10 +18,10 @@ namespace TheConquerors.Client.Game.Entity
         public Enum.TerrainType terrainType = Enum.TerrainType.INVALID; // Load from resources, done in subclasses
         public Dictionary<Enum.FightPropType, float> fightProps = new Dictionary<Enum.FightPropType, float>(); // Fill in World.cs
         public List<Skill.Ability> abilities = new List<Skill.Ability>(); // Fill in World.cs
+        private HealthBar unitHealthBar;
+        public float healthBarHeightOffset = 0f;
 
-        public GameObject gameObject;
-
-        public BaseEntity(uint controllerID, uint teamID, Position2D pos)
+        public void InitializeEntity(uint controllerID, uint teamID, Position2D pos)
         {
             // entityID = World.getNextEntityId();
             this.controllerID = controllerID;
@@ -29,9 +29,30 @@ namespace TheConquerors.Client.Game.Entity
             this.pos = pos;
         }
 
+        protected virtual void Start()
+        {
+            SpawnHealthBar();
+        }
+
         public Enum.EntityType getEntityTypeById(uint entityId)
         {
             return (Enum.EntityType)(entityId >> ClientGameConstants.ENTITY_BITWISE_SHIFT_CONSTANT);
+        }
+
+        private void SpawnHealthBar()
+        {
+            GameObject healthBarPrefab = Resources.Load<GameObject>("Prefabs/Resources/HealthBar");
+
+            if (healthBarPrefab != null)
+            {
+                GameObject spawnedBar = Instantiate(healthBarPrefab, this.transform);
+                spawnedBar.transform.localPosition = new Vector3(0, healthBarHeightOffset, 0);
+                unitHealthBar = spawnedBar.GetComponent<HealthBar>();
+            }
+            else
+            {
+                Debug.LogError("Could not find 'UniversalHealthBar' in the Resources folder!");
+            }
         }
 
         public float GetFightProp(Enum.FightPropType type)
@@ -53,8 +74,14 @@ namespace TheConquerors.Client.Game.Entity
         {
             // [S]
             float curHealthPoints = GetFightProp(Enum.FightPropType.CUR_HP);
+            float maxHealthPoints = GetFightProp(Enum.FightPropType.MAX_HP);
             curHealthPoints = Mathf.Max(curHealthPoints - damage, 0);
             SetFightProp(Enum.FightPropType.CUR_HP, curHealthPoints);
+
+            if (unitHealthBar != null)
+            {
+                unitHealthBar.UpdateHealthBar(curHealthPoints, maxHealthPoints);
+            }
 
             if (curHealthPoints <= 0)
             {
