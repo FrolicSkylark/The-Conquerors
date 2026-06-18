@@ -4,6 +4,7 @@ using System;
 using TheConquerors.Client.Data;
 using TheConquerors.Client.Game.Entity;
 using TheConquerors.Client.Game.World;
+using TheConquerors.Client.Data.Excel;
 
 public class BuildingSpawn : MonoBehaviour
 {
@@ -63,18 +64,23 @@ public class BuildingSpawn : MonoBehaviour
 
     private void FinishSpawningUnit()
     {
-        GameObject prefabToSpawn = Resources.Load<GameObject>(GameData.troopDataMap[spawnId].prefabPath);
         isSpawning = false;
+        TroopData data = GameData.troopDataMap[spawnId];
+        GameObject prefabToSpawn = Resources.Load<GameObject>(data.prefabPath);
         float theta = UnityEngine.Random.Range(0f, 360f) * Mathf.Deg2Rad;
         float spawnOffsetX = Mathf.Cos(theta) * ClientGameConstants.SPAWN_RADIUS;
         float spawnOffsetY = Mathf.Sin(theta) * ClientGameConstants.SPAWN_RADIUS;
         Vector3 spawnPosition = transform.position + new Vector3(spawnOffsetX, spawnOffsetY, 0f);
         GameObject spawnedUnit = Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
-        Troop entity = spawnedUnit.GetComponent<Troop>();
-        entity.InitializeEntity(1, 1, Position2D.FromUnityVector(spawnPosition));
-        entity.entityID = spawnId;
-        GameWorld.addEntity(entity);
 
+        Troop entity = spawnedUnit.GetComponent<Troop>();
+        if (entity == null)
+        {
+            entity = spawnedUnit.AddComponent<Troop>();
+        }
+        entity.InitializeTroop(1, 1, Position2D.FromUnityVector(spawnPosition), spawnId);
+
+        GameWorld.addEntity(entity);
         BeginNextInQueue();
     }
 

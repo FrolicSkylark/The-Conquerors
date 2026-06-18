@@ -19,8 +19,8 @@ namespace TheConquerors.Client.Game.Entity
         public Dictionary<Enum.FightPropType, float> fightProps = new Dictionary<Enum.FightPropType, float>(); // Fill in World.cs
         public List<Skill.Ability> abilities = new List<Skill.Ability>(); // Fill in World.cs
         private HealthBar unitHealthBar;
-        public float healthBarHeightOffset = 0f;
-
+        public float HPOffsetY = 0.6f;
+        public float HPOffsetX = -0.3f;
         public void InitializeEntity(uint controllerID, uint teamID, Position2D pos)
         {
             // entityID = World.getNextEntityId();
@@ -43,16 +43,10 @@ namespace TheConquerors.Client.Game.Entity
         {
             GameObject healthBarPrefab = Resources.Load<GameObject>("Prefabs/Resources/HealthBar");
 
-            if (healthBarPrefab != null)
-            {
-                GameObject spawnedBar = Instantiate(healthBarPrefab, this.transform);
-                spawnedBar.transform.localPosition = new Vector3(0, healthBarHeightOffset, 0);
-                unitHealthBar = spawnedBar.GetComponent<HealthBar>();
-            }
-            else
-            {
-                Debug.LogError("Could not find 'UniversalHealthBar' in the Resources folder!");
-            }
+            GameObject spawnedBar = Instantiate(healthBarPrefab);
+            spawnedBar.transform.localPosition = new Vector3(HPOffsetX, HPOffsetY, 0);
+            unitHealthBar = spawnedBar.GetComponent<HealthBar>();
+            unitHealthBar.SetupTarget(this.transform, HPOffsetY);
         }
 
         public float GetFightProp(Enum.FightPropType type)
