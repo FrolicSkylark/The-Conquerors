@@ -10,39 +10,32 @@ public class MapController : MonoBehaviour
     [Header("Map File")]
     public static string mapFileName;
 
-    [Header("Tilemaps")]
-    [SerializeField] private static GameObject grid;
-    [SerializeField] private static Tilemap baseTilemap;
+    private static GameObject grid;
+    private static Tilemap baseTilemap;
 
-    [SerializeField] private static Tilemap edgeUpTilemap;
-    [SerializeField] private static Tilemap edgeRightTilemap;
-    [SerializeField] private static Tilemap edgeDownTilemap;
-    [SerializeField] private static Tilemap edgeLeftTilemap;
+    private static Tilemap edgeUpTilemap;
+    private static Tilemap edgeRightTilemap;
+    private static Tilemap edgeDownTilemap;
+    private static Tilemap edgeLeftTilemap;
 
-    [SerializeField] private static Tilemap cornerUpRightTilemap;
-    [SerializeField] private static Tilemap cornerRightDownTilemap;
-    [SerializeField] private static Tilemap cornerDownLeftTilemap;
-    [SerializeField] private static Tilemap cornerLeftUpTilemap;
+    private static Tilemap cornerUpRightTilemap;
+    private static Tilemap cornerRightDownTilemap;
+    private static Tilemap cornerDownLeftTilemap;
+    private static Tilemap cornerLeftUpTilemap;
 
-    [SerializeField] private static Tilemap invCornerUpRightTilemap;
-    [SerializeField] private static Tilemap invCornerRightDownTilemap;
-    [SerializeField] private static Tilemap invCornerDownLeftTilemap;
-    [SerializeField] private static Tilemap invCornerLeftUpTilemap;
+    private static Tilemap invCornerUpRightTilemap;
+    private static Tilemap invCornerRightDownTilemap;
+    private static Tilemap invCornerDownLeftTilemap;
+    private static Tilemap invCornerLeftUpTilemap;
 
     [Header("Tile Settings")]
     public static int mapWorldWidth;
     public static int mapWorldHeight;
     public static TileData[,] mapGrid;
 
-    public static TileData GetTileData(int x, int y)
+    public void Initialize(uint mapId)
     {
-        if (x < 0 || x >= mapWorldWidth || y < 0 || y >= mapWorldHeight) return null;
-        return mapGrid[x, y];
-    }
-
-    void Awake()
-    {
-        mapFileName = GameData.mapDataMap[ClientGameConstants.mapId].fileName;
+        mapFileName = GameData.mapDataMap[mapId].fileName;
 
         GameObject gridPrefab = Resources.Load<GameObject>("Prefabs/MapLoading/Grid");
 
@@ -76,6 +69,43 @@ public class MapController : MonoBehaviour
         ValidateTilemaps();
         GenerateMap();
         CreateMapBounds();
+    }
+
+    private void OnDestroy()
+    {
+        ResetState();
+    }
+
+    public static void ResetState()
+    {
+        mapFileName = null;
+        mapWorldWidth = 0;
+        mapWorldHeight = 0;
+        mapGrid = null;
+
+        grid = null;
+        baseTilemap = null;
+
+        edgeUpTilemap = null;
+        edgeRightTilemap = null;
+        edgeDownTilemap = null;
+        edgeLeftTilemap = null;
+
+        cornerUpRightTilemap = null;
+        cornerRightDownTilemap = null;
+        cornerDownLeftTilemap = null;
+        cornerLeftUpTilemap = null;
+
+        invCornerUpRightTilemap = null;
+        invCornerRightDownTilemap = null;
+        invCornerDownLeftTilemap = null;
+        invCornerLeftUpTilemap = null;
+    }
+
+    public static TileData GetTileData(int x, int y)
+    {
+        if (x < 0 || x >= mapWorldWidth || y < 0 || y >= mapWorldHeight) return null;
+        return mapGrid[x, y];
     }
 
     static void ValidateTilemaps()
@@ -279,51 +309,18 @@ public class MapController : MonoBehaviour
         box.size = size;
     }
 
-    public static void ModifyObstacleToMap(Building entity, bool flag)
+    public static void ClearBuildingOccupancy()
     {
-        int radiusX = entity.buildingData.dimensions[0] / 2;
-        int radiusY = entity.buildingData.dimensions[1] / 2;
+        if (mapGrid == null)
+            return;
 
-        int minX = (int)entity.pos.x - radiusX;
-        int maxX = (int)entity.pos.x + radiusX;
-        int minY = -((int)entity.pos.y + radiusY);
-        int maxY = -((int)entity.pos.y - radiusY);
-
-        if (minX < 0 || minY < 0 || maxX > mapWorldWidth || maxY > mapWorldHeight) return;
-
-        for (int i = minX; i <= maxX; i++)
+        for (int x = 0; x < mapWorldWidth; x++)
         {
-            for (int j = minY; j <= maxY; j++)
+            for (int y = 0; y < mapWorldHeight; y++)
             {
-                if (i < 0 || j < 0 || i > mapWorldWidth || j > mapWorldHeight) continue;
-                TileData tileData = GetTileData(i, j);
-                if (tileData == null || !entity.buildingData.terrainType.isValidPosition(tileData)) continue;
-                tileData.blockedByBuilding = flag;
+                TileData tile = mapGrid[x, y];
+                if (tile != null) tile.blockedByBuilding = false;
             }
         }
     }
-
-    // public static void AddObstacleToMap(Building entity)
-    // {
-    //     int radiusX = entity.buildingData.dimensions[0] / 2;
-    //     int radiusY = entity.buildingData.dimensions[1] / 2;
-
-    //     int minX = (int)entity.pos.x - radiusX;
-    //     int maxX = (int)entity.pos.x + radiusX;
-    //     int minY = -((int)entity.pos.y + radiusY);
-    //     int maxY = -((int)entity.pos.y - radiusY);
-
-    //     if (minX < 0 || minY < 0 || maxX > mapWorldWidth || maxY > mapWorldHeight) return;
-
-    //     for (int i = minX; i <= maxX; i++)
-    //     {
-    //         for (int j = minY; j <= maxY; j++)
-    //         {
-    //             if (i < 0 || j < 0 || i > mapWorldWidth || j > mapWorldHeight) continue;
-    //             TileData tileData = GetTileData(i, j);
-    //             if (tileData == null || tileData.blockedByBuilding || !entity.buildingData.terrainType.isValidPosition(tileData)) continue;
-    //             tileData.blockedByBuilding = true;
-    //         }
-    //     }
-    // }
 }

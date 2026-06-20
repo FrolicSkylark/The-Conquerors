@@ -21,9 +21,9 @@ namespace TheConquerors.Client.Game.Entity
 
         public GameObject gameObject;
 
-        public BaseEntity(uint controllerID, uint teamID, Position2D pos)
+        public BaseEntity(uint entityId, uint controllerID, uint teamID, Position2D pos)
         {
-            // entityID = World.getNextEntityId();
+            this.entityID = entityId;
             this.controllerID = controllerID;
             this.teamID = teamID;
             this.pos = pos;

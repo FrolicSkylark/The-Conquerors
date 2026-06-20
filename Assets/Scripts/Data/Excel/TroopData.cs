@@ -7,7 +7,7 @@ namespace TheConquerors.Client.Data.Excel
     {
         public string name { get; set; } = "";
         public float hp { get; set; }
-        public int cost { get; set; }
+        public uint cost { get; set; }
         public float speed { get; set; }
         public float steeringSpeed { get; set; }
         public float damage { get; set; }

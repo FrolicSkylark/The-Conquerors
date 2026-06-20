@@ -12,10 +12,9 @@ namespace TheConquerors.Client.Game.Entity
         public uint troopID { get; } = 0;
         public TroopData troopData { get; }
 
-        public Troop(uint controllerID, uint teamID, Position2D pos, uint troopID) : base(controllerID, teamID, pos)
+        public Troop(uint entityId, uint controllerID, uint teamID, Position2D pos, uint troopID) : base(entityId, controllerID, teamID, pos)
         {
             this.entityType = Enum.EntityType.TROOP;
-            this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.troopID = troopID;
             this.troopData = GameData.troopDataMap[troopID];
 
@@ -34,7 +33,13 @@ namespace TheConquerors.Client.Game.Entity
 
         public static Troop FromSceneEntityInfo(SceneEntityInfo info)
         {
-            Troop entity = new Troop(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), info.Troop.TroopId);
+            Troop entity = new Troop(
+                info.EntityId,
+                info.ControllerId,
+                info.TeamId,
+                Position2D.FromProtoVector(info.Pos),
+                info.Troop.TroopId
+            );
 
             foreach (var (k, v) in info.FightPropMap)
             {

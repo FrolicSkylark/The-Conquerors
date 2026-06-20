@@ -44,7 +44,7 @@ public class BuildingSpawn : MonoBehaviour
         }
     }
 
-    public void StartSpawningUnit(uint troopId, int count)
+    public void StartSpawningUnit(uint troopId, uint count)
     {
         if (!spawnableUnitsID.Contains(troopId)) return;
         for (int i = 0; i < count; i++) trainingQueue.Enqueue(troopId);
@@ -71,7 +71,7 @@ public class BuildingSpawn : MonoBehaviour
         Vector3 spawnPosition = transform.position + new Vector3(spawnOffsetX, spawnOffsetY, 0f);
 
         // Should be server sided
-        Troop entity = new Troop(1, 1, Position2D.FromUnityVector(spawnPosition), spawnId);
+        Troop entity = new Troop(1, 1, 1, Position2D.FromUnityVector(spawnPosition), spawnId);
         GameWorld.addEntity(entity);
 
         BeginNextInQueue();

@@ -11,17 +11,22 @@ namespace TheConquerors.Client.Game.Entity
         public uint projectileID { get; } = 0;
         public ProjectileData projectileData { get; }
 
-        public Projectile(uint controllerID, uint teamID, Position2D pos, uint projectileID) : base(controllerID, teamID, pos)
+        public Projectile(uint entityId, uint controllerID, uint teamID, Position2D pos, uint buildingID) : base(entityId, controllerID, teamID, pos)
         {
             this.entityType = Enum.EntityType.PROJECTILE;
-            this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.projectileID = projectileID;
             this.projectileData = GameData.projectileDataMap[projectileID];
         }
 
         public static Projectile FromSceneEntityInfo(SceneEntityInfo info)
         {
-            Projectile entity = new Projectile(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), info.Projectile.ProjectileId);
+            Projectile entity = new Projectile(
+                info.EntityId,
+                info.ControllerId,
+                info.TeamId,
+                Position2D.FromProtoVector(info.Pos),
+                info.Projectile.ProjectileId
+            );
 
             foreach (var (k, v) in info.FightPropMap)
             {

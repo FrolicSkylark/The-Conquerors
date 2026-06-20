@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 using TheConquerors.Client.Data;
 using System.Collections.Generic;
 
-public class TroopsMenu : MonoBehaviour
+public class TroopsMenuUI : MonoBehaviour
 {
     public UIDocument uiDocument;
     public Camera mainCamera;
@@ -96,10 +96,11 @@ public class TroopsMenu : MonoBehaviour
 
         foreach (uint unitId in building.spawnableUnitsID)
         {
-            int baseCost = GameData.troopDataMap[unitId].cost;
+            uint baseCost = GameData.troopDataMap[unitId].cost;
             GameObject troopPrefab = Resources.Load<GameObject>(GameData.troopDataMap[unitId].prefabPath);
             Button newButton = new Button();
             SpriteRenderer sr = troopPrefab.GetComponentInChildren<SpriteRenderer>();
+
             // Create a container for the button and cost label
             VisualElement troopCell = new VisualElement();
             troopCell.style.flexDirection = FlexDirection.Column;
@@ -131,12 +132,13 @@ public class TroopsMenu : MonoBehaviour
 
             newButton.clicked += () =>
             {
-                int amountToSpawn = slider != null ? slider.value : 1;
-                int totalCost = baseCost * amountToSpawn;
+                uint amountToSpawn = slider != null ? (uint)slider.value : 1;
+                uint totalCost = baseCost * amountToSpawn;
 
-                if (ResourcesManager.Instance.IsCanAfford(totalCost))
+                if (GameClientManager.client.session.player.IsCanAfford(TheConquerors.Client.Game.Enum.ResourceType.COIN, totalCost))
                 {
-                    ResourcesManager.Instance.SpendGold(totalCost);
+                    // Send request to server (ability system)
+                    //ResourcesManager.Instance.SpendGold(totalCost);
                     SelectedBuilding.StartSpawningUnit(unitId, amountToSpawn);
                     HideBuildingMenu();
                 }

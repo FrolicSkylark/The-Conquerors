@@ -14,10 +14,9 @@ namespace TheConquerors.Client.Game.Entity
         public uint buildingID { get; } = 0;
         public BuildingData buildingData;
 
-        public Building(uint controllerID, uint teamID, Position2D pos, uint buildingID) : base(controllerID, teamID, pos)
+        public Building(uint entityId, uint controllerID, uint teamID, Position2D pos, uint buildingID) : base(entityId, controllerID, teamID, pos)
         {
             this.entityType = Enum.EntityType.BUILDING;
-            this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.buildingID = buildingID;
             this.buildingData = GameData.buildingDataMap[buildingID];
 
@@ -35,14 +34,17 @@ namespace TheConquerors.Client.Game.Entity
                 buildingData.dimensions[1] / spriteSize.y,
                 1f
             );
-
-            // Mark the tiles as occupied
-            onCreate();
         }
 
         public static Building FromSceneEntityInfo(SceneEntityInfo info)
         {
-            Building entity = new Building(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), info.Building.BuildingId);
+            Building entity = new Building(
+                info.EntityId,
+                info.ControllerId,
+                info.TeamId,
+                Position2D.FromProtoVector(info.Pos),
+                info.Building.BuildingId
+            );
 
             foreach (var (k, v) in info.FightPropMap)
             {
@@ -74,13 +76,12 @@ namespace TheConquerors.Client.Game.Entity
 
         public override void onCreate()
         {
-            MapController.ModifyObstacleToMap(this, true);
+            throw new System.NotImplementedException();
         }
 
         public override void onDestroy()
         {
             Destroy(this.gameObject);
-            MapController.ModifyObstacleToMap(this, false);
         }
     }
 }

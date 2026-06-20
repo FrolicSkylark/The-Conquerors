@@ -8,6 +8,3 @@ namespace TheConquerors.Client.Data.Common
         public float camPosY { get; set; } = 0;
     }
 }
-
-
-

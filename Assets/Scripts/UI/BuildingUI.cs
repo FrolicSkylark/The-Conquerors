@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using System.Collections.Generic;
 using TheConquerors.Client.Data;
@@ -53,7 +52,7 @@ public class BuildingUI : MonoBehaviour
             if (buildingPrefab == null) continue;
             Button newButton = new Button();
             newButton.text = "";
-            int baseCost = GameData.buildingDataMap[k].cost;
+            uint baseCost = GameData.buildingDataMap[k].cost;
             // Create a container for the button and cost label
             VisualElement buildingCell = new VisualElement();
             buildingCell.style.flexDirection = FlexDirection.Column;
@@ -117,7 +116,7 @@ public class BuildingUI : MonoBehaviour
                 if (evt.button != 0) return;
 
                 // Check if have enough gold
-                if (ResourcesManager.Instance.IsCanAfford(baseCost))
+                if (GameClientManager.client.session.player.IsCanAfford(TheConquerors.Client.Game.Enum.ResourceType.COIN, baseCost))
                 {
                     // Pass building ID to BuildingController when button is clicked
                     BuildingController.BeginBuildingDrag(k);

@@ -7,7 +7,7 @@ using UnityEngine.Tilemaps;
 
 public class ClientGameConstants
 {
-    public static readonly uint mapId = 101;
+    public static readonly uint MAP_ID = 101;
 
     public static readonly float PAN_SPEED = 15f;
     public static readonly float ZOOM_SPEED = 200f;
@@ -19,8 +19,6 @@ public class ClientGameConstants
     public static readonly float SPAWN_RADIUS = TILE_SIZE * 0.5f;
 
     public static readonly int ENTITY_BITWISE_SHIFT_CONSTANT = 21;
-
-    public static readonly int INITIAL_GOLD = 500;
 
     public static readonly Dictionary<char, TileMapping> TILE_MAPPING_MAP = new()
     {
