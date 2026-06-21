@@ -18,10 +18,10 @@ namespace TheConquerors.Client.Game.Entity
         public Enum.TerrainType terrainType = Enum.TerrainType.INVALID; // Load from resources, done in subclasses
         public Dictionary<Enum.FightPropType, float> fightProps = new Dictionary<Enum.FightPropType, float>(); // Fill in World.cs
         public List<Skill.Ability> abilities = new List<Skill.Ability>(); // Fill in World.cs
-
-        public GameObject gameObject;
-
-        public BaseEntity(uint controllerID, uint teamID, Position2D pos)
+        private HealthBar unitHealthBar;
+        public float HPOffsetY = 0.5f;
+        public float HPOffsetX = -0.2f;
+        public void InitializeEntity(uint controllerID, uint teamID, Position2D pos)
         {
             // entityID = World.getNextEntityId();
             this.controllerID = controllerID;
@@ -29,9 +29,24 @@ namespace TheConquerors.Client.Game.Entity
             this.pos = pos;
         }
 
+        protected virtual void Start()
+        {
+            SpawnHealthBar();
+        }
+
         public Enum.EntityType getEntityTypeById(uint entityId)
         {
             return (Enum.EntityType)(entityId >> ClientGameConstants.ENTITY_BITWISE_SHIFT_CONSTANT);
+        }
+
+        private void SpawnHealthBar()
+        {
+            GameObject healthBarPrefab = Resources.Load<GameObject>("Prefabs/Resources/HealthBar");
+
+            GameObject spawnedBar = Instantiate(healthBarPrefab);
+            spawnedBar.transform.localPosition = new Vector3();
+            unitHealthBar = spawnedBar.GetComponent<HealthBar>();
+            unitHealthBar.SetupTarget(this.transform, HPOffsetX, HPOffsetY);
         }
 
         public float GetFightProp(Enum.FightPropType type)
@@ -49,18 +64,35 @@ namespace TheConquerors.Client.Game.Entity
             // TODO: Checks bounds and move the unit there
         }
 
-        public void Damage(int damage)
+        public void Damage(float damage)
         {
             // [S]
             float curHealthPoints = GetFightProp(Enum.FightPropType.CUR_HP);
+            float maxHealthPoints = GetFightProp(Enum.FightPropType.MAX_HP);
             curHealthPoints = Mathf.Max(curHealthPoints - damage, 0);
             SetFightProp(Enum.FightPropType.CUR_HP, curHealthPoints);
+            Debug.Log($"HP Update: {curHealthPoints} / {maxHealthPoints}");
+
+            if (unitHealthBar != null)
+            {
+                unitHealthBar.UpdateHealthBar(curHealthPoints, maxHealthPoints);
+            }
 
             if (curHealthPoints <= 0)
             {
-                //TODO: Destroy itself
+                Die();
             }
             // TODO: [C] Fire deal damage event
+        }
+
+        private void Die()
+        {
+            if (unitHealthBar != null)
+            {
+                Destroy(unitHealthBar.gameObject);
+            }
+
+            onDestroy();
         }
 
         public void Heal(int heal)

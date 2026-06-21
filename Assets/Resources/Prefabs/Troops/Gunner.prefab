@@ -116,6 +116,7 @@ GameObject:
   - component: {fileID: 6956643537310763719}
   - component: {fileID: -5567047256897325655}
   - component: {fileID: 816972158132845518}
+  - component: {fileID: 6589888495278167107}
   m_Layer: 0
   m_Name: Gunner
   m_TagString: Untagged
@@ -287,3 +288,39 @@ PolygonCollider2D:
       - {x: 0.19999999, y: -0.16}
       - {x: 0.19999999, y: -0.04}
   m_UseDelaunayMesh: 1
+--- !u!58 &6589888495278167107
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4059954006493229158}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -0.14579692}
+  m_Radius: 0.17420307

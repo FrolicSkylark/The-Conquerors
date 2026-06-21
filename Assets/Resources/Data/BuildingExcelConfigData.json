@@ -13,7 +13,7 @@
             3,
             3
         ],
-        "prefabPath": "Prefabs/Default"
+        "prefabPath": "Prefabs/Buildings/CommandCenter"
     },
     {
         "id": 1002,
@@ -253,5 +253,20 @@
             3
         ],
         "prefabPath": "Prefabs/Default"
+    },
+    {
+        "id": 6001,
+        "name": "Enemy Target Dummy",
+        "buildingType": "SUPPORT",
+        "hp": 3000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "troopId": 6,
+        "maxCapIncreasePerLevel": 2,
+        "dimensions": [
+            1,
+            1
+        ],
+        "prefabPath": "Prefabs/Buildings/EnemyTargetDummy"
     }
 ]

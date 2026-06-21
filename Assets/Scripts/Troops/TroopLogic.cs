@@ -2,7 +2,9 @@ using UnityEngine;
 using System.Collections.Generic;
 using TheConquerors.Client.Data;
 using TheConquerors.Client.Game.Entity;
+using TheConquerors.Client.Game.World;
 using System;
+using Unity.VisualScripting;
 
 public class TroopLogic : MonoBehaviour
 {
@@ -18,12 +20,20 @@ public class TroopLogic : MonoBehaviour
     private bool isMoving = false;
     private List<Vector3> currentPath;
     private int pathIndex = 0;
+    private float attackRadius;
+    public float scanInterval = 0.5f;
+    private float scanTimer = 0f;
+    public BaseEntity currentTarget;
+    private float attackSpeed;
+    private float attackCooldownTimer = 0f;
 
     public void Initialize(Troop troop, GameObject gameObject)
     {
         this.troop = troop;
         troopId = troop.troopID;
         selectionRing = gameObject.transform.Find("SelectionRing").gameObject;
+        this.attackRadius = GameData.troopDataMap[troopId].range;
+        this.attackSpeed = GameData.troopDataMap[troopId].attackSpeed;
     }
 
     private void Start()
@@ -34,6 +44,11 @@ public class TroopLogic : MonoBehaviour
 
     private void Update()
     {
+        if (attackCooldownTimer > 0)
+        {
+            attackCooldownTimer -= Time.deltaTime;
+        }
+
         if (isMoving && currentPath != null)
         {
             try
@@ -55,7 +70,23 @@ public class TroopLogic : MonoBehaviour
             }
             catch (Exception ignored) { }
         }
+
+        if (currentTarget == null || isMoving)
+        {
+            scanTimer += Time.deltaTime;
+            if (scanTimer >= scanInterval)
+            {
+                scanTimer = 0f;
+                ScanForClosestEnemy();
+            }
+        }
+        else
+        {
+            Attack();
+        }
     }
+
+    // Movement
 
     public void SetSelected(bool selected)
     {
@@ -87,6 +118,84 @@ public class TroopLogic : MonoBehaviour
         if (direction.sqrMagnitude < 0.001f) return;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
         Quaternion targetRotation = Quaternion.AngleAxis(angle, Vector3.forward);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * GameData.troopDataMap[troopId].steeringSpeed);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * troop.troopData.steeringSpeed);
+    }
+
+    // Attacking
+
+    private void ScanForClosestEnemy()
+    {
+        Collider2D[] collidersInVision = Physics2D.OverlapCircleAll(transform.position, attackRadius);
+
+        float closestDistance = Mathf.Infinity;
+        BaseEntity bestTarget = null;
+
+        foreach (Collider2D col in collidersInVision)
+        {
+            BaseEntity potentialTarget = col.GetComponent<BaseEntity>();
+
+            if (potentialTarget == null) continue;
+
+            if (potentialTarget == this.troop) continue;
+
+            if (potentialTarget.teamID == this.troop.teamID) continue;
+
+            float distanceToTarget = Vector2.Distance(this.transform.position, potentialTarget.transform.position);
+
+            if (distanceToTarget < closestDistance)
+            {
+                closestDistance = distanceToTarget;
+                bestTarget = potentialTarget;
+            }
+        }
+
+        if (bestTarget != null)
+        {
+            currentTarget = bestTarget;
+        }
+    }
+
+    private void Attack()
+    {
+        if (currentTarget == null || currentTarget.gameObject == null)
+        {
+            currentTarget = null;
+            return;
+        }
+
+        float distance = Vector2.Distance(transform.position, currentTarget.transform.position);
+
+        if (distance <= attackRadius)
+        {
+            Debug.Log($"{troop.gameObject.name} is ATTACKING!");
+            RotateTowards(currentTarget.transform.position);
+            if (attackCooldownTimer <= 0)
+            {
+                ShootProjectile();
+                attackCooldownTimer = 1 / attackSpeed;
+            }
+        }
+        else
+        {
+            Debug.Log($"{troop.gameObject.name} does not see an enemy");
+        }
+    }
+
+    private void ShootProjectile()
+    {
+        uint projId = GameData.troopDataMap[troopId].projectileId;
+        var pData = GameData.projectileDataMap[projId];
+
+        GameObject bulletPrefab = Resources.Load<GameObject>(pData.prefabPath);
+        GameObject spawnedBullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+        Projectile pEntity = spawnedBullet.GetComponent<Projectile>();
+        if (pEntity == null)
+        {
+            pEntity = spawnedBullet.AddComponent<Projectile>();
+        }
+
+        pEntity.InitializeProjectile(troop.controllerID, troop.teamID, Position2D.FromUnityVector(transform.position), projId);
+        float damage = GameData.troopDataMap[troopId].damage;
+        pEntity.FireAtTarget(currentTarget, damage, this.attackRadius);
     }
 }

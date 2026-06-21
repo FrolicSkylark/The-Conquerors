@@ -33,40 +33,40 @@ public class TestSpawn : MonoBehaviour
 
         foreach (InitialSpawnData data in GameData.mapDataMap[ClientGameConstants.mapId].initialSpawns)
         {
-            BaseEntity temp;
             float posX = camX - data.offsetX;
             float posY = camY + data.offsetY;
+            SceneEntityInfo entityInfo = new SceneEntityInfo
+            {
+                EntityId = GameWorld.getNextEntityId(data.entityType),
+                ControllerId = 1,
+                TeamId = 1,
+                EntityType = (TheConquerors.Shared.Network.EntityType)data.entityType,
+                Pos = new Position2D(posX, posY).ToProtoVector()
+            };
             switch (data.entityType)
             {
                 case TheConquerors.Client.Game.Enum.EntityType.AREA:
-                    {
-                        temp = new Area(1, 1, new Position2D(posX, posY), data.resourceId);
-                        break;
-                    }
+                    entityInfo.Area = new SceneAreaInfo { AreaId = data.resourceId };
+                    break;
                 case TheConquerors.Client.Game.Enum.EntityType.BUILDING:
-                    {
-                        temp = new Building(1, 1, new Position2D(posX, posY), data.resourceId);
-                        break;
-                    }
+                    entityInfo.Building = new SceneBuildingInfo { BuildingId = data.resourceId };
+                    break;
                 case TheConquerors.Client.Game.Enum.EntityType.PROJECTILE:
-                    {
-                        temp = new Projectile(1, 1, new Position2D(posX, posY), data.resourceId);
-                        break;
-                    }
+                    entityInfo.Projectile = new SceneProjectileInfo { ProjectileId = data.resourceId };
+                    break;
                 case TheConquerors.Client.Game.Enum.EntityType.TROOP:
-                    {
-                        temp = new Troop(1, 1, new Position2D(posX, posY), data.resourceId);
-                        break;
-                    }
+                    entityInfo.Troop = new SceneTroopInfo { TroopId = data.resourceId };
+                    break;
                 default:
                     Debug.Log("[Test Spawn] Unknown entity type!");
-                    return;
+                    continue;
             }
-            proto.EntityList.Add(temp.ToSceneEntityInfo());
-            temp.onDestroy();
+            proto.EntityList.Add(entityInfo);
         }
+
         BasePacket packet = new BasePacket(1, PacketOpCodes.SceneEntityAppearNotify, proto.ToByteArray());
         GameClientManager.client.packetRouter.HandlePacket(null, packet);
+
         toCall = false;
     }
 

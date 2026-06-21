@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 6261447234120880493}
   - component: {fileID: 787332795790525943}
   - component: {fileID: 5107114886585056979}
+  - component: {fileID: -4705514792886119880}
   m_Layer: 0
   m_Name: Navy Ship
   m_TagString: Untagged
@@ -266,3 +267,39 @@ PolygonCollider2D:
       - {x: 0.32, y: 0.57}
       - {x: 0.16, y: 0.93}
   m_UseDelaunayMesh: 1
+--- !u!58 &-4705514792886119880
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4055255690375049396}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -0.071127325}
+  m_Radius: 0.44046578
