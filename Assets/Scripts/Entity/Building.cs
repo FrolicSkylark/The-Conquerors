@@ -22,6 +22,8 @@ namespace TheConquerors.Client.Game.Entity
             this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.buildingID = buildingID;
             this.buildingData = GameData.buildingDataMap[buildingID];
+            SetFightProp(Enum.FightPropType.MAX_HP, this.buildingData.hp);
+            SetFightProp(Enum.FightPropType.CUR_HP, this.buildingData.hp);
 
             BuildingSpawn logic = this.gameObject.GetComponent<BuildingSpawn>();
             if (logic == null) logic = this.gameObject.AddComponent<BuildingSpawn>();

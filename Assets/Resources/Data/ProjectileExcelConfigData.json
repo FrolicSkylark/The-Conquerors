@@ -10,6 +10,6 @@
             "AIR"
         ],
         "targetGroupType": "ENEMY",
-        "prefabPath": "Prefabs/Projectiles/sniper-projectile"
+        "prefabPath": "Prefabs/Projectiles/bullet"
     }
 ]

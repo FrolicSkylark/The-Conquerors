@@ -6,10 +6,12 @@
         "cost": 50,
         "speed": 4,
         "steeringSpeed": 6,
-        "damage": 20,
+        "damage": 8,
         "range": 2,
+        "attackSpeed": 2,
         "mass": 1,
         "trainingTime": 2,
+        "projectileId": 10001,
         "terrainType": "LAND",
         "targetType": [
             "LAND"
@@ -26,8 +28,10 @@
         "steeringSpeed": 4,
         "damage": 60,
         "range": 4,
+        "attackSpeed": 0.5,
         "mass": 1,
         "trainingTime": 3,
+        "projectileId": 10001,
         "terrainType": "LAND",
         "targetType": [
             "LAND",
@@ -45,8 +49,10 @@
         "steeringSpeed": 1,
         "damage": 60,
         "range": 3,
+        "attackSpeed": 2,
         "mass": 10,
         "trainingTime": 10,
+        "projectileId": 10001,
         "terrainType": "LAND",
         "targetType": [
             "LAND"
@@ -63,8 +69,10 @@
         "steeringSpeed": 4,
         "damage": 60,
         "range": 4,
+        "attackSpeed": 2,
         "mass": 20,
         "trainingTime": 5,
+        "projectileId": 10001,
         "terrainType": "SEA",
         "targetType": [
             "LAND",
@@ -83,8 +91,10 @@
         "steeringSpeed": 0.5,
         "damage": 200,
         "range": 3,
+        "attackSpeed": 2,
         "mass": 10,
         "trainingTime": 15,
+        "projectileId": 10001,
         "terrainType": "AIR",
         "targetType": [
             "LAND",
@@ -103,8 +113,10 @@
         "steeringSpeed": 8,
         "damage": 60,
         "range": 4,
+        "attackSpeed": 2,
         "mass": 10,
         "trainingTime": 10,
+        "projectileId": 10001,
         "terrainType": "AIR",
         "targetType": [
             "LAND",

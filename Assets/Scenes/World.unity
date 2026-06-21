@@ -768,7 +768,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bda0d666b678be74f986b4dc73c137a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourcesManager
-  startingGold: 500
+  startingGold: 5000
 --- !u!4 &784949348
 Transform:
   m_ObjectHideFlags: 0

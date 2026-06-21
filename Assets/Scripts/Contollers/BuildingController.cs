@@ -83,7 +83,11 @@ public class BuildingController : MonoBehaviour
             {
                 entity = spawnedBuilding.AddComponent<Building>();
             }
-            entity.InitializeBuilding(1, 1, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
+            if (buildingData.id == 6001)
+            {
+                entity.InitializeBuilding(2, 2, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
+            }
+            else entity.InitializeBuilding(1, 1, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
             GameWorld.addEntity(entity);
             currentBuilding = null;
             isDraggingBuilding = false;

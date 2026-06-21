@@ -5,11 +5,31 @@ public class HealthBar : MonoBehaviour
     [SerializeField] private Transform fillSprite;
     private Transform targetToFollow;
     private Vector3 floatOffset;
+    private Vector3 originalScale;
 
-    public void SetupTarget(Transform target, float height)
+    private void Start()
+    {
+        if (fillSprite != null)
+        {
+            originalScale = fillSprite.localScale;
+        }
+    }
+
+    public void SetupTarget(Transform target, float heightX, float heightY)
     {
         targetToFollow = target;
-        floatOffset = new Vector3(0, height, 0);
+        floatOffset = new Vector3(heightX, heightY, 0);
+        Collider2D troopCollider = target.GetComponentInChildren<Collider2D>();
+
+        if (troopCollider != null)
+        {
+            float troopWidth = troopCollider.bounds.size.x;
+            transform.localScale = new Vector3(troopWidth, transform.localScale.y, transform.localScale.z);
+        }
+        else
+        {
+            transform.localScale = new Vector3(target.localScale.x, transform.localScale.y, transform.localScale.z);
+        }
     }
 
     private void LateUpdate()
@@ -29,6 +49,7 @@ public class HealthBar : MonoBehaviour
 
         float healthPercentage = currentHealth / maxHealth;
         healthPercentage = Mathf.Clamp01(healthPercentage);
-        fillSprite.localScale = new Vector3(healthPercentage, 1f, 1f);
+        fillSprite.localScale = new Vector3(originalScale.x * healthPercentage, originalScale.y, originalScale.z);
+
     }
 }

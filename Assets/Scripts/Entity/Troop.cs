@@ -19,6 +19,9 @@ namespace TheConquerors.Client.Game.Entity
             this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.troopID = troopID;
             this.troopData = GameData.troopDataMap[troopID];
+            SetFightProp(Enum.FightPropType.MAX_HP, this.troopData.hp);
+            SetFightProp(Enum.FightPropType.CUR_HP, this.troopData.hp);
+
             TroopLogic logic = this.gameObject.GetComponent<TroopLogic>();
             if (logic == null) logic = this.gameObject.AddComponent<TroopLogic>();
             logic.Initialize(this, this.gameObject);
