@@ -50,6 +50,7 @@ public class BuildingController : MonoBehaviour
         BuildingUI.ToggleMenu();
 
         currentBuilding = Instantiate(selectedBuilding);
+        SetBuildingColliderEnabled(currentBuilding, false);
         SpriteRenderer sr = currentBuilding.GetComponent<SpriteRenderer>();
         UnityEngine.Vector2 spriteSize = sr.sprite.bounds.size;
         currentBuilding.transform.localScale = new Vector3(
@@ -138,6 +139,16 @@ public class BuildingController : MonoBehaviour
             color.a = 0.5f;
             sr.color = color;
             canPlace = false;
+        }
+    }
+    private static void SetBuildingColliderEnabled(GameObject obj, bool enabled)
+    {
+        if (obj == null) return;
+
+        Collider2D[] colliders = obj.GetComponentsInChildren<Collider2D>(true);
+        foreach (Collider2D col in colliders)
+        {
+            col.enabled = enabled;
         }
     }
 

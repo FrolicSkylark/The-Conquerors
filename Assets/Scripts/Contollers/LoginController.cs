@@ -18,7 +18,6 @@ public class LobbyController : MonoBehaviour
         }
 
         client.SendPacket(new PlayerLoginReq { PlayerName = "Pot" });
-        Debug.Log("[LobbyController] Sent a player login request!");
     }
 
     public void Update()
@@ -33,7 +32,6 @@ public class LobbyController : MonoBehaviour
         {
             start = false; // Prevent it from running again
             GameClientManager.client.SendPacket(new CreateSceneReq { MapId = ClientGameConstants.MAP_ID });
-            Debug.Log("[LobbyController] Sent a create scene request!");
         }
     }
 }

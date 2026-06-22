@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using TheConquerors.Client.Game.Entity;
+using TheConquerors.Client.Game.World;
 
 public class ClickBuilding : MonoBehaviour
 {
@@ -25,18 +27,21 @@ public class ClickBuilding : MonoBehaviour
             }
             Vector2 mousePosition = mainCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero);
+            GameObject ui = GameObject.Find("TroopsMenu");
+            TroopsMenuUI menu = ui.GetComponent<TroopsMenuUI>();
+
             if (hit.collider != null)
             {
-                BuildingSpawn clickedBuilding = hit.collider.GetComponent<BuildingSpawn>();
+                BuildingView clickedBuilding = hit.collider.gameObject.GetComponent<BuildingView>();
 
-                if (clickedBuilding != null)
+                if (clickedBuilding.buildingEntityId != 0)
                 {
-                    clickedBuilding.SelectBuilding();
+                    menu.ShowBuildingMenu(clickedBuilding.buildingEntityId);
                     return;
                 }
             }
 
-            BuildingSpawn.DeselectBuilding();
+            menu.HideBuildingMenu();
         }
     }
 }

@@ -13,7 +13,7 @@ namespace TheConquerors.Client.Game.World
         public static uint worldId;
         public static uint mapId;
         public static Camera mainCamera;
-        public static MapController mapController = new MapController();
+        public static MapController mapController;
         public static readonly Dictionary<uint, WorldPlayer> players = new();
         public static readonly Dictionary<uint, BaseEntity> entities = new();
 
@@ -27,6 +27,7 @@ namespace TheConquerors.Client.Game.World
             worldId = session.worldId;
             mapId = session.mapId;
 
+            mapController = GetComponent<MapController>();
             mapController.Initialize(mapId);
         }
 

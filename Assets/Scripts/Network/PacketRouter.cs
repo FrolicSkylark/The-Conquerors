@@ -7,7 +7,6 @@ using TheConquerors.Shared.Network;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TheConquerors.Client.Game.Enum;
-using UnityEngine.UIElements;
 
 namespace TheConquerors.Client.Network
 {
@@ -17,6 +16,8 @@ namespace TheConquerors.Client.Network
 
         public void HandlePacket(BasePacket packet)
         {
+            // TODO: Use reflections to get the correct proto parser and print the debug log using debuglogconstant
+            Debug.Log($"[{packet.opCode}] Received");
             switch (packet.opCode)
             {
                 case PacketOpCodes.PlayerLoginRsp: HandlePlayerLoginRsp(packet); break;
@@ -39,15 +40,10 @@ namespace TheConquerors.Client.Network
         {
             PlayerLoginRsp rsp = PlayerLoginRsp.Parser.ParseFrom(packet.payload);
 
-            if (rsp.Retcode != Retcode.Success)
-            {
-                Debug.Log($"[HandlePlayerLoginRsp] Retcode: {rsp.Retcode}");
-                return;
-            }
+            if (rsp.Retcode != Retcode.Success) return;
 
             session.playerId = rsp.PlayerId;
             session.playerName = rsp.PlayerName;
-            Debug.Log($"[HandlePlayerLoginRsp] Successfully Login with PlayerId:{rsp.PlayerId} Name:{rsp.PlayerName}");
         }
 
         private void HandlePlayerEnterSceneNotify(BasePacket packet)
@@ -58,21 +54,15 @@ namespace TheConquerors.Client.Network
 
             // TODO: Clear all map vars
             SceneManager.LoadScene("World");
-            Debug.Log($"[HandlePlayerEnterSceneNotify] Assigned to WorldId:{notify.WorldId}");
         }
 
         private void HandleCreateSceneRsp(BasePacket packet)
         {
             CreateSceneRsp rsp = CreateSceneRsp.Parser.ParseFrom(packet.payload);
 
-            if (rsp.Retcode != Retcode.Success)
-            {
-                Debug.Log($"[HandleCreateSceneRsp] Retcode: {rsp.Retcode}");
-                return;
-            }
+            if (rsp.Retcode != Retcode.Success) return;
 
             // Inform server the player to ready to enter the scene
-            Debug.Log("[HandleCreateSceneRsp] World creation completed. Requesting to enter world...");
             session.client.SendPacket(new EnterSceneReadyReq { WorldId = session.worldId });
         }
 
@@ -84,13 +74,11 @@ namespace TheConquerors.Client.Network
             // Check if current controllerId is set. If mine is 0
             GameWorld.players.TryGetValue(controllerId, out WorldPlayer player);
 
-            // If session's world player isn't created, assign it to myself
+            // If session's world player isn't created, create one and add to world
             if (session.player == null)
             {
                 session.player = player;
-
                 // Move my initial spawn camera pos
-                Debug.Log($"[HandleEnterScenePeerNotify] Moving my camera to start point");
                 CameraController.MoveCameraTo(player.pos.ToUnityVector());
             }
 
@@ -105,8 +93,6 @@ namespace TheConquerors.Client.Network
             }
 
             ResourcesUI.UpdateGoldDisplay((int)player.currentResources[ResourceType.COIN]);
-
-            Debug.Log($"[HandlePlayerDataNotify] ControllerId set to {notify.ControllerId}. Player resources updated!");
         }
 
         private void HandleSceneDataNotify(BasePacket packet)
@@ -129,7 +115,6 @@ namespace TheConquerors.Client.Network
                 if (tile == null) continue;
                 tile.blockedByBuilding = true;
             }
-            Debug.Log("[HandleSceneDataNotify] Map's occupied tiles updated!");
         }
 
         private void HandleSceneEntityAppearNotify(BasePacket packet)
@@ -140,11 +125,11 @@ namespace TheConquerors.Client.Network
             {
                 GameWorld.addEntity(GameWorld.createEntity(info));
             }
-            Debug.Log("[HandleSceneEntityAppearNotify] SceneEntityAppearNotify completed!");
         }
 
         private void HandleWorldPlayerNotify(BasePacket packet)
         {
+            // Recieves a list of players to add to the world if it dosen't exist
             WorldPlayerNotify notify = WorldPlayerNotify.Parser.ParseFrom(packet.payload);
             foreach (WorldPlayerInfo playerInfo in notify.PlayerList)
             {
@@ -159,42 +144,39 @@ namespace TheConquerors.Client.Network
                 worldPlayer.playerName = playerInfo.Name;
                 worldPlayer.pos = Position2D.FromProtoVector(playerInfo.Pos);
             }
-            Debug.Log("[HandleWorldPlayerNotify] Updated all players");
         }
 
         private void HandleEnterScenePeerNotify(BasePacket packet)
         {
+            // Recieves a single player to add to the world if it dosen't exist
             EnterScenePeerNotify notify = EnterScenePeerNotify.Parser.ParseFrom(packet.payload);
             WorldPlayerInfo playerInfo = notify.Player;
 
-            // Ignore if player already exists
-            if (GameWorld.players.ContainsKey(playerInfo.ControllerId))
+            // If player does not exist, add the player to the world
+            if (!GameWorld.players.TryGetValue(playerInfo.ControllerId, out WorldPlayer worldPlayer))
             {
-                Debug.Log($"[HandleEnterScenePeerNotify] Player already exists! ControllerId={playerInfo.ControllerId}");
+                worldPlayer = new WorldPlayer(playerInfo.ControllerId, playerInfo.Name);
+                worldPlayer.playerName = playerInfo.Name;
+                worldPlayer.pos = Position2D.FromProtoVector(playerInfo.Pos);
+                GameWorld.addPlayer(worldPlayer);
+            }
+            else
+            {
                 return;
             }
-
-            // Initialise myself as a worldPlayer
-            WorldPlayer worldPlayer = new WorldPlayer(playerInfo.ControllerId, playerInfo.Name);
-            worldPlayer.playerName = playerInfo.Name;
-            worldPlayer.pos = Position2D.FromProtoVector(playerInfo.Pos);
-            GameWorld.addPlayer(worldPlayer);
-
-            Debug.Log($"[HandleEnterScenePeerNotify] Player entered scene: controllerId={worldPlayer.controllerId}, name={worldPlayer.playerName}");
         }
 
         private void HandleEnterSceneReadyRsp(BasePacket packet)
         {
             EnterSceneReadyRsp notify = EnterSceneReadyRsp.Parser.ParseFrom(packet.payload);
             // Unload Loading Screen Splashscreen
-            Debug.Log("[HandleEnterSceneReadyRsp] Game creation sequence fully completed!");
         }
 
         private void HandlePlaceBuildingRsp(BasePacket packet)
         {
             PlaceBuildingRsp notify = PlaceBuildingRsp.Parser.ParseFrom(packet.payload);
-            if (notify.Retcode == Retcode.Success) Debug.Log("[HandlePlaceBuildingRsp] Building successfully placed");
-            else Debug.Log($"[HandlePlaceBuildingRsp] Retcode: {notify.Retcode}");
+            if (notify.Retcode == Retcode.Success) return;
+            else Debug.Log($"[HandlePlaceBuildingRsp] Building placement FAILED! Retcode:{notify.Retcode}");
         }
     }
 }

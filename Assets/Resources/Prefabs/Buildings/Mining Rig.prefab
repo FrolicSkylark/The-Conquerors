@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5673774102238994978}
   - component: {fileID: 2475907338858328790}
-  - component: {fileID: 3322297635978797759}
   - component: {fileID: 2500576592465735989}
   m_Layer: 0
   m_Name: Mining Rig
@@ -93,19 +92,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &3322297635978797759
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1469227118727113605}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c688dead3f60914381cf225609411ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MiningRig
-  goldPerSecond: 5
 --- !u!61 &2500576592465735989
 BoxCollider2D:
   m_ObjectHideFlags: 0

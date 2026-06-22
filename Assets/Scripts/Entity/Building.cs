@@ -6,6 +6,7 @@ using TheConquerors.Client.Game.World;
 using TheConquerors.Shared.Network;
 using Unity.VectorGraphics;
 using UnityEngine.Rendering;
+using Unity.VisualScripting;
 
 namespace TheConquerors.Client.Game.Entity
 {
@@ -24,8 +25,8 @@ namespace TheConquerors.Client.Game.Entity
             this.gameObject = Instantiate(Resources.Load<GameObject>(buildingData.prefabPath));
             gameObject.transform.position = pos.ToUnityVector();
 
-            BuildingSpawn logic = gameObject.AddComponent<BuildingSpawn>();
-            logic.Initialize(this);
+            BuildingView view = gameObject.AddComponent<BuildingView>();
+            view.buildingEntityId = entityID;
 
             SpriteRenderer sr = gameObject.GetComponent<SpriteRenderer>();
             UnityEngine.Vector2 spriteSize = sr.sprite.bounds.size;
