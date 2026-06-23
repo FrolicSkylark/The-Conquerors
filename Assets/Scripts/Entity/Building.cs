@@ -15,22 +15,17 @@ namespace TheConquerors.Client.Game.Entity
         public uint buildingID { get; private set; } = 0;
         public BuildingData buildingData;
 
-        public void InitializeBuilding(uint controllerID, uint teamID, Position2D pos, uint buildingID)
+        public void InitializeEntity(uint entityId, uint controllerID, uint teamID, Position2D pos, uint buildingID)
         {
-            base.InitializeEntity(controllerID, teamID, pos);
+            base.InitializeBase(entityId, controllerID, teamID, pos);
 
-            this.entityType = Enum.EntityType.BUILDING;
+            this.entityType = EntityType.Building;
             this.buildingID = buildingID;
             this.buildingData = GameData.buildingDataMap[buildingID];
-            SetFightProp(Enum.FightPropType.MAX_HP, this.buildingData.hp);
-            SetFightProp(Enum.FightPropType.CUR_HP, this.buildingData.hp);
-
-            BuildingSpawn logic = this.gameObject.GetComponent<BuildingSpawn>();
-            if (logic == null) logic = this.gameObject.AddComponent<BuildingSpawn>();
 
             BuildingView view = gameObject.AddComponent<BuildingView>();
             view.buildingEntityId = entityID;
-            logic.Initialize(this);
+
             SpriteRenderer sr = this.gameObject.GetComponent<SpriteRenderer>();
 
             if (sr != null && sr.sprite != null)
@@ -42,7 +37,6 @@ namespace TheConquerors.Client.Game.Entity
                     1f
                 );
             }
-
             onCreate();
         }
 
@@ -50,15 +44,16 @@ namespace TheConquerors.Client.Game.Entity
         {
             uint buildingId = info.Building.BuildingId;
             BuildingData data = GameData.buildingDataMap[buildingId];
+
             GameObject spawnedBuilding = Instantiate(Resources.Load<GameObject>(data.prefabPath));
             spawnedBuilding.transform.position = Position2D.FromProtoVector(info.Pos).ToUnityVector();
             Building entity = spawnedBuilding.GetComponent<Building>() ?? spawnedBuilding.AddComponent<Building>();
 
-            entity.InitializeBuilding(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), bId);
+            entity.InitializeEntity(info.EntityId, info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), buildingId);
 
             foreach (var (k, v) in info.FightPropMap)
             {
-                entity.SetFightProp((Enum.FightPropType)k, v);
+                entity.SetFightProp((FightPropType)k, v);
             }
 
             return entity;
@@ -86,7 +81,6 @@ namespace TheConquerors.Client.Game.Entity
 
         public override void onCreate()
         {
-            throw new System.NotImplementedException();
         }
 
         public override void onDestroy()

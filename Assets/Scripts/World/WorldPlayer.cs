@@ -1,21 +1,23 @@
 using TheConquerors.Client.Network;
 using TheConquerors.Client.Game.World;
 using System.Collections.Generic;
-using TheConquerors.Client.Game.Enum;
+using TheConquerors.Shared.Network;
 
 public class WorldPlayer
 {
     public uint controllerId;
     public string playerName = "";
+    public uint teamId;
     public GameSession session; // Only set for local player
     public Position2D pos = Position2D.ZERO;
-    public Dictionary<ResourceType, uint> currentResources = new();
+    public Dictionary<PlayerPropType, uint> currentResources = new();
     public bool IsLocalPlayer => session != null;
 
-    public WorldPlayer(uint controllerId, string playerName)
+    public WorldPlayer(uint controllerId, string playerName, uint teamId)
     {
         this.controllerId = controllerId;
         this.playerName = playerName;
+        this.teamId = teamId;
     }
 
     public uint GetPlayerId()
@@ -27,11 +29,11 @@ public class WorldPlayer
     {
         foreach (uint key in propMap.Keys)
         {
-            currentResources[(ResourceType)key] = propMap[key];
+            currentResources[(PlayerPropType)key] = propMap[key];
         }
     }
 
-    public bool IsCanAfford(ResourceType type, uint amount)
+    public bool IsCanAfford(PlayerPropType type, uint amount)
     {
         if (currentResources[type] >= amount) return true;
         else return false;

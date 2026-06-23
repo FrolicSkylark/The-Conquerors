@@ -38,6 +38,7 @@ namespace TheConquerors.Client.Game.Enum
                 'S' => TerrainType.LAND,
                 'W' => TerrainType.SEA,
                 'A' => TerrainType.AIR,
+                'C' => TerrainType.LAND,
                 '.' => TerrainType.INVALID,
                 _ => throw new ArgumentOutOfRangeException()
             };

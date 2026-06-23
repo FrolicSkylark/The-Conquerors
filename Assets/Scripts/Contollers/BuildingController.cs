@@ -5,6 +5,7 @@ using TheConquerors.Client.Game.Enum;
 using TheConquerors.Client.Data.Excel;
 using TheConquerors.Client.Game.World;
 using TheConquerors.Shared.Network;
+using NUnit.Framework;
 
 public class BuildingController : MonoBehaviour
 {
@@ -73,16 +74,14 @@ public class BuildingController : MonoBehaviour
         if (canPlace)
         {
             currentBuilding.transform.position = lastValidPosition;
-            // [S] Send Req to server
             Destroy(currentBuilding);
+
             GameClientManager.client.SendPacket(new PlaceBuildingReq
             {
                 BuildingId = buildingData.id,
                 Pos = Position2D.FromUnityVector(lastValidPosition).ToProtoVector()
             });
-            // Building entity = new Building(1, 1, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
-            // GameWorld.addEntity(entity);
-            // ResourcesManager.Instance.SpendGold(entity.buildingData.cost);
+
             currentBuilding = null;
             isDraggingBuilding = false;
         }
@@ -163,23 +162,81 @@ public class BuildingController : MonoBehaviour
 
     public static bool IsValidPlacement(Vector3 position)
     {
-        int radiusX = buildingData.dimensions[0] / 2;
-        int radiusY = buildingData.dimensions[1] / 2;
-        int minX = Mathf.FloorToInt(position.x) - radiusX;
-        int maxX = Mathf.FloorToInt(position.x) + radiusX;
-        int minY = -(Mathf.FloorToInt(position.y) + radiusY);
-        int maxY = -(Mathf.FloorToInt(position.y) - radiusY);
+        int width = buildingData.dimensions[0];
+        int height = buildingData.dimensions[1];
 
-        if (minX < 0 || minY < 0 || maxX > MapController.mapWorldWidth || maxY > MapController.mapWorldHeight) return false;
+        int anchorX = Mathf.RoundToInt(position.x / ClientGameConstants.TILE_SIZE);
+        int anchorY = Mathf.RoundToInt(Mathf.Abs(position.y) / ClientGameConstants.TILE_SIZE);
 
-        for (int i = minX; i <= maxX; i++)
+        bool hasResourceTile = false;
+
+        BuildingFootprintUtils.GetFootprintBounds(
+            anchorX,
+            anchorY,
+            width,
+            height,
+            out int minX,
+            out int maxX,
+            out int minY,
+            out int maxY
+        );
+
+        if (minX < 0 || minY < 0 || maxX >= MapController.mapWorldWidth || maxY >= MapController.mapWorldHeight) return false;
+
+        for (int x = minX; x <= maxX; x++)
         {
-            for (int j = minY; j <= maxY; j++)
+            for (int y = minY; y <= maxY; y++)
             {
-                TileData tileData = MapController.GetTileData(i, j);
-                if (tileData == null || tileData.blockedByBuilding || !buildingData.terrainType.isValidPosition(tileData)) return false;
+                TileData tileData = MapController.GetTileData(x, y);
+                if (tileData == null) return false;
+                if (tileData.blockedByBuilding) return false;
+                if (!buildingData.terrainType.isValidPosition(tileData)) return false;
+                if (tileData.symbol == 'C') hasResourceTile = true;
             }
         }
+        // Extra rule for resource buildings
+        if (buildingData.buildingType == BuildingType.RESOURCE && !hasResourceTile) return false;
+
         return true;
     }
+
+    public static class BuildingFootprintUtils
+    {
+        public static void GetFootprintBounds(int anchorX, int anchorY, int width, int height,
+            out int minX, out int maxX, out int minY, out int maxY)
+        {
+            int minOffsetX = -((width - 1) / 2);
+            int maxOffsetX = width / 2;
+
+            int minOffsetY = -((height - 1) / 2);
+            int maxOffsetY = height / 2;
+
+            minX = anchorX + minOffsetX;
+            maxX = anchorX + maxOffsetX;
+            minY = anchorY + minOffsetY;
+            maxY = anchorY + maxOffsetY;
+        }
+    }
+
+    // public static bool IsValidPlacement(Vector3 position)
+    // {
+    //     int radiusX = buildingData.dimensions[0] / 2;
+    //     int radiusY = buildingData.dimensions[1] / 2;
+    //     int minX = Mathf.FloorToInt(position.x) - radiusX;
+    //     int maxX = Mathf.FloorToInt(position.x) + radiusX;
+    //     int minY = -(Mathf.FloorToInt(position.y) + radiusY);
+    //     int maxY = -(Mathf.FloorToInt(position.y) - radiusY);
+
+    //     if (minX < 0 || minY < 0 || maxX > MapController.mapWorldWidth || maxY > MapController.mapWorldHeight) return false;
+
+    //     for (int i = minX; i <= maxX; i++)
+    //     {
+    //         for (int j = minY; j <= maxY; j++)
+    //         {
+    //             TileData tileData = MapController.GetTileData(i, j);
+    //             if (tileData == null || tileData.blockedByBuilding || !buildingData.terrainType.isValidPosition(tileData)) return false;
+    //         }
+    //     }
+    //     return true;
+    // }
 }

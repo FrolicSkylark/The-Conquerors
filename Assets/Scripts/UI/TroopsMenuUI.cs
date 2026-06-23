@@ -152,7 +152,7 @@ public class TroopsMenuUI : MonoBehaviour
                 uint amountToSpawn = slider != null ? (uint)slider.value : 1;
                 uint totalCost = baseCost * amountToSpawn;
 
-                if (GameClientManager.client.session.player.IsCanAfford(TheConquerors.Client.Game.Enum.ResourceType.COIN, totalCost))
+                if (GameClientManager.client.session.player.IsCanAfford(PlayerPropType.Coin, totalCost))
                 {
                     // Send request to server
                     GameClientManager.client.SendPacket(new TrainTroopReq

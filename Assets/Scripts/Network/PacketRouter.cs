@@ -29,7 +29,9 @@ namespace TheConquerors.Client.Network
                 case PacketOpCodes.WorldPlayerNotify: HandleWorldPlayerNotify(packet); break;
                 case PacketOpCodes.EnterSceneReadyRsp: HandleEnterSceneReadyRsp(packet); break;
                 case PacketOpCodes.EnterScenePeerNotify: HandleEnterScenePeerNotify(packet); break;
+                case PacketOpCodes.AddAiRsp: HandleAddAiRsp(packet); break;
                 case PacketOpCodes.PlaceBuildingRsp: HandlePlaceBuildingRsp(packet); break;
+
                 default:
                     Debug.Log($"Unhandled opcode: {packet.opCode}");
                     break;
@@ -63,7 +65,7 @@ namespace TheConquerors.Client.Network
             if (rsp.Retcode != Retcode.Success) return;
 
             // Inform server the player to ready to enter the scene
-            session.client.SendPacket(new EnterSceneReadyReq { WorldId = session.worldId });
+            session.client.SendPacket(new EnterSceneReadyReq { WorldId = session.worldId, TeamId = 1 });
         }
 
         private void HandlePlayerDataNotify(BasePacket packet)
@@ -88,11 +90,11 @@ namespace TheConquerors.Client.Network
                 // Update current player resources
                 foreach (uint key in notify.PlayerPropMap.Keys)
                 {
-                    player.currentResources[(ResourceType)key] = notify.PlayerPropMap[key];
+                    player.currentResources[(PlayerPropType)key] = notify.PlayerPropMap[key];
                 }
             }
 
-            ResourcesUI.UpdateGoldDisplay((int)player.currentResources[ResourceType.COIN]);
+            ResourcesUI.UpdateGoldDisplay((int)player.currentResources[PlayerPropType.Coin]);
         }
 
         private void HandleSceneDataNotify(BasePacket packet)
@@ -136,7 +138,7 @@ namespace TheConquerors.Client.Network
                 // If player does not exist, add the player to the world
                 if (!GameWorld.players.TryGetValue(playerInfo.ControllerId, out WorldPlayer worldPlayer))
                 {
-                    worldPlayer = new WorldPlayer(playerInfo.ControllerId, playerInfo.Name);
+                    worldPlayer = new WorldPlayer(playerInfo.ControllerId, playerInfo.Name, playerInfo.TeamId);
                     GameWorld.addPlayer(worldPlayer);
                 }
 
@@ -155,7 +157,7 @@ namespace TheConquerors.Client.Network
             // If player does not exist, add the player to the world
             if (!GameWorld.players.TryGetValue(playerInfo.ControllerId, out WorldPlayer worldPlayer))
             {
-                worldPlayer = new WorldPlayer(playerInfo.ControllerId, playerInfo.Name);
+                worldPlayer = new WorldPlayer(playerInfo.ControllerId, playerInfo.Name, playerInfo.TeamId);
                 worldPlayer.playerName = playerInfo.Name;
                 worldPlayer.pos = Position2D.FromProtoVector(playerInfo.Pos);
                 GameWorld.addPlayer(worldPlayer);
@@ -169,14 +171,24 @@ namespace TheConquerors.Client.Network
         private void HandleEnterSceneReadyRsp(BasePacket packet)
         {
             EnterSceneReadyRsp notify = EnterSceneReadyRsp.Parser.ParseFrom(packet.payload);
+            if (notify.Retcode != Retcode.Success) Debug.Log($"[HandleEnterSceneReadyRsp] Retcode={notify.Retcode}");
             // Unload Loading Screen Splashscreen
+
+            // TEMPORARY PLACEMENT
+            session.client.SendPacket(new AddAiReq { AiId = 1 });
+        }
+
+        private void HandleAddAiRsp(BasePacket packet)
+        {
+            EnterSceneReadyRsp notify = EnterSceneReadyRsp.Parser.ParseFrom(packet.payload);
+            if (notify.Retcode != Retcode.Success) Debug.Log($"[HandleAddAiRsp] Retcode={notify.Retcode}");
         }
 
         private void HandlePlaceBuildingRsp(BasePacket packet)
         {
             PlaceBuildingRsp notify = PlaceBuildingRsp.Parser.ParseFrom(packet.payload);
             if (notify.Retcode == Retcode.Success) return;
-            else Debug.Log($"[HandlePlaceBuildingRsp] Building placement FAILED! Retcode:{notify.Retcode}");
+            else Debug.Log($"[HandlePlaceBuildingRsp] Retcode:{notify.Retcode}");
         }
     }
 }

@@ -28,6 +28,8 @@ public class MapController : MonoBehaviour
     private static Tilemap invCornerDownLeftTilemap;
     private static Tilemap invCornerLeftUpTilemap;
 
+    private static Tilemap resourceTilemap;
+
     [Header("Tile Settings")]
     public static int mapWorldWidth;
     public static int mapWorldHeight;
@@ -66,6 +68,8 @@ public class MapController : MonoBehaviour
         invCornerDownLeftTilemap = grid.transform.Find("Tilemap_InvCorner_DownLeft")?.GetComponent<Tilemap>();
         invCornerLeftUpTilemap = grid.transform.Find("Tilemap_InvCorner_LeftUp")?.GetComponent<Tilemap>();
 
+        resourceTilemap = grid.transform.Find("Tilemap_Resource")?.GetComponent<Tilemap>();
+
         ValidateTilemaps();
         GenerateMap();
         CreateMapBounds();
@@ -100,6 +104,8 @@ public class MapController : MonoBehaviour
         invCornerRightDownTilemap = null;
         invCornerDownLeftTilemap = null;
         invCornerLeftUpTilemap = null;
+
+        resourceTilemap = null;
     }
 
     public static TileData GetTileData(int x, int y)
@@ -126,6 +132,9 @@ public class MapController : MonoBehaviour
         if (invCornerRightDownTilemap == null) Debug.LogError("Tilemap_InvCorner_RightDown not found");
         if (invCornerDownLeftTilemap == null) Debug.LogError("Tilemap_InvCorner_DownLeft not found");
         if (invCornerLeftUpTilemap == null) Debug.LogError("Tilemap_InvCorner_LeftUp not found");
+
+        if (resourceTilemap == null) Debug.LogError("Tilemap_Resource not found");
+
     }
 
     static void ClearAllTilemaps()
@@ -146,6 +155,8 @@ public class MapController : MonoBehaviour
         invCornerRightDownTilemap?.ClearAllTiles();
         invCornerDownLeftTilemap?.ClearAllTiles();
         invCornerLeftUpTilemap?.ClearAllTiles();
+
+        resourceTilemap?.ClearAllTiles();
     }
 
 
@@ -184,8 +195,10 @@ public class MapController : MonoBehaviour
                 if (ClientGameConstants.TILE_MAPPING_MAP.TryGetValue(tileChar, out TileMapping mapping))
                 {
                     Vector3Int cellPos = new Vector3Int(x, -y, 0);
-                    baseTilemap.SetTile(cellPos, mapping.baseTile);
-                    SpawnEdgesAndCorners(tileChar, x, y, lines, cellPos, mapping);
+
+                    if (mapping.baseTile != null) baseTilemap.SetTile(cellPos, mapping.baseTile);
+                    if (!mapping.useResourceOverlay) SpawnEdgesAndCorners(tileChar, x, y, lines, cellPos, mapping);
+                    if (mapping.useResourceOverlay && mapping.overlayTile != null) resourceTilemap.SetTile(cellPos, mapping.overlayTile);
                 }
                 else
                 {
@@ -238,6 +251,17 @@ public class MapController : MonoBehaviour
         }
     }
 
+    static char GetEdgeComparisonTile(char tile)
+    {
+        switch (tile)
+        {
+            case 'C':
+                return 'G'; // cave sits on grass
+            default:
+                return tile;
+        }
+    }
+
     static bool CheckNeighbor(string[] map, int x, int y, char tile)
     {
         if (y < 0 || y >= map.Length)
@@ -248,7 +272,10 @@ public class MapController : MonoBehaviour
         {
             return true;
         }
-        return map[y][x] != tile;
+
+        char currentBase = GetEdgeComparisonTile(tile);
+        char neighborBase = GetEdgeComparisonTile(map[y][x]);
+        return neighborBase != currentBase;
     }
 
     static void PlaceRotatedTile(Tilemap tilemap, Vector3Int pos, TileBase tile, float rotationZ)

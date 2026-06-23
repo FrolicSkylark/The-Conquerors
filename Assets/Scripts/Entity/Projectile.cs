@@ -15,78 +15,34 @@ namespace TheConquerors.Client.Game.Entity
         private Vector3 flyDirection;
         private float maxRange;
         private float damageToDeal;
-        private bool isFired = false;
         private Rigidbody2D rb;
 
-        protected override void Start() { }
-
-        public void FireAtTarget(BaseEntity enemyTarget, float damage, float range)
+        public void InitializeEntity(uint entityId, uint controllerID, uint teamID, Position2D pos, uint projectileID)
         {
-            this.damageToDeal = damage;
-            this.maxRange = range;
-            this.startPos = this.transform.position;
-            this.rb = GetComponent<Rigidbody2D>();
+            base.InitializeBase(entityId, controllerID, teamID, pos);
 
-            if (enemyTarget != null)
-            {
-                this.flyDirection = (enemyTarget.transform.position - transform.position).normalized;
-                float angle = Mathf.Atan2(flyDirection.y, flyDirection.x) * Mathf.Rad2Deg;
-                transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-
-                if (this.rb != null)
-                {
-                    this.rb.linearVelocity = this.flyDirection * projectileData.speed;
-                }
-            }
-
-            this.isFired = true;
-        }
-
-        private void Update()
-        {
-            if (!isFired) return;
-
-            if (Vector3.Distance(startPos, transform.position) >= maxRange)
-            {
-                Destroy(gameObject);
-            }
-        }
-
-        public void InitializeProjectile(uint controllerID, uint teamID, Position2D pos, uint projectileID)
-        {
-            base.InitializeEntity(controllerID, teamID, pos);
-
-            this.entityType = Enum.EntityType.PROJECTILE;
+            this.entityType = EntityType.Projectile;
             this.projectileID = projectileID;
             this.projectileData = GameData.projectileDataMap[projectileID];
+            this.rb = GetComponent<Rigidbody2D>();
 
             onCreate();
-        }
-
-        private void OnTriggerEnter2D(Collider2D collision)
-        {
-            if (!isFired) return;
-            BaseEntity hitEntity = collision.GetComponentInParent<BaseEntity>();
-            if (hitEntity == null) return;
-            if (hitEntity.teamID != this.teamID)
-            {
-                hitEntity.Damage(this.damageToDeal);
-                Destroy(gameObject);
-            }
         }
 
         public static Projectile FromSceneEntityInfo(SceneEntityInfo info)
         {
             uint pId = info.Projectile.ProjectileId;
             ProjectileData data = GameData.projectileDataMap[pId];
+
             GameObject spawnedProjectile = Instantiate(Resources.Load<GameObject>(data.prefabPath));
             spawnedProjectile.transform.position = Position2D.FromProtoVector(info.Pos).ToUnityVector();
-            Projectile entity = spawnedProjectile.GetComponent<Projectile>();
-            if (entity == null) entity = spawnedProjectile.AddComponent<Projectile>();
-            entity.InitializeProjectile(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), pId);
+            Projectile entity = spawnedProjectile.GetComponent<Projectile>() ?? spawnedProjectile.AddComponent<Projectile>();
+
+            entity.InitializeEntity(info.ControllerId, info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), pId);
+
             foreach (var (k, v) in info.FightPropMap)
             {
-                entity.SetFightProp((Enum.FightPropType)k, v);
+                entity.SetFightProp((FightPropType)k, v);
             }
 
             return entity;
@@ -110,6 +66,40 @@ namespace TheConquerors.Client.Game.Entity
             }
 
             return proto;
+        }
+
+        protected override void Start() { }
+
+        private void Update()
+        {
+            if (Vector3.Distance(startPos, transform.position) >= maxRange) Destroy(gameObject);
+        }
+
+        public void FireAtTarget(BaseEntity enemyTarget, float damage, float range)
+        {
+            this.damageToDeal = damage;
+            this.maxRange = range;
+            this.startPos = this.transform.position;
+
+            if (enemyTarget != null)
+            {
+                this.flyDirection = (enemyTarget.transform.position - transform.position).normalized;
+                float angle = Mathf.Atan2(flyDirection.y, flyDirection.x) * Mathf.Rad2Deg;
+                transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+
+                if (this.rb != null) this.rb.linearVelocity = this.flyDirection * projectileData.speed;
+            }
+        }
+
+        private void OnTriggerEnter2D(Collider2D collision)
+        {
+            BaseEntity hitEntity = collision.GetComponentInParent<BaseEntity>();
+            if (hitEntity == null) return;
+            if (hitEntity.teamID != this.teamID)
+            {
+                hitEntity.Damage(this.damageToDeal);
+                Destroy(gameObject);
+            }
         }
 
         public override void onCreate()

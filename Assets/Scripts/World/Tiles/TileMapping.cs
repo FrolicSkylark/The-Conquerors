@@ -7,4 +7,7 @@ public class TileMapping
     public TileBase edgeTile;
     public TileBase cornerTile;
     public TileBase invertedCornerTile;
+
+    public TileBase overlayTile;
+    public bool useResourceOverlay;
 }

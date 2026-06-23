@@ -1,8 +1,8 @@
 using TheConquerors.Client.Data;
 using TheConquerors.Client.Data.Excel;
 using TheConquerors.Client.Game.Enum;
-using TheConquerors.Client.Game.World;
 using TheConquerors.Shared.Network;
+using TheConquerors.Client.Game.World;
 
 namespace TheConquerors.Client.Game.Entity
 {
@@ -11,9 +11,10 @@ namespace TheConquerors.Client.Game.Entity
         public uint areaID { get; } = 0;
         public AreaData areaData { get; }
 
-        public Area(uint controllerID, uint teamID, Position2D pos, uint areaID)
+        public Area(uint entityId, uint controllerID, uint teamID, Position2D pos, uint areaID)
         {
-            this.entityType = Enum.EntityType.AREA;
+            base.InitializeBase(entityId, controllerID, teamID, pos);
+            this.entityType = EntityType.Area;
             this.areaID = areaID;
             this.areaData = GameData.areaDataMap[areaID];
         }
@@ -30,7 +31,7 @@ namespace TheConquerors.Client.Game.Entity
 
             foreach (var (k, v) in info.FightPropMap)
             {
-                entity.SetFightProp((Enum.FightPropType)k, v);
+                entity.SetFightProp((FightPropType)k, v);
             }
 
             return entity;

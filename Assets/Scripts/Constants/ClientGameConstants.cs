@@ -43,6 +43,15 @@ public class ClientGameConstants
                 invertedCornerTile = Resources.Load<TileBase>("Tiles/Sea/SeaInvertedCornerTile")
             }
         },
+        { 'C', new TileMapping {
+                baseTile = Resources.Load<TileBase>("Tiles/Grass/GrassTile"),
+                edgeTile = Resources.Load<TileBase>("Tiles/Grass/GrassSideTile"),
+                cornerTile = Resources.Load<TileBase>("Tiles/Grass/GrassCornerTile"),
+                invertedCornerTile = Resources.Load<TileBase>("Tiles/Grass/GrassInvertedCornerTile"),
+                overlayTile = Resources.Load<TileBase>("Tiles/Resource/ResourceCave"),
+                useResourceOverlay = true
+            }
+        },
         { '.', new TileMapping {
                 baseTile = Resources.Load<TileBase>("Tiles/FullTransparentTile"),
                 edgeTile = Resources.Load<TileBase>("Tiles/FullTransparentTile"),

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using System.Collections.Generic;
 using TheConquerors.Client.Data;
+using TheConquerors.Shared.Network;
 
 public class BuildingUI : MonoBehaviour
 {
@@ -14,8 +15,8 @@ public class BuildingUI : MonoBehaviour
     // Pop Up
     private static VisualElement menuPanel;
     private static Button toggleMenuButton;
-    public static Vector2 ClosedOffset = new Vector2(0, 0);
-    public static Vector2 OpenOffset = new Vector2(0, -550);
+    public static UnityEngine.Vector2 ClosedOffset = new UnityEngine.Vector2(0, 0);
+    public static UnityEngine.Vector2 OpenOffset = new UnityEngine.Vector2(0, -550);
     private static bool isMenuOpen = false;
     private List<Label> costLabels = new List<Label>();
 
@@ -116,7 +117,7 @@ public class BuildingUI : MonoBehaviour
                 if (evt.button != 0) return;
 
                 // Check if have enough gold
-                if (GameClientManager.client.session.player.IsCanAfford(TheConquerors.Client.Game.Enum.ResourceType.COIN, baseCost))
+                if (GameClientManager.client.session.player.IsCanAfford(PlayerPropType.Coin, baseCost))
                 {
                     // Pass building ID to BuildingController when button is clicked
                     BuildingController.BeginBuildingDrag(k);

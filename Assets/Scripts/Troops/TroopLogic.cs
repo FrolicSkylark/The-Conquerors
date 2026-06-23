@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using TheConquerors.Client.Data;
 using TheConquerors.Client.Game.Entity;
 using TheConquerors.Client.Game.World;
+using TheConquerors.Client.Data.Excel;
 using System;
-using Unity.VisualScripting;
 
 public class TroopLogic : MonoBehaviour
 {
@@ -44,10 +44,7 @@ public class TroopLogic : MonoBehaviour
 
     private void Update()
     {
-        if (attackCooldownTimer > 0)
-        {
-            attackCooldownTimer -= Time.deltaTime;
-        }
+        if (attackCooldownTimer > 0) attackCooldownTimer -= Time.deltaTime;
 
         if (isMoving && currentPath != null)
         {
@@ -87,7 +84,6 @@ public class TroopLogic : MonoBehaviour
     }
 
     // Movement
-
     public void SetSelected(bool selected)
     {
         isSelected = selected;
@@ -103,10 +99,7 @@ public class TroopLogic : MonoBehaviour
         if (currentPath != null && currentPath.Count > 0)
         {
             Vector3 randomOffset = new Vector3(UnityEngine.Random.Range(-0.5f, 0.5f), UnityEngine.Random.Range(-0.5f, 0.5f), 0);
-            for (int i = 0; i < currentPath.Count; i++)
-            {
-                currentPath[i] += randomOffset;
-            }
+            for (int i = 0; i < currentPath.Count; i++) currentPath[i] += randomOffset;
             pathIndex = 0;
             isMoving = true;
         }
@@ -122,22 +115,16 @@ public class TroopLogic : MonoBehaviour
     }
 
     // Attacking
-
     private void ScanForClosestEnemy()
     {
         Collider2D[] collidersInVision = Physics2D.OverlapCircleAll(transform.position, attackRadius);
-
         float closestDistance = Mathf.Infinity;
         BaseEntity bestTarget = null;
 
         foreach (Collider2D col in collidersInVision)
         {
             BaseEntity potentialTarget = col.GetComponent<BaseEntity>();
-
-            if (potentialTarget == null) continue;
-
-            if (potentialTarget == this.troop) continue;
-
+            if (potentialTarget == null || potentialTarget == this.troop) continue;
             if (potentialTarget.teamID == this.troop.teamID) continue;
 
             float distanceToTarget = Vector2.Distance(this.transform.position, potentialTarget.transform.position);
@@ -148,11 +135,7 @@ public class TroopLogic : MonoBehaviour
                 bestTarget = potentialTarget;
             }
         }
-
-        if (bestTarget != null)
-        {
-            currentTarget = bestTarget;
-        }
+        if (bestTarget != null) currentTarget = bestTarget;
     }
 
     private void Attack()
@@ -167,7 +150,6 @@ public class TroopLogic : MonoBehaviour
 
         if (distance <= attackRadius)
         {
-            Debug.Log($"{troop.gameObject.name} is ATTACKING!");
             RotateTowards(currentTarget.transform.position);
             if (attackCooldownTimer <= 0)
             {
@@ -175,27 +157,19 @@ public class TroopLogic : MonoBehaviour
                 attackCooldownTimer = 1 / attackSpeed;
             }
         }
-        else
-        {
-            Debug.Log($"{troop.gameObject.name} does not see an enemy");
-        }
     }
 
     private void ShootProjectile()
     {
-        uint projId = GameData.troopDataMap[troopId].projectileId;
-        var pData = GameData.projectileDataMap[projId];
+        uint projectileId = GameData.troopDataMap[troopId].projectileId;
+        ProjectileData projectileData = GameData.projectileDataMap[projectileId];
 
-        GameObject bulletPrefab = Resources.Load<GameObject>(pData.prefabPath);
+        GameObject bulletPrefab = Resources.Load<GameObject>(projectileData.prefabPath);
         GameObject spawnedBullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
-        Projectile pEntity = spawnedBullet.GetComponent<Projectile>();
-        if (pEntity == null)
-        {
-            pEntity = spawnedBullet.AddComponent<Projectile>();
-        }
+        Projectile projectileEntity = spawnedBullet.GetComponent<Projectile>() ?? spawnedBullet.AddComponent<Projectile>();
+        projectileEntity.InitializeEntity(1, troop.controllerID, troop.teamID, Position2D.FromUnityVector(transform.position), projectileId);
 
-        pEntity.InitializeProjectile(troop.controllerID, troop.teamID, Position2D.FromUnityVector(transform.position), projId);
         float damage = GameData.troopDataMap[troopId].damage;
-        pEntity.FireAtTarget(currentTarget, damage, this.attackRadius);
+        projectileEntity.FireAtTarget(currentTarget, damage, this.attackRadius);
     }
 }

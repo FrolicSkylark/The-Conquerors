@@ -27,8 +27,8 @@
             100002
         ],
         "dimensions": [
-            3,
-            3
+            2,
+            2
         ],
         "prefabPath": "Prefabs/Buildings/Barracks"
     },
@@ -43,8 +43,8 @@
             100003
         ],
         "dimensions": [
-            3,
-            3
+            2,
+            2
         ],
         "prefabPath": "Prefabs/Buildings/Armoury"
     },
@@ -76,8 +76,8 @@
             100004
         ],
         "dimensions": [
-            3,
-            3
+            2,
+            2
         ],
         "prefabPath": "Prefabs/Buildings/Naval Dock"
     },
@@ -88,15 +88,9 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "resources": [
-            {
-                "resourceType": "COIN",
-                "amountPerLevel": 1
-            }
-        ],
         "dimensions": [
-            3,
-            3
+            2,
+            2
         ],
         "prefabPath": "Prefabs/Default"
     },
@@ -107,15 +101,12 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "resources": [
-            {
-                "resourceType": "COIN",
-                "amountPerLevel": 5
-            }
+        "abilityList": [
+            1
         ],
         "dimensions": [
-            3,
-            3
+            2,
+            2
         ],
         "prefabPath": "Prefabs/Buildings/Mining Rig"
     },
@@ -126,12 +117,6 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "resources": [
-            {
-                "resourceType": "RESEARCH_POINT",
-                "amountPerLevel": 1
-            }
-        ],
         "dimensions": [
             3,
             3
