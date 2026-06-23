@@ -9,7 +9,7 @@ namespace TheConquerors.Client.Data.Excel
         public string name { get; set; } = "";
         public BuildingType buildingType { get; set; } = default;
         public float hp { get; set; } = 0f;
-        public float cost { get; set; } = 0f;
+        public uint cost { get; set; } = 0;
         public TerrainType terrainType { get; set; } = default;
         public int damagePerLevel { get; set; } = 0;
         public List<uint> spawnables { get; set; } = new();

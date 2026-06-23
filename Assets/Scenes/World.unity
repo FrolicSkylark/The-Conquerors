@@ -231,50 +231,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 519420032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &189925667
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 189925669}
-  - component: {fileID: 189925668}
-  m_Layer: 0
-  m_Name: 'GameClientManager '
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &189925668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 189925667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc37b896e5baa3a43a6da7737569df89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Program
---- !u!4 &189925669
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 189925667}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.36179, y: -0.04447, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &359236106
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -579,7 +535,6 @@ Transform:
   m_Children:
   - {fileID: 89223924}
   - {fileID: 1845812386}
-  - {fileID: 784949348}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &519420033
@@ -931,7 +886,6 @@ GameObject:
   - component: {fileID: 1848279527}
   - component: {fileID: 1848279528}
   - component: {fileID: 1848279529}
-  - component: {fileID: 1848279530}
   m_Layer: 0
   m_Name: WorldInit
   m_TagString: Untagged
@@ -1014,19 +968,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4be8efd4d0c991646ab36484bd3a04f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TheConquerors.Client.Game.World.World
---- !u!114 &1848279530
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1848279523}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 837d5ccbabfe7634085ba6a0f2ada450, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestSpawn
-  toCall: 0
 --- !u!114 &1887381401 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1908211108579264748, guid: 43a2f53d4dae62a40ad6b3d7206f4de9, type: 3}
@@ -1207,7 +1148,6 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 1848279525}
   - {fileID: 519420032}
-  - {fileID: 189925669}
   - {fileID: 1887383852}
   - {fileID: 385267070}
   - {fileID: 734426058}

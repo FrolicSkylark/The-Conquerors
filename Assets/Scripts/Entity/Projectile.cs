@@ -57,7 +57,6 @@ namespace TheConquerors.Client.Game.Entity
             base.InitializeEntity(controllerID, teamID, pos);
 
             this.entityType = Enum.EntityType.PROJECTILE;
-            this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.projectileID = projectileID;
             this.projectileData = GameData.projectileDataMap[projectileID];
 

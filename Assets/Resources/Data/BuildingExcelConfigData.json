@@ -110,12 +110,12 @@
         "resources": [
             {
                 "resourceType": "COIN",
-                "amountPerLevel": 1
+                "amountPerLevel": 5
             }
         ],
         "dimensions": [
-            2,
-            2
+            3,
+            3
         ],
         "prefabPath": "Prefabs/Buildings/Mining Rig"
     },

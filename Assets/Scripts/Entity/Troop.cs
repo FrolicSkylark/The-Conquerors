@@ -16,7 +16,6 @@ namespace TheConquerors.Client.Game.Entity
         {
             base.InitializeEntity(controllerID, teamID, pos);
             this.entityType = Enum.EntityType.TROOP;
-            this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.troopID = troopID;
             this.troopData = GameData.troopDataMap[troopID];
             SetFightProp(Enum.FightPropType.MAX_HP, this.troopData.hp);

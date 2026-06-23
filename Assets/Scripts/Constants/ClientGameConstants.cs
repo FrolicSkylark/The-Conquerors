@@ -7,7 +7,7 @@ using UnityEngine.Tilemaps;
 
 public class ClientGameConstants
 {
-    public static readonly uint mapId = 101;
+    public static readonly uint MAP_ID = 101;
 
     public static readonly float PAN_SPEED = 15f;
     public static readonly float ZOOM_SPEED = 200f;

@@ -5,15 +5,16 @@ using System;
 using System.Collections.Generic;
 using TheConquerors.Client.Game.World;
 using TheConquerors.Shared.Network;
+using UnityEditor;
 using UnityEngine;
 
 namespace TheConquerors.Client.Network
 {
     public class GameClient
     {
-        private readonly EventBasedNetListener listener;
-        private readonly NetManager client;
-        private readonly GameSession session;
+        public readonly EventBasedNetListener listener;
+        public readonly NetManager client;
+        public GameSession session; // STATIC NOW?
         public PacketRouter packetRouter = new();
 
         public GameClient(int port)
@@ -23,6 +24,13 @@ namespace TheConquerors.Client.Network
             client.Start();
             client.Connect("localhost", port, "TheConquerorsKey");
 
+            listener.PeerConnectedEvent += peer =>
+            {
+                session = new GameSession(this, peer);
+                packetRouter.session = session;
+                Debug.Log($"Connected to server: {peer.Address}");
+            };
+
             listener.NetworkReceiveEvent += (peer, reader, channel, deliveryMethod) =>
             {
                 try
@@ -30,7 +38,7 @@ namespace TheConquerors.Client.Network
                     byte[] bytes = reader.GetRemainingBytes();
                     BasePacket packet = BasePacket.FromBytes(bytes);
                     if (session == null) return;
-                    packetRouter.HandlePacket(session, packet);
+                    packetRouter.HandlePacket(packet);
                 }
                 catch (Exception ex)
                 {
@@ -53,9 +61,14 @@ namespace TheConquerors.Client.Network
             client.Stop();
         }
 
-        private void SendPacket<T>(GameSession session, T proto) where T : IMessage
+        public void SendPacket<T>(T proto) where T : IMessage
         {
-            if (session == null) return;
+            if (session == null)
+            {
+                Debug.Log($"SendPacket blocked, session is null for {typeof(T).Name}");
+                return;
+            }
+
             NetDataWriter writer = new NetDataWriter();
             bool succ = Enum.TryParse(proto.GetType().Name, out PacketOpCodes opCode);
             if (!succ)
@@ -66,6 +79,8 @@ namespace TheConquerors.Client.Network
 
             BasePacket packet = new BasePacket(++session.seqId, opCode, proto.ToByteArray());
             writer.Put(packet.ToBytes());
+
+            Debug.Log($"[{opCode}] Sent");
             session.peer.Send(writer, DeliveryMethod.ReliableOrdered);
         }
     }

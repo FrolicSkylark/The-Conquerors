@@ -2,8 +2,11 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using TheConquerors.Client.Data;
 using System.Collections.Generic;
+using TheConquerors.Client.Game.Entity;
+using TheConquerors.Shared.Network;
+using TheConquerors.Client.Game.World;
 
-public class TroopsMenu : MonoBehaviour
+public class TroopsMenuUI : MonoBehaviour
 {
     public UIDocument uiDocument;
     public Camera mainCamera;
@@ -11,7 +14,7 @@ public class TroopsMenu : MonoBehaviour
     private VisualElement troopMenu;
     private SliderInt slider;
     private VisualElement menuWrapper;
-    private BuildingSpawn SelectedBuilding;
+    private uint SelectedBuilding;
     private List<Label> costLabels = new List<Label>();
 
     private void Awake()
@@ -33,41 +36,54 @@ public class TroopsMenu : MonoBehaviour
         slider = root.Q<SliderInt>("Slider");
 
         if (slider != null) slider.showInputField = true;
-        if (menuWrapper != null) menuWrapper.style.display = DisplayStyle.None;
-
-        BuildingSpawn.OnBuildingSelected += ShowBuildingMenu;
-        BuildingSpawn.OnBuildingDeselected += HideBuildingMenu;
+        //if (menuWrapper != null) menuWrapper.style.display = DisplayStyle.None;
     }
 
     private void OnDisable()
     {
-        BuildingSpawn.OnBuildingSelected -= ShowBuildingMenu;
-        BuildingSpawn.OnBuildingDeselected -= HideBuildingMenu;
     }
 
     private void LateUpdate()
     {
-        if (SelectedBuilding != null && menuWrapper.style.display == DisplayStyle.Flex)
-        {
-            Vector2 panelPosition = RuntimePanelUtils.CameraTransformWorldToPanel(
-                menuWrapper.panel,
-                SelectedBuilding.transform.position,
-                mainCamera
-            );
+        if (SelectedBuilding == 0)
+            return;
 
-            float menuWidth = menuWrapper.layout.width;
-            menuWrapper.style.left = panelPosition.x - (menuWidth / 2f);
-            menuWrapper.style.top = panelPosition.y - 130f;
+        if (menuWrapper == null)
+        {
+            Debug.LogError("[LateUpdate] menuWrapper is null");
+            return;
         }
+
+        if (menuWrapper.panel == null)
+        {
+            Debug.LogWarning("[LateUpdate] menuWrapper.panel is null");
+            return;
+        }
+
+        if (mainCamera == null)
+        {
+            Debug.LogError("[LateUpdate] mainCamera is null");
+            return;
+        }
+
+        UnityEngine.Vector2 panelPosition = RuntimePanelUtils.CameraTransformWorldToPanel(
+            menuWrapper.panel,
+            ((Building)GameWorld.getEntityById(SelectedBuilding)).gameObject.transform.position,
+            mainCamera
+        );
+
+        float menuWidth = menuWrapper.layout.width;
+        menuWrapper.style.left = panelPosition.x - (menuWidth / 2f);
+        menuWrapper.style.top = panelPosition.y - 130f;
     }
 
     private void UpdateAllCosts(int multiplier)
     {
-        if (SelectedBuilding == null) return;
+        if (SelectedBuilding == 0) return;
 
         for (int i = 0; i < costLabels.Count; i++)
         {
-            uint unitID = SelectedBuilding.spawnableUnitsID[i];
+            uint unitID = ((Building)GameWorld.getEntityById(SelectedBuilding)).buildingData.spawnables[i];
             float baseCost = GameData.troopDataMap[unitID].cost;
 
             costLabels[i].text = (baseCost * multiplier).ToString();
@@ -79,9 +95,10 @@ public class TroopsMenu : MonoBehaviour
         UpdateAllCosts(evt.newValue);
     }
 
-    private void ShowBuildingMenu(BuildingSpawn building)
+    public void ShowBuildingMenu(uint buildingEntityId)
     {
-        SelectedBuilding = building;
+        Building building = (Building)GameWorld.getEntityById(buildingEntityId);
+        SelectedBuilding = buildingEntityId;
         menuWrapper.style.display = DisplayStyle.Flex;
 
         if (slider != null)
@@ -94,12 +111,13 @@ public class TroopsMenu : MonoBehaviour
         costLabels.Clear();
         int currentMultiplier = slider != null ? slider.value : 1;
 
-        foreach (uint unitId in building.spawnableUnitsID)
+        foreach (uint unitId in building.buildingData.spawnables)
         {
-            float baseCost = GameData.troopDataMap[unitId].cost;
+            uint baseCost = GameData.troopDataMap[unitId].cost;
             GameObject troopPrefab = Resources.Load<GameObject>(GameData.troopDataMap[unitId].prefabPath);
             Button newButton = new Button();
             SpriteRenderer sr = troopPrefab.GetComponentInChildren<SpriteRenderer>();
+
             // Create a container for the button and cost label
             VisualElement troopCell = new VisualElement();
             troopCell.style.flexDirection = FlexDirection.Column;
@@ -131,12 +149,19 @@ public class TroopsMenu : MonoBehaviour
 
             newButton.clicked += () =>
             {
-                int amountToSpawn = slider != null ? slider.value : 1;
-                float totalCost = baseCost * amountToSpawn;
+                uint amountToSpawn = slider != null ? (uint)slider.value : 1;
+                uint totalCost = baseCost * amountToSpawn;
 
-                if (ResourcesManager.Instance.SpendGold(totalCost))
+                if (GameClientManager.client.session.player.IsCanAfford(TheConquerors.Client.Game.Enum.ResourceType.COIN, totalCost))
                 {
-                    SelectedBuilding.StartSpawningUnit(unitId, amountToSpawn);
+                    // Send request to server
+                    GameClientManager.client.SendPacket(new TrainTroopReq
+                    {
+                        BuildingEntityId = building.entityID,
+                        TroopId = unitId,
+                        TroopCount = amountToSpawn
+                    });
+
                     HideBuildingMenu();
                 }
                 else
@@ -172,9 +197,9 @@ public class TroopsMenu : MonoBehaviour
         }
     }
 
-    private void HideBuildingMenu()
+    public void HideBuildingMenu()
     {
-        SelectedBuilding = null;
+        SelectedBuilding = 0;
         if (menuWrapper != null) menuWrapper.style.display = DisplayStyle.None;
     }
 }

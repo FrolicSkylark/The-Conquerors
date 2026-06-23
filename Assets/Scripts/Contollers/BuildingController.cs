@@ -3,10 +3,8 @@ using UnityEngine.InputSystem;
 using TheConquerors.Client.Data;
 using TheConquerors.Client.Game.Enum;
 using TheConquerors.Client.Data.Excel;
-using TheConquerors.Client.Game.Entity;
 using TheConquerors.Client.Game.World;
-using System.Collections.Generic;
-using Unity.VisualScripting.FullSerializer.Internal;
+using TheConquerors.Shared.Network;
 
 public class BuildingController : MonoBehaviour
 {
@@ -52,8 +50,9 @@ public class BuildingController : MonoBehaviour
         BuildingUI.ToggleMenu();
 
         currentBuilding = Instantiate(selectedBuilding);
+        SetBuildingColliderEnabled(currentBuilding, false);
         SpriteRenderer sr = currentBuilding.GetComponent<SpriteRenderer>();
-        Vector2 spriteSize = sr.sprite.bounds.size;
+        UnityEngine.Vector2 spriteSize = sr.sprite.bounds.size;
         currentBuilding.transform.localScale = new Vector3(
             buildingData.dimensions[0] / spriteSize.x,
             buildingData.dimensions[1] / spriteSize.y,
@@ -76,19 +75,14 @@ public class BuildingController : MonoBehaviour
             currentBuilding.transform.position = lastValidPosition;
             // [S] Send Req to server
             Destroy(currentBuilding);
-            GameObject prefabToSpawn = Resources.Load<GameObject>(buildingData.prefabPath);
-            GameObject spawnedBuilding = Instantiate(prefabToSpawn, lastValidPosition, Quaternion.identity);
-            Building entity = spawnedBuilding.GetComponent<Building>();
-            if (entity == null)
+            GameClientManager.client.SendPacket(new PlaceBuildingReq
             {
-                entity = spawnedBuilding.AddComponent<Building>();
-            }
-            if (buildingData.id == 6001)
-            {
-                entity.InitializeBuilding(2, 2, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
-            }
-            else entity.InitializeBuilding(1, 1, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
-            GameWorld.addEntity(entity);
+                BuildingId = buildingData.id,
+                Pos = Position2D.FromUnityVector(lastValidPosition).ToProtoVector()
+            });
+            // Building entity = new Building(1, 1, Position2D.FromUnityVector(lastValidPosition), buildingData.id);
+            // GameWorld.addEntity(entity);
+            // ResourcesManager.Instance.SpendGold(entity.buildingData.cost);
             currentBuilding = null;
             isDraggingBuilding = false;
         }
@@ -119,7 +113,7 @@ public class BuildingController : MonoBehaviour
         if (mainCamera == null) return;
         if (Mouse.current == null) return;
 
-        Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
+        UnityEngine.Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
         Vector3 mouseWorldPosition = mainCamera.ScreenToWorldPoint(
             new Vector3(
                 mouseScreenPosition.x,
@@ -145,6 +139,16 @@ public class BuildingController : MonoBehaviour
             color.a = 0.5f;
             sr.color = color;
             canPlace = false;
+        }
+    }
+    private static void SetBuildingColliderEnabled(GameObject obj, bool enabled)
+    {
+        if (obj == null) return;
+
+        Collider2D[] colliders = obj.GetComponentsInChildren<Collider2D>(true);
+        foreach (Collider2D col in colliders)
+        {
+            col.enabled = enabled;
         }
     }
 

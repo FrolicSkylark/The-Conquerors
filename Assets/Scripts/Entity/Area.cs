@@ -14,14 +14,19 @@ namespace TheConquerors.Client.Game.Entity
         public Area(uint controllerID, uint teamID, Position2D pos, uint areaID)
         {
             this.entityType = Enum.EntityType.AREA;
-            this.entityID = GameWorld.getNextEntityId(this.entityType);
             this.areaID = areaID;
             this.areaData = GameData.areaDataMap[areaID];
         }
 
         public static Area FromSceneEntityInfo(SceneEntityInfo info)
         {
-            Area entity = new Area(info.ControllerId, info.TeamId, Position2D.FromProtoVector(info.Pos), info.Area.AreaId);
+            Area entity = new Area(
+                info.EntityId,
+                info.ControllerId,
+                info.TeamId,
+                Position2D.FromProtoVector(info.Pos),
+                info.Area.AreaId
+            );
 
             foreach (var (k, v) in info.FightPropMap)
             {

@@ -23,7 +23,7 @@ namespace TheConquerors.Client.Game.Entity
         public float HPOffsetX = -0.2f;
         public void InitializeEntity(uint controllerID, uint teamID, Position2D pos)
         {
-            // entityID = World.getNextEntityId();
+            this.entityID = entityId;
             this.controllerID = controllerID;
             this.teamID = teamID;
             this.pos = pos;

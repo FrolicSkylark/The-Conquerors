@@ -5,31 +5,38 @@ using TheConquerors.Client.Game;
 using TheConquerors.Client.Game.World;
 using TheConquerors.Shared.Network;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using TheConquerors.Client.Game.Enum;
 
 namespace TheConquerors.Client.Network
 {
     public class PacketRouter
     {
-        public void HandlePacket(GameSession session, BasePacket packet)
+        public GameSession session;
+
+        public void HandlePacket(BasePacket packet)
         {
+            // TODO: Use reflections to get the correct proto parser and print the debug log using debuglogconstant
+            Debug.Log($"[{packet.opCode}] Received");
             switch (packet.opCode)
             {
-                case PacketOpCodes.PlayerDataNotify: HandlePlayerDataNotify(session, packet); break;
-                case PacketOpCodes.PlayerLoginRsp: HandlePlayerLoginRsp(session, packet); break;
+                case PacketOpCodes.PlayerLoginRsp: HandlePlayerLoginRsp(packet); break;
+                case PacketOpCodes.PlayerEnterSceneNotify: HandlePlayerEnterSceneNotify(packet); break;
+                case PacketOpCodes.CreateSceneRsp: HandleCreateSceneRsp(packet); break;
+                case PacketOpCodes.PlayerDataNotify: HandlePlayerDataNotify(packet); break;
+                case PacketOpCodes.SceneDataNotify: HandleSceneDataNotify(packet); break;
                 case PacketOpCodes.SceneEntityAppearNotify: HandleSceneEntityAppearNotify(packet); break;
+                case PacketOpCodes.WorldPlayerNotify: HandleWorldPlayerNotify(packet); break;
+                case PacketOpCodes.EnterSceneReadyRsp: HandleEnterSceneReadyRsp(packet); break;
+                case PacketOpCodes.EnterScenePeerNotify: HandleEnterScenePeerNotify(packet); break;
+                case PacketOpCodes.PlaceBuildingRsp: HandlePlaceBuildingRsp(packet); break;
                 default:
                     Debug.Log($"Unhandled opcode: {packet.opCode}");
                     break;
             }
         }
 
-        private void HandlePlayerDataNotify(GameSession session, BasePacket packet)
-        {
-            // TODO: Update when playerDataNotify is populated with actual data
-            PlayerDataNotify notify = PlayerDataNotify.Parser.ParseFrom(packet.payload);
-        }
-
-        private void HandlePlayerLoginRsp(GameSession session, BasePacket packet)
+        private void HandlePlayerLoginRsp(BasePacket packet)
         {
             PlayerLoginRsp rsp = PlayerLoginRsp.Parser.ParseFrom(packet.payload);
 
@@ -37,17 +44,139 @@ namespace TheConquerors.Client.Network
 
             session.playerId = rsp.PlayerId;
             session.playerName = rsp.PlayerName;
-            session.isLoggedIn = true;
+        }
+
+        private void HandlePlayerEnterSceneNotify(BasePacket packet)
+        {
+            PlayerEnterSceneNotify notify = PlayerEnterSceneNotify.Parser.ParseFrom(packet.payload);
+            session.worldId = notify.WorldId;
+            session.mapId = notify.MapId;
+
+            // TODO: Clear all map vars
+            SceneManager.LoadScene("World");
+        }
+
+        private void HandleCreateSceneRsp(BasePacket packet)
+        {
+            CreateSceneRsp rsp = CreateSceneRsp.Parser.ParseFrom(packet.payload);
+
+            if (rsp.Retcode != Retcode.Success) return;
+
+            // Inform server the player to ready to enter the scene
+            session.client.SendPacket(new EnterSceneReadyReq { WorldId = session.worldId });
+        }
+
+        private void HandlePlayerDataNotify(BasePacket packet)
+        {
+            PlayerDataNotify notify = PlayerDataNotify.Parser.ParseFrom(packet.payload);
+            uint controllerId = notify.ControllerId;
+
+            // Check if current controllerId is set. If mine is 0
+            GameWorld.players.TryGetValue(controllerId, out WorldPlayer player);
+
+            // If session's world player isn't created, create one and add to world
+            if (session.player == null)
+            {
+                session.player = player;
+                // Move my initial spawn camera pos
+                CameraController.MoveCameraTo(player.pos.ToUnityVector());
+            }
+
+            // Player already exists. Drop packet if the packet's controller id != session's controller id
+            if (session.player.controllerId == player.controllerId)
+            {
+                // Update current player resources
+                foreach (uint key in notify.PlayerPropMap.Keys)
+                {
+                    player.currentResources[(ResourceType)key] = notify.PlayerPropMap[key];
+                }
+            }
+
+            ResourcesUI.UpdateGoldDisplay((int)player.currentResources[ResourceType.COIN]);
+        }
+
+        private void HandleSceneDataNotify(BasePacket packet)
+        {
+            SceneDataNotify notify = SceneDataNotify.Parser.ParseFrom(packet.payload);
+
+            // Sanity checks
+            if (GameWorld.mapId != notify.MapId) return;
+            if (MapController.mapGrid == null) return;
+
+            MapController.ClearBuildingOccupancy();
+
+            // Update mapcontroller MapGrid to server's version
+            foreach (var protoPos in notify.OccupiedTiles)
+            {
+                int x = Mathf.RoundToInt(protoPos.X);
+                int y = Mathf.RoundToInt(protoPos.Y);
+
+                TileData tile = MapController.GetTileData(x, y);
+                if (tile == null) continue;
+                tile.blockedByBuilding = true;
+            }
         }
 
         private void HandleSceneEntityAppearNotify(BasePacket packet)
         {
             SceneEntityAppearNotify notify = SceneEntityAppearNotify.Parser.ParseFrom(packet.payload);
+
             foreach (SceneEntityInfo info in notify.EntityList)
             {
                 GameWorld.addEntity(GameWorld.createEntity(info));
             }
         }
 
+        private void HandleWorldPlayerNotify(BasePacket packet)
+        {
+            // Recieves a list of players to add to the world if it dosen't exist
+            WorldPlayerNotify notify = WorldPlayerNotify.Parser.ParseFrom(packet.payload);
+            foreach (WorldPlayerInfo playerInfo in notify.PlayerList)
+            {
+                // If player does not exist, add the player to the world
+                if (!GameWorld.players.TryGetValue(playerInfo.ControllerId, out WorldPlayer worldPlayer))
+                {
+                    worldPlayer = new WorldPlayer(playerInfo.ControllerId, playerInfo.Name);
+                    GameWorld.addPlayer(worldPlayer);
+                }
+
+                // Update current player details
+                worldPlayer.playerName = playerInfo.Name;
+                worldPlayer.pos = Position2D.FromProtoVector(playerInfo.Pos);
+            }
+        }
+
+        private void HandleEnterScenePeerNotify(BasePacket packet)
+        {
+            // Recieves a single player to add to the world if it dosen't exist
+            EnterScenePeerNotify notify = EnterScenePeerNotify.Parser.ParseFrom(packet.payload);
+            WorldPlayerInfo playerInfo = notify.Player;
+
+            // If player does not exist, add the player to the world
+            if (!GameWorld.players.TryGetValue(playerInfo.ControllerId, out WorldPlayer worldPlayer))
+            {
+                worldPlayer = new WorldPlayer(playerInfo.ControllerId, playerInfo.Name);
+                worldPlayer.playerName = playerInfo.Name;
+                worldPlayer.pos = Position2D.FromProtoVector(playerInfo.Pos);
+                GameWorld.addPlayer(worldPlayer);
+            }
+            else
+            {
+                return;
+            }
+        }
+
+        private void HandleEnterSceneReadyRsp(BasePacket packet)
+        {
+            EnterSceneReadyRsp notify = EnterSceneReadyRsp.Parser.ParseFrom(packet.payload);
+            // Unload Loading Screen Splashscreen
+        }
+
+        private void HandlePlaceBuildingRsp(BasePacket packet)
+        {
+            PlaceBuildingRsp notify = PlaceBuildingRsp.Parser.ParseFrom(packet.payload);
+            if (notify.Retcode == Retcode.Success) return;
+            else Debug.Log($"[HandlePlaceBuildingRsp] Building placement FAILED! Retcode:{notify.Retcode}");
+        }
     }
 }
