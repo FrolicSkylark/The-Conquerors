@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d5deaa8692ee6d3468acce71caf69ed8
+guid: e340a90f0303615469318eea21cf8bbd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5186543730252026868
-    second: AirForceSpawner 1_0
+      213: 290360577917673349
+    second: AirForceSpawner_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,10 +113,10 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: AirForceSpawner 1_0
+      name: AirForceSpawner_0
       rect:
         serializedVersion: 2
-        x: 11
+        x: 61
         y: 3
         width: 78
         height: 193
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4f393bd0b0e4af740800000000000000
-      internalID: 5186543730252026868
+      spriteID: 58f5f8f3861970400800000000000000
+      internalID: 290360577917673349
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      AirForceSpawner 1_0: 5186543730252026868
+      AirForceSpawner_0: 290360577917673349
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

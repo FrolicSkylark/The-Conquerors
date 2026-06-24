@@ -299,6 +299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9746c8188d011c140ae5b8dac2558b48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyController
+  login: 1
   start: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

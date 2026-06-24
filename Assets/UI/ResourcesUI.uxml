@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="HUDWrapper" picking-mode="Ignore" style="flex-grow: 1; width: 100%; height: 100%; position: absolute;">
-        <ui:VisualElement name="TopBar" style="flex-grow: 1; flex-direction: row; width: 100%; height: 50px; justify-content: flex-end; align-items: center; top: auto; background-color: rgba(111, 111, 111, 0.42); position: absolute;">
+        <ui:VisualElement name="TopBar" style="flex-grow: 1; flex-direction: row; width: 100%; height: 50px; justify-content: flex-end; align-items: center; top: auto; background-color: rgba(111, 111, 111, 0.42); position: absolute; align-self: auto;">
             <ui:VisualElement name="CoinLogo" style="flex-grow: 1; position: absolute; width: 30px; height: 30px; background-image: resource(&quot;Sprites/Misc/GoldLogo&quot;); background-size: 212% 200%; top: 13px; left: 1566px;"/>
             <ui:Label text="67" name="GoldLabel" style="font-size: 24px; -unity-font-style: bold; color: rgb(255, 255, 255); position: absolute; border-right-width: 30px;"/>
         </ui:VisualElement>

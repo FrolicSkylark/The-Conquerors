@@ -1,0 +1,86 @@
+using UnityEngine;
+using UnityEngine.UIElements;
+using TheConquerors.Shared.Network;
+using System.Collections;
+
+[RequireComponent(typeof(UIDocument))]
+public class PopUpManager : MonoBehaviour
+{
+    public static PopUpManager Instance { get; private set; }
+
+    private UIDocument uiDocument;
+    private VisualElement PopUpPanel;
+    private Label WarningText;
+    private Coroutine activeTimer;
+    private Retcode? pendingWarning = null;
+    private readonly object lockObject = new object();
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
+
+    private void Start()
+    {
+        uiDocument = GetComponent<UIDocument>();
+        var root = uiDocument.rootVisualElement;
+        PopUpPanel = root.Q<VisualElement>("PopupContainer");
+        WarningText = root.Q<Label>("WarningLabel");
+        HideWarning();
+    }
+
+    private IEnumerator AutoCloseTimer()
+    {
+        yield return new WaitForSeconds(1f);
+        HideWarning();
+    }
+
+    public void ShowWarning(Retcode serverCode)
+    {
+        if (PopUpPanel == null || WarningText == null) return;
+
+        string message = TranslateRetCode(serverCode);
+        WarningText.text = message;
+        PopUpPanel.style.display = DisplayStyle.Flex;
+
+        if (activeTimer != null)
+        {
+            StopCoroutine(activeTimer);
+        }
+
+        activeTimer = StartCoroutine(AutoCloseTimer());
+    }
+
+    public void HideWarning()
+    {
+        PopUpPanel.style.display = DisplayStyle.None;
+
+        if (activeTimer != null)
+        {
+            StopCoroutine(activeTimer);
+            activeTimer = null;
+        }
+    }
+
+    private string TranslateRetCode(Retcode code)
+    {
+        switch (code)
+        {
+            case Retcode.InsufficientResource:
+                return "Not enough gold!";
+            case Retcode.InvalidPlacementTerrain:
+                return "This building can not be placed there!";
+            case Retcode.InvalidPlacementOverlap:
+                return "This building can not be placed there!";
+            case Retcode.InvalidPlacementBounds:
+                return "This is out of bounds!";
+            default:
+                return $"Unknown Error: {code}";
+        }
+    }
+}

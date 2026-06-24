@@ -130,6 +130,7 @@ public class BuildingUI : MonoBehaviour
                 }
                 else
                 {
+                    PopUpManager.Instance.ShowWarning(Retcode.InsufficientResource);
                     Debug.LogWarning("Not enough gold to by this building!");
                 }
             }, TrickleDown.TrickleDown);
@@ -161,7 +162,6 @@ public class BuildingUI : MonoBehaviour
         }
     }
 
-    // Pop Up
     private void OnEnable()
     {
         if (uiDocument == null)
