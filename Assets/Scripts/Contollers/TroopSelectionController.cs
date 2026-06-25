@@ -1,13 +1,16 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using System;
+using TheConquerors.Shared.Network;
+using TheConquerors.Client.Game.World;
 
 public class TroopSelectionController : MonoBehaviour
 {
     [Header("UI References")]
     public RectTransform selectionBoxUI; // Transparent box
 
-    private Vector2 startMousePosition;
+    private UnityEngine.Vector2 startMousePosition;
     private List<TroopLogic> selectedTroops = new List<TroopLogic>();
 
     private void Update()
@@ -36,13 +39,13 @@ public class TroopSelectionController : MonoBehaviour
 
         if (Mouse.current.leftButton.isPressed)
         {
-            Vector2 currentMousePosition = Mouse.current.position.ReadValue();
+            UnityEngine.Vector2 currentMousePosition = Mouse.current.position.ReadValue();
 
             float width = currentMousePosition.x - startMousePosition.x;
             float height = currentMousePosition.y - startMousePosition.y;
 
-            selectionBoxUI.sizeDelta = new Vector2(Mathf.Abs(width), Mathf.Abs(height));
-            selectionBoxUI.position = startMousePosition + new Vector2(width / 2, height / 2);
+            selectionBoxUI.sizeDelta = new UnityEngine.Vector2(Mathf.Abs(width), Mathf.Abs(height));
+            selectionBoxUI.position = startMousePosition + new UnityEngine.Vector2(width / 2, height / 2);
         }
 
         if (Mouse.current.leftButton.wasReleasedThisFrame)
@@ -54,9 +57,9 @@ public class TroopSelectionController : MonoBehaviour
 
     private void CalculateSelectedTroops()
     {
-        Vector2 endMousePosition = Mouse.current.position.ReadValue();
-        Vector2 min = new Vector2(Mathf.Min(startMousePosition.x, endMousePosition.x), Mathf.Min(startMousePosition.y, endMousePosition.y));
-        Vector2 max = new Vector2(Mathf.Max(startMousePosition.x, endMousePosition.x), Mathf.Max(startMousePosition.y, endMousePosition.y));
+        UnityEngine.Vector2 endMousePosition = Mouse.current.position.ReadValue();
+        UnityEngine.Vector2 min = new UnityEngine.Vector2(Mathf.Min(startMousePosition.x, endMousePosition.x), Mathf.Min(startMousePosition.y, endMousePosition.y));
+        UnityEngine.Vector2 max = new UnityEngine.Vector2(Mathf.Max(startMousePosition.x, endMousePosition.x), Mathf.Max(startMousePosition.y, endMousePosition.y));
         Rect selectionRect = new Rect(min.x, min.y, max.x - min.x, max.y - min.y);
 
         TroopLogic[] allTroops = FindObjectsByType<TroopLogic>(FindObjectsSortMode.None);
@@ -68,7 +71,7 @@ public class TroopSelectionController : MonoBehaviour
             // Single click selection
             if (selectionRect.width < 10 && selectionRect.height < 10)
             {
-                if (Vector2.Distance(startMousePosition, new Vector2(screenPos.x, screenPos.y)) < 30f)
+                if (UnityEngine.Vector2.Distance(startMousePosition, new UnityEngine.Vector2(screenPos.x, screenPos.y)) < 30f)
                 {
                     SelectTroop(troop);
                     break;
@@ -95,16 +98,49 @@ public class TroopSelectionController : MonoBehaviour
     {
         if (Mouse.current.rightButton.wasPressedThisFrame && selectedTroops.Count > 0)
         {
-            Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
+            UnityEngine.Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
             float cameraDistance = Mathf.Abs(Camera.main.transform.position.z);
 
-            Vector3 targetWorldPos = Camera.main.ScreenToWorldPoint(new Vector3(mouseScreenPos.x, mouseScreenPos.y, cameraDistance));
+            Vector3 targetWorldPos = Camera.main.ScreenToWorldPoint(
+                new Vector3(mouseScreenPos.x, mouseScreenPos.y, cameraDistance)
+            );
             targetWorldPos.z = 0;
 
-            foreach (TroopLogic troop in selectedTroops)
+            SceneEntityMoveNotify notify = new SceneEntityMoveNotify
             {
-                if (troop != null) troop.MoveTo(targetWorldPos);
+                LastMoveTime = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                AnchorPos = Position2D.FromUnityVector(targetWorldPos).ToProtoVector()
+            };
+
+            foreach (TroopLogic troopLogic in selectedTroops)
+            {
+                if (troopLogic == null || troopLogic.troop == null) continue;
+
+                uint entityId = troopLogic.troop.entityID;
+                notify.SelectedEntityList.Add(entityId);
+
+                // For now all selected troops move to same anchor.
+                notify.EntityPositionMap[entityId] = Position2D.FromUnityVector(targetWorldPos).ToProtoVector();
             }
+
+            GameClientManager.client.SendPacket(notify);
         }
     }
+
+    // private void HandleMovementCommand()
+    // {
+    //     if (Mouse.current.rightButton.wasPressedThisFrame && selectedTroops.Count > 0)
+    //     {
+    //         Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
+    //         float cameraDistance = Mathf.Abs(Camera.main.transform.position.z);
+
+    //         Vector3 targetWorldPos = Camera.main.ScreenToWorldPoint(new Vector3(mouseScreenPos.x, mouseScreenPos.y, cameraDistance));
+    //         targetWorldPos.z = 0;
+
+    //         foreach (TroopLogic troop in selectedTroops)
+    //         {
+    //             if (troop != null) troop.MoveTo(targetWorldPos);
+    //         }
+    //     }
+    // }
 }

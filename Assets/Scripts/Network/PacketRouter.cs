@@ -7,6 +7,7 @@ using TheConquerors.Shared.Network;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TheConquerors.Client.Game.Enum;
+using TheConquerors.Client.Game.Entity;
 
 namespace TheConquerors.Client.Network
 {
@@ -31,6 +32,7 @@ namespace TheConquerors.Client.Network
                 case PacketOpCodes.EnterScenePeerNotify: HandleEnterScenePeerNotify(packet); break;
                 case PacketOpCodes.AddAiRsp: HandleAddAiRsp(packet); break;
                 case PacketOpCodes.PlaceBuildingRsp: HandlePlaceBuildingRsp(packet); break;
+                case PacketOpCodes.SceneEntityMoveNotify: HandleSceneEntityMoveNotify(packet); break;
 
                 default:
                     Debug.Log($"Unhandled opcode: {packet.opCode}");
@@ -200,6 +202,19 @@ namespace TheConquerors.Client.Network
             PlaceBuildingRsp notify = PlaceBuildingRsp.Parser.ParseFrom(packet.payload);
             if (notify.Retcode == Retcode.Success) return;
             else PopUpManager.Instance.ShowWarning(notify.Retcode);
+        }
+
+        private void HandleSceneEntityMoveNotify(BasePacket packet)
+        {
+            SceneEntityMoveNotify notify = SceneEntityMoveNotify.Parser.ParseFrom(packet.payload);
+            Debug.Log($"[SceneEntityMoveNotify] {notify.ToString()}");
+            foreach (var (entityId, protoPos) in notify.EntityPositionMap)
+            {
+                BaseEntity entity = GameWorld.getEntityById(entityId);
+                if (entity == null) continue;
+
+                entity.SetServerPosition(Position2D.FromProtoVector(protoPos));
+            }
         }
     }
 }

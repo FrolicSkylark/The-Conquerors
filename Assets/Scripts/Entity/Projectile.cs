@@ -95,6 +95,8 @@ namespace TheConquerors.Client.Game.Entity
         {
             BaseEntity hitEntity = collision.GetComponentInParent<BaseEntity>();
             if (hitEntity == null) return;
+            if (hitEntity.entityType == EntityType.Projectile) return;
+            if (hitEntity.entityType == EntityType.Area) return;
             if (hitEntity.teamID != this.teamID)
             {
                 hitEntity.Damage(this.damageToDeal);
