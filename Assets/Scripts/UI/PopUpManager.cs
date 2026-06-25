@@ -79,6 +79,8 @@ public class PopUpManager : MonoBehaviour
                 return "This building can not be placed there!";
             case Retcode.InvalidPlacementBounds:
                 return "This is out of bounds!";
+            case Retcode.NoUsername:
+                return "Please enter username!";
             default:
                 return $"Unknown Error: {code}";
         }

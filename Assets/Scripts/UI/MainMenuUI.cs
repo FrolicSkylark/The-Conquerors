@@ -39,7 +39,7 @@ public class MainMenuController : MonoBehaviour
         if (string.IsNullOrWhiteSpace(typedName))
         {
             Debug.LogWarning("Player tried to log in without a name!");
-            // TODO: use your PopUpManager here to say "Please enter a name!"
+            PopUpManager.Instance.ShowWarning(Retcode.NoUsername);
             return;
         }
 

@@ -48,13 +48,11 @@ namespace TheConquerors.Client.Network
                 return;
             }
 
-            // 1. Save the player's info locally
             session.playerId = rsp.PlayerId;
             session.playerName = rsp.PlayerName;
 
             Debug.Log($"Successfully logged into server as {session.playerName}! Requesting Map Creation...");
 
-            // 2. NOW it is 100% safe to ask the server to create the map!
             session.client.SendPacket(new CreateSceneReq
             {
                 MapId = ClientGameConstants.MAP_ID
