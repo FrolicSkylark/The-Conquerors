@@ -17,6 +17,7 @@ public class BuildingController : MonoBehaviour
     public static bool isDraggingBuilding;
     private static bool canPlace;
     private static Vector3 lastValidPosition;
+    private static Retcode popupReason = Retcode.Success;
 
     void Awake()
     {
@@ -88,6 +89,7 @@ public class BuildingController : MonoBehaviour
         else
         {
             Debug.Log("Building Placement is invalid!");
+            PopUpManager.Instance.ShowWarning(popupReason);
             CancelBuildingDrag();
         }
     }
@@ -127,7 +129,7 @@ public class BuildingController : MonoBehaviour
         SpriteRenderer sr = currentBuilding.GetComponent<SpriteRenderer>();
         Color color = sr.color;
 
-        if (IsValidPlacement(lastValidPosition))
+        if (IsValidPlacement(lastValidPosition, out popupReason))
         {
             color.a = 1f;
             sr.color = color;
@@ -160,8 +162,10 @@ public class BuildingController : MonoBehaviour
         return position;
     }
 
-    public static bool IsValidPlacement(Vector3 position)
+    public static bool IsValidPlacement(Vector3 position, out Retcode failReason)
     {
+        failReason = Retcode.Success;
+
         int width = buildingData.dimensions[0];
         int height = buildingData.dimensions[1];
 
@@ -180,22 +184,46 @@ public class BuildingController : MonoBehaviour
             out int minY,
             out int maxY
         );
-
-        if (minX < 0 || minY < 0 || maxX >= MapController.mapWorldWidth || maxY >= MapController.mapWorldHeight) return false;
+        
+        if (minX < 0 || minY < 0 || maxX >= MapController.mapWorldWidth || maxY >= MapController.mapWorldHeight)
+        {
+            failReason = Retcode.InvalidPlacementBounds;
+            return false;
+        }
 
         for (int x = minX; x <= maxX; x++)
         {
             for (int y = minY; y <= maxY; y++)
             {
                 TileData tileData = MapController.GetTileData(x, y);
-                if (tileData == null) return false;
-                if (tileData.blockedByBuilding) return false;
-                if (!buildingData.terrainType.isValidPosition(tileData)) return false;
+
+                if (tileData == null)
+                {
+                    failReason = Retcode.InvalidPlacementBounds;
+                    return false;
+                }
+
+                if (tileData.blockedByBuilding)
+                {
+                    failReason = Retcode.InvalidPlacementOverlap;
+                    return false;
+                }
+
+                if (!buildingData.terrainType.isValidPosition(tileData))
+                {
+                    failReason = Retcode.InvalidPlacementTerrain;
+                    return false;
+                }
+
                 if (tileData.symbol == 'C') hasResourceTile = true;
             }
         }
-        // Extra rule for resource buildings
-        if (buildingData.buildingType == BuildingType.RESOURCE && !hasResourceTile) return false;
+
+        if (buildingData.buildingType == BuildingType.RESOURCE && !hasResourceTile)
+        {
+            failReason = Retcode.InvalidPlacementTerrain;
+            return false;
+        }
 
         return true;
     }

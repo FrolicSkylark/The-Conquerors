@@ -42,10 +42,21 @@ namespace TheConquerors.Client.Network
         {
             PlayerLoginRsp rsp = PlayerLoginRsp.Parser.ParseFrom(packet.payload);
 
-            if (rsp.Retcode != Retcode.Success) return;
+            if (rsp.Retcode != Retcode.Success)
+            {
+                Debug.LogError("Server rejected login!");
+                return;
+            }
 
             session.playerId = rsp.PlayerId;
             session.playerName = rsp.PlayerName;
+
+            Debug.Log($"Successfully logged into server as {session.playerName}! Requesting Map Creation...");
+
+            session.client.SendPacket(new CreateSceneReq
+            {
+                MapId = ClientGameConstants.MAP_ID
+            });
         }
 
         private void HandlePlayerEnterSceneNotify(BasePacket packet)
@@ -188,7 +199,7 @@ namespace TheConquerors.Client.Network
         {
             PlaceBuildingRsp notify = PlaceBuildingRsp.Parser.ParseFrom(packet.payload);
             if (notify.Retcode == Retcode.Success) return;
-            else Debug.Log($"[HandlePlaceBuildingRsp] Retcode:{notify.Retcode}");
+            else PopUpManager.Instance.ShowWarning(notify.Retcode);
         }
     }
 }
