@@ -49,6 +49,7 @@ public class BuildingUI : MonoBehaviour
 
         foreach (var (k, v) in GameData.buildingDataMap)
         {
+            if (v.id == 1001) continue;
             GameObject buildingPrefab = Resources.Load<GameObject>(v.prefabPath);
             if (buildingPrefab == null) continue;
             Button newButton = new Button();
@@ -70,8 +71,8 @@ public class BuildingUI : MonoBehaviour
                     newButton.style.backgroundImage = new StyleBackground(sr.sprite);
                     newButton.style.backgroundSize = new StyleBackgroundSize(new BackgroundSize(BackgroundSizeType.Contain));
 
-                    float spriteWidth = sr.sprite.rect.width;
-                    float spriteHeight = sr.sprite.rect.height;
+                    float spriteWidth = 120f;
+                    float spriteHeight = 120f;
                     float uiScale = 2f; // Button Size
                     newButton.style.width = spriteWidth * uiScale;
                     newButton.style.height = spriteHeight * uiScale;

@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6728310587471794916}
@@ -81,8 +81,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -675738829
+  m_SortingLayer: 4
   m_SortingOrder: 19
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 6347bc51f6f08b447b409dd79587dfec, type: 3}
@@ -160,7 +160,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0.305, z: 0, w: 0}
     pivot: {x: 0.50000006, y: 0.7459548}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.955, y: 0.635}
     newSize: {x: 2, y: 2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -178,6 +178,7 @@ PolygonCollider2D:
       - {x: 0.4649999, y: 0.02404518}
       - {x: 0.3749999, y: 0.04404518}
       - {x: 0.12999992, y: 0.09404518}
+      - {x: 0.059999928, y: 0.10404518}
       - {x: 0.059999924, y: 0.10404518}
       - {x: 0.05499992, y: 0.13904518}
       - {x: 0.039999925, y: 0.16904518}
@@ -202,11 +203,13 @@ PolygonCollider2D:
       - {x: -0.21000007, y: -0.100954816}
       - {x: -0.055000074, y: -0.11595482}
       - {x: -0.060000073, y: -0.15595481}
-      - {x: -0.045000076, y: -0.2809548}
+      - {x: -0.03688991, y: -0.28257683}
       - {x: -0.13500008, y: -0.3059548}
       - {x: -0.16500007, y: -0.3409548}
       - {x: -0.14500007, y: -0.4009548}
       - {x: -0.040000074, y: -0.42095482}
+      - {x: -0.007851303, y: -0.42095482}
+      - {x: 0.00025886297, y: -0.42095482}
       - {x: 0.05499992, y: -0.42095482}
       - {x: 0.14999992, y: -0.39095482}
       - {x: 0.16499992, y: -0.3409548}

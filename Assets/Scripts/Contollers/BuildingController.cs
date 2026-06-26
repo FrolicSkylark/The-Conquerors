@@ -184,7 +184,7 @@ public class BuildingController : MonoBehaviour
             out int minY,
             out int maxY
         );
-        
+
         if (minX < 0 || minY < 0 || maxX >= MapController.mapWorldWidth || maxY >= MapController.mapWorldHeight)
         {
             failReason = Retcode.InvalidPlacementBounds;

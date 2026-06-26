@@ -1,3 +1,4 @@
+using TheConquerors.Shared.Network;
 using UnityEngine;
 
 public class HealthBar : MonoBehaviour
@@ -6,6 +7,21 @@ public class HealthBar : MonoBehaviour
     private Transform targetToFollow;
     private Vector3 floatOffset;
     private Vector3 originalScale;
+    public SpriteRenderer fillImage;
+    public Color allyColor = Color.green;
+    public Color enemyColor = Color.red;
+
+    public void Initialize(uint entityTeamId, uint localPlayerTeamId)
+    {
+        if (entityTeamId == localPlayerTeamId)
+        {
+            fillImage.color = allyColor;
+        }
+        else
+        {
+            fillImage.color = enemyColor;
+        }
+    }
 
     private void Start()
     {
@@ -43,6 +59,7 @@ public class HealthBar : MonoBehaviour
         transform.position = targetToFollow.position + floatOffset;
         transform.rotation = Quaternion.identity;
     }
+
     public void UpdateHealthBar(float currentHealth, float maxHealth)
     {
         if (maxHealth <= 0) return;

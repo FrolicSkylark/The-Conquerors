@@ -17,6 +17,7 @@ namespace TheConquerors.Client.Data.Excel
         public float trainingTime { get; set; }
         public uint projectileId { get; set; }
         public Game.Enum.TerrainType terrainType { get; set; }
+        public List<float> dimensions { get; set; } = new();
         public List<Game.Enum.TerrainType> targetType { get; set; } = new();
         public TargetGroupType targetGroupType { get; set; }
         public string prefabPath { get; set; } = "";

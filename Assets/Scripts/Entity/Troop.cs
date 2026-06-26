@@ -25,7 +25,7 @@ namespace TheConquerors.Client.Game.Entity
             Rigidbody2D rb = this.gameObject.GetComponent<Rigidbody2D>();
             if (rb != null) rb.mass = troopData.mass;
 
-            this.gameObject.transform.localScale = new Vector3(1f, 1f, 1f);
+            this.gameObject.transform.localScale = new Vector3(troopData.dimensions[0], troopData.dimensions[1], 1f);
             onCreate();
         }
 

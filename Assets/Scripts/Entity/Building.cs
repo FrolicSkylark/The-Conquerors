@@ -25,18 +25,14 @@ namespace TheConquerors.Client.Game.Entity
 
             BuildingView view = gameObject.AddComponent<BuildingView>();
             view.buildingEntityId = entityID;
-
             SpriteRenderer sr = this.gameObject.GetComponent<SpriteRenderer>();
 
             if (sr != null && sr.sprite != null)
             {
                 UnityEngine.Vector2 spriteSize = sr.sprite.bounds.size;
-                this.gameObject.transform.localScale = new Vector3(
-                    buildingData.dimensions[0] / spriteSize.x,
-                    buildingData.dimensions[1] / spriteSize.y,
-                    1f
-                );
+                this.gameObject.transform.localScale = new Vector3(buildingData.dimensions[0] / spriteSize.x, buildingData.dimensions[1] / spriteSize.y, 1f);
             }
+
             onCreate();
         }
 
