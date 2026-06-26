@@ -4,17 +4,21 @@
         "name": "Gunner",
         "hp": 150,
         "cost": 50,
-        "speed": 4,
-        "steeringSpeed": 6,
+        "speed": 2,
+        "steeringSpeed": 5,
         "damage": 8,
         "range": 2,
-        "attackSpeed": 2,
+        "attackSpeed": 3,
         "mass": 1,
         "trainingTime": 2,
         "projectileId": 10001,
         "terrainType": "LAND",
         "targetType": [
             "LAND"
+        ],
+        "dimensions": [
+            1,
+            1
         ],
         "targetGroupType": "ENEMY",
         "prefabPath": "Prefabs/Troops/Gunner"
@@ -24,15 +28,19 @@
         "name": "Sniper",
         "hp": 100,
         "cost": 100,
-        "speed": 3,
+        "speed": 1,
         "steeringSpeed": 4,
         "damage": 60,
         "range": 4,
-        "attackSpeed": 0.5,
+        "attackSpeed": 0.8,
         "mass": 1,
         "trainingTime": 3,
-        "projectileId": 10001,
+        "projectileId": 10002,
         "terrainType": "LAND",
+        "dimensions": [
+            1,
+            1
+        ],
         "targetType": [
             "LAND",
             "AIR"
@@ -43,17 +51,21 @@
     {
         "id": 100003,
         "name": "Tank",
-        "hp": 500,
+        "hp": 600,
         "cost": 700,
-        "speed": 1.5,
+        "speed": 0.5,
         "steeringSpeed": 1,
-        "damage": 60,
-        "range": 3,
-        "attackSpeed": 2,
+        "damage": 160,
+        "range": 5,
+        "attackSpeed": 0.3,
         "mass": 10,
         "trainingTime": 10,
-        "projectileId": 10001,
+        "projectileId": 10003,
         "terrainType": "LAND",
+        "dimensions": [
+            1.5,
+            1.5
+        ],
         "targetType": [
             "LAND"
         ],
@@ -72,8 +84,12 @@
         "attackSpeed": 2,
         "mass": 20,
         "trainingTime": 5,
-        "projectileId": 10001,
+        "projectileId": 10002,
         "terrainType": "SEA",
+        "dimensions": [
+            2,
+            2
+        ],
         "targetType": [
             "LAND",
             "SEA",
@@ -87,15 +103,19 @@
         "name": "Bomber Plane",
         "hp": 1000,
         "cost": 1500,
-        "speed": 3,
-        "steeringSpeed": 0.5,
-        "damage": 200,
+        "speed": 1,
+        "steeringSpeed": 0.2,
+        "damage": 300,
         "range": 3,
-        "attackSpeed": 2,
+        "attackSpeed": 0.5,
         "mass": 10,
         "trainingTime": 15,
-        "projectileId": 10001,
+        "projectileId": 10003,
         "terrainType": "AIR",
+        "dimensions": [
+            4,
+            4
+        ],
         "targetType": [
             "LAND",
             "SEA",
@@ -111,13 +131,17 @@
         "cost": 1000,
         "speed": 7,
         "steeringSpeed": 8,
-        "damage": 60,
+        "damage": 30,
         "range": 4,
         "attackSpeed": 2,
         "mass": 10,
         "trainingTime": 10,
-        "projectileId": 10001,
+        "projectileId": 10002,
         "terrainType": "AIR",
+        "dimensions": [
+            2,
+            2
+        ],
         "targetType": [
             "LAND",
             "SEA",

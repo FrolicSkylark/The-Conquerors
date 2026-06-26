@@ -2,7 +2,7 @@
     {
         "id": 10001,
         "name": "Default",
-        "speed": 1,
+        "speed": 3,
         "terrainType": "AIR",
         "targetType": [
             "LAND",
@@ -11,5 +11,31 @@
         ],
         "targetGroupType": "ENEMY",
         "prefabPath": "Prefabs/Projectiles/bullet"
+    },
+    {
+        "id": 10002,
+        "name": "Default",
+        "speed": 4,
+        "terrainType": "AIR",
+        "targetType": [
+            "LAND",
+            "SEA",
+            "AIR"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Projectiles/laser"
+    },
+    {
+        "id": 10003,
+        "name": "Default",
+        "speed": 2,
+        "terrainType": "AIR",
+        "targetType": [
+            "LAND",
+            "SEA",
+            "AIR"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Projectiles/Cannonball"
     }
 ]

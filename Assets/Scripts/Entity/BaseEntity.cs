@@ -38,6 +38,8 @@ namespace TheConquerors.Client.Game.Entity
             double now = Time.timeAsDouble;
             positionSnapshots.Clear();
             positionSnapshots.Add(new PositionSnapshot(pos, now));
+
+            RefreshHealthBarColor();
         }
 
         protected virtual void Start()
@@ -53,6 +55,23 @@ namespace TheConquerors.Client.Game.Entity
             spawnedBar.transform.localPosition = new Vector3();
             unitHealthBar = spawnedBar.GetComponent<HealthBar>();
             unitHealthBar.SetupTarget(this.transform, HPOffsetX, HPOffsetY);
+
+            RefreshHealthBarColor();
+        }
+
+        private void RefreshHealthBarColor()
+        {
+            try
+            {
+                if (unitHealthBar == null) return;
+                if (GameClientManager.client?.session?.player == null) return;
+                uint myLocalTeamId = GameClientManager.client.session.player.teamId;
+                unitHealthBar.Initialize(this.teamID, myLocalTeamId);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"[BaseEntity] HealthBar Color crash avoided! Error: {e.Message}");
+            }
         }
 
         protected virtual void Update()

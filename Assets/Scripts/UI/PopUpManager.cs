@@ -12,8 +12,6 @@ public class PopUpManager : MonoBehaviour
     private VisualElement PopUpPanel;
     private Label WarningText;
     private Coroutine activeTimer;
-    private Retcode? pendingWarning = null;
-    private readonly object lockObject = new object();
 
     private void Awake()
     {
