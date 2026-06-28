@@ -185,6 +185,12 @@ namespace TheConquerors.Client.Game.Entity
         private void Die()
         {
             if (unitHealthBar != null) Destroy(unitHealthBar.gameObject);
+
+            if (this is Building building && building.buildingID == 1001)
+            {
+                GameManager.OnBaseDestroyed?.Invoke(this.teamID);
+            }
+
             onDestroy();
         }
 

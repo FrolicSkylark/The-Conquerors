@@ -45,7 +45,7 @@ public class MainMenuController : MonoBehaviour
 
         Debug.Log($"Logging in as: {typedName}");
 
-        // Send the packet to your PacketRouter
+        // Send the packet to PacketRouter
         GameClientManager.client.SendPacket(new PlayerLoginReq
         {
             PlayerName = typedName
