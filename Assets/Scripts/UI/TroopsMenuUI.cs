@@ -111,6 +111,8 @@ public class TroopsMenuUI : MonoBehaviour
         costLabels.Clear();
         int currentMultiplier = slider != null ? slider.value : 1;
 
+        Debug.Log($"Showing building menu for {building.name}");
+
         foreach (uint unitId in building.buildingData.spawnables)
         {
             uint baseCost = GameData.troopDataMap[unitId].cost;

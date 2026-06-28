@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6738398984807986375}
   - component: {fileID: 6032151598590997196}
-  - component: {fileID: 8496499463235679247}
   - component: {fileID: 8885873798781563826}
   m_Layer: 0
   m_Name: Naval Dock
@@ -93,19 +92,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &8496499463235679247
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8826953487303454478}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1673ed923cc44a94f8452d2181bfc599, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BuildingsLogic
-  buildingEntityId: 0
 --- !u!61 &8885873798781563826
 BoxCollider2D:
   m_ObjectHideFlags: 0

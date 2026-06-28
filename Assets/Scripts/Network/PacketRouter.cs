@@ -207,7 +207,7 @@ namespace TheConquerors.Client.Network
         private void HandleSceneEntityMoveNotify(BasePacket packet)
         {
             SceneEntityMoveNotify notify = SceneEntityMoveNotify.Parser.ParseFrom(packet.payload);
-            Debug.Log($"[SceneEntityMoveNotify] {notify.ToString()}");
+
             foreach (var (entityId, protoPos) in notify.EntityPositionMap)
             {
                 BaseEntity entity = GameWorld.getEntityById(entityId);
