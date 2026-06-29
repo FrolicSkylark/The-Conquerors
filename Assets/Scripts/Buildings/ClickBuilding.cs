@@ -33,8 +33,10 @@ public class ClickBuilding : MonoBehaviour
             if (hit.collider != null)
             {
                 BuildingView clickedBuilding = hit.collider.gameObject.GetComponent<BuildingView>();
+                uint myLocalTeamId = GameClientManager.client.session.player.teamId;
+                BaseEntity clickedEntity = hit.collider.gameObject.GetComponent<BaseEntity>();
 
-                if (clickedBuilding.buildingEntityId != 0)
+                if (clickedBuilding.buildingEntityId != 0 && clickedEntity.teamID == myLocalTeamId)
                 {
                     menu.ShowBuildingMenu(clickedBuilding.buildingEntityId);
                     return;

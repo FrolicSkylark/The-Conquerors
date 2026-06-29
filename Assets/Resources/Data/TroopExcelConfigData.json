@@ -149,5 +149,31 @@
         ],
         "targetGroupType": "ENEMY",
         "prefabPath": "Prefabs/Troops/Fighter Jet"
+    },
+    {
+        "id": 100007,
+        "name": "Anti-Air Soldier",
+        "hp": 150,
+        "cost": 200,
+        "speed": 2,
+        "steeringSpeed": 8,
+        "damage": 50,
+        "range": 4,
+        "attackSpeed": 2,
+        "mass": 10,
+        "trainingTime": 3,
+        "projectileId": 10002,
+        "terrainType": "AIR",
+        "dimensions": [
+            1,
+            1
+        ],
+        "targetType": [
+            "LAND",
+            "SEA",
+            "AIR"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Troops/Anti-Air Soldier"
     }
 ]
