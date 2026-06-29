@@ -535,6 +535,7 @@ Transform:
   m_Children:
   - {fileID: 89223924}
   - {fileID: 1845812386}
+  - {fileID: 784949348}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &519420033
@@ -723,7 +724,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bda0d666b678be74f986b4dc73c137a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourcesManager
-  startingGold: 5000
 --- !u!4 &784949348
 Transform:
   m_ObjectHideFlags: 0
@@ -733,11 +733,11 @@ Transform:
   m_GameObject: {fileID: 784949346}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -17.338871, y: 5.65042, z: 0}
+  m_LocalPosition: {x: 0.36598969, y: 0.72161007, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1328808381}
+  m_Father: {fileID: 519420032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &990793611
 PrefabInstance:
@@ -921,6 +921,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverUI
   gameOverScreen: {fileID: 990793612}
+  WinGame: 0
 --- !u!1 &1328808380
 GameObject:
   m_ObjectHideFlags: 0
@@ -950,7 +951,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 784949348}
   - {fileID: 1864811884}
   - {fileID: 1300596809}
   m_Father: {fileID: 0}
