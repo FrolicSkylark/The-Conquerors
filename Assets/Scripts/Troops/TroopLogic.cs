@@ -3,7 +3,6 @@ using TheConquerors.Client.Data;
 using TheConquerors.Client.Game.Entity;
 using TheConquerors.Client.Data.Excel;
 using TheConquerors.Client.Game.World;
-using TheConquerors.Shared.Network;
 
 public class TroopLogic : MonoBehaviour
 {
@@ -19,7 +18,6 @@ public class TroopLogic : MonoBehaviour
     public float scanInterval = 0.5f;
     private float scanTimer = 0f;
     public BaseEntity currentTarget;
-    private float attackSpeed;
     private float attackCooldownTimer = 0f;
 
     private Vector3 lastFramePosition;
@@ -29,10 +27,10 @@ public class TroopLogic : MonoBehaviour
         this.troop = troop;
         troopId = troop.troopID;
         selectionRing = gameObject.transform.Find("SelectionRing").gameObject;
-        this.attackRadius = GameData.troopDataMap[troopId].range;
-        this.attackSpeed = GameData.troopDataMap[troopId].attackSpeed;
+        this.attackRadius = troop.troopData.range;
 
         Rigidbody2D rb = this.gameObject.GetComponent<Rigidbody2D>();
+
         if (rb != null)
         {
             rb.linearVelocity = UnityEngine.Vector2.zero;
@@ -50,8 +48,7 @@ public class TroopLogic : MonoBehaviour
     {
         RotateTowardsMovement();
 
-        if (attackCooldownTimer > 0)
-            attackCooldownTimer -= Time.deltaTime;
+        if (attackCooldownTimer > 0) attackCooldownTimer -= Time.deltaTime;
 
         if (currentTarget == null)
         {
@@ -73,16 +70,14 @@ public class TroopLogic : MonoBehaviour
     public void SetSelected(bool selected)
     {
         isSelected = selected;
-        if (selectionRing != null)
-            selectionRing.SetActive(isSelected);
+        if (selectionRing != null) selectionRing.SetActive(isSelected);
     }
 
     private void RotateTowardsMovement()
     {
         Vector3 movement = transform.position - lastFramePosition;
 
-        if (movement.sqrMagnitude < 0.00001f)
-            return;
+        if (movement.sqrMagnitude < 0.00001f) return;
 
         float angle = Mathf.Atan2(movement.y, movement.x) * Mathf.Rad2Deg - 90f;
         Quaternion targetRotation = Quaternion.AngleAxis(angle, Vector3.forward);
@@ -103,10 +98,8 @@ public class TroopLogic : MonoBehaviour
         foreach (Collider2D col in collidersInVision)
         {
             BaseEntity potentialTarget = col.GetComponent<BaseEntity>();
-            if (potentialTarget == null || potentialTarget == this.troop) continue;
-            if (potentialTarget.teamID == this.troop.teamID) continue;
-            if (potentialTarget.entityType == EntityType.Projectile) continue;
-            if (potentialTarget.entityType == EntityType.Area) continue;
+
+            if (!Utils.validateTarget(troop, potentialTarget, troop.troopData.targetGroupType, troop.troopData.targetType)) continue;
 
             float distanceToTarget = UnityEngine.Vector2.Distance(this.transform.position, potentialTarget.transform.position);
 
@@ -117,8 +110,7 @@ public class TroopLogic : MonoBehaviour
             }
         }
 
-        if (bestTarget != null)
-            currentTarget = bestTarget;
+        if (bestTarget != null) currentTarget = bestTarget;
     }
 
     private void Attack()
@@ -138,7 +130,7 @@ public class TroopLogic : MonoBehaviour
             if (attackCooldownTimer <= 0)
             {
                 ShootProjectile();
-                attackCooldownTimer = 1 / attackSpeed;
+                attackCooldownTimer = 1 / troop.troopData.attackSpeed;
             }
         }
         else
@@ -164,16 +156,23 @@ public class TroopLogic : MonoBehaviour
 
     private void ShootProjectile()
     {
-        uint projectileId = GameData.troopDataMap[troopId].projectileId;
+        uint projectileId = troop.troopData.projectileId;
         ProjectileData projectileData = GameData.projectileDataMap[projectileId];
 
         GameObject bulletPrefab = Resources.Load<GameObject>(projectileData.prefabPath);
         GameObject spawnedBullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
         Projectile projectileEntity = spawnedBullet.GetComponent<Projectile>() ?? spawnedBullet.AddComponent<Projectile>();
-        projectileEntity.InitializeEntity(1, troop.controllerID, troop.teamID, Position2D.FromUnityVector(transform.position), projectileId);
 
-        float damage = GameData.troopDataMap[troopId].damage;
-        projectileEntity.FireAtTarget(currentTarget, damage, this.attackRadius);
+        projectileEntity.InitializeEntity(
+            GameWorld.getNextEntityId(TheConquerors.Shared.Network.EntityType.Projectile),
+            troop.controllerID,
+            troop.teamID,
+            Position2D.FromUnityVector(transform.position),
+            projectileId
+        );
+
+        projectileEntity.SetSourceEntity(troop);
+        projectileEntity.FireAtTarget(currentTarget);
     }
 }
 

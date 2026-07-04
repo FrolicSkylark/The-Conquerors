@@ -7,6 +7,8 @@ namespace TheConquerors.Client.Data.Excel
     public record ProjectileData : BaseExcel
     {
         public string name { get; set; } = "";
+        public float damage { get; set; }
+        public float range { get; set; }
         public float speed { get; set; }
         public Game.Enum.TerrainType terrainType { get; set; }
         public List<Game.Enum.TerrainType> targetType { get; set; } = new();

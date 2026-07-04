@@ -12,12 +12,15 @@ namespace TheConquerors.Client.Game.Entity
         public uint entityID = 0;
         public uint controllerID = 0;
         public uint teamID = 0;
-        public EntityType entityType = EntityType.Invalid; // Assigned in the subclass
-        public Position2D pos = Position2D.ZERO; // Position assigned in the World.cs
+        public BaseEntity sourceEntity { get; private set; } = null;
+        public EntityType entityType = EntityType.Invalid;
+        public Position2D pos = Position2D.ZERO;
 
-        public Enum.TerrainType terrainType = Enum.TerrainType.INVALID; // Load from resources, done in subclasses
-        public Dictionary<FightPropType, float> fightProps = new Dictionary<FightPropType, float>(); // Fill in World.cs
-        public List<Skill.Ability> abilities = new List<Skill.Ability>(); // Fill in World.cs
+        public Enum.TerrainType terrainType = Enum.TerrainType.INVALID;
+        public TargetGroupType targetGroupType = TargetGroupType.TargetTypeInvalid;
+        public List<Enum.TerrainType> targetTypes = new();
+        public Dictionary<FightPropType, float> fightProps = new Dictionary<FightPropType, float>();
+        public List<Skill.Ability> abilities = new List<Skill.Ability>();
 
         private HealthBar unitHealthBar;
         public float HPOffsetY = 0.5f; // Hardcoded??? Just derived the position dyanmically!
@@ -40,6 +43,13 @@ namespace TheConquerors.Client.Game.Entity
             positionSnapshots.Add(new PositionSnapshot(pos, now));
 
             RefreshHealthBarColor();
+        }
+
+        public void SetSourceEntity(BaseEntity entity)
+        {
+            this.sourceEntity = entity;
+            this.targetGroupType = entity.targetGroupType;
+            this.targetTypes.AddRange(entity.targetTypes);
         }
 
         protected virtual void Start()
@@ -146,6 +156,30 @@ namespace TheConquerors.Client.Game.Entity
         public void SetFightProp(FightPropType type, float value)
         {
             fightProps[type] = value;
+
+            switch (type)
+            {
+                case FightPropType.CurHp:
+                    OnHpChanged();
+                    break;
+
+                case FightPropType.MaxHp:
+                    OnHpChanged();
+                    break;
+            }
+        }
+
+        private void OnHpChanged()
+        {
+            bool hasCurHp = fightProps.TryGetValue(FightPropType.CurHp, out float curHp);
+            bool hasMaxHp = fightProps.TryGetValue(FightPropType.MaxHp, out float maxHp);
+
+            if (!hasCurHp || !hasMaxHp) return;
+
+            Debug.Log($"Entity type: {entityType} hp is now:{curHp}, maxhp:{maxHp}");
+
+            if (unitHealthBar != null) unitHealthBar.UpdateHealthBar(curHp, maxHp);
+            if (curHp <= 0) Die();
         }
 
         public void Move(Position2D pos)
@@ -153,33 +187,26 @@ namespace TheConquerors.Client.Game.Entity
             // TODO: Checks bounds and move the unit there
         }
 
-        public void Damage(float damage)
+        public void Damage(uint attackerId, float damage)
         {
-            // [S]
-            float maxHealthPoints = GetFightProp(FightPropType.MaxHp);
-            float curHealthPoints = GetFightProp(FightPropType.CurHp);
-            curHealthPoints = Mathf.Max(curHealthPoints - damage, 0);
-            SetFightProp(FightPropType.CurHp, curHealthPoints);
-            if (unitHealthBar != null) unitHealthBar.UpdateHealthBar(curHealthPoints, maxHealthPoints);
-            if (curHealthPoints <= 0) Die();
-            // TODO: [C] Fire deal damage event
+            // TODO: Only update server if the damage done is caused by myself
+            // Or if I am in charge of that ai controller
+            CombatInvocationNotify proto = new CombatInvocationNotify();
+            proto.CombatList.Add(new CombatInvokeEntry
+            {
+                AttackerId = attackerId,
+                TargetId = this.entityID,
+                Damage = damage
+            });
+            GameClientManager.client.SendPacket(proto);
         }
 
         public void Heal(int heal)
         {
-            // [S]
-            float curHealthPoints = GetFightProp(FightPropType.CurHp);
-            curHealthPoints = Mathf.Min(curHealthPoints + heal, GetFightProp(FightPropType.MaxHp));
-            SetFightProp(FightPropType.CurHp, curHealthPoints);
-            // TODO: [C] Fire heal event
         }
 
-        Retcode CastAbility(int abiliyID)
+        public void CastAbility(int abiliyID)
         {
-            // [S]
-            // TODO: Implement resource checking if ability cost is 0
-            // TODO: Start ability timer
-            return Retcode.Success;
         }
 
         private void Die()

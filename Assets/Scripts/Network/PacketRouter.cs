@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TheConquerors.Client.Game.Enum;
 using TheConquerors.Client.Game.Entity;
+using UnityEngine.AI;
 
 namespace TheConquerors.Client.Network
 {
@@ -33,7 +34,8 @@ namespace TheConquerors.Client.Network
                 case PacketOpCodes.AddAiRsp: HandleAddAiRsp(packet); break;
                 case PacketOpCodes.PlaceBuildingRsp: HandlePlaceBuildingRsp(packet); break;
                 case PacketOpCodes.SceneEntityMoveNotify: HandleSceneEntityMoveNotify(packet); break;
-
+                case PacketOpCodes.AIClientStateNotify: HandleAIClientStateNotify(packet); break;
+                case PacketOpCodes.FightPropUpdateNotify: HandleFightPropUpdateNotify(packet); break;
                 default:
                     Debug.Log($"Unhandled opcode: {packet.opCode}");
                     break;
@@ -214,6 +216,28 @@ namespace TheConquerors.Client.Network
                 if (entity == null) continue;
 
                 entity.SetServerPosition(Position2D.FromProtoVector(protoPos));
+            }
+        }
+
+        private void HandleAIClientStateNotify(BasePacket packet)
+        {
+            AIClientStateNotify notify = AIClientStateNotify.Parser.ParseFrom(packet.payload);
+            if (notify.HostControllerId != session.player.controllerId) session.player.aiControllerId = 0;
+            else session.player.aiControllerId = notify.AiControllerId;
+        }
+
+        private void HandleFightPropUpdateNotify(BasePacket packet)
+        {
+            FightPropUpdateNotify notify = FightPropUpdateNotify.Parser.ParseFrom(packet.payload);
+            BaseEntity entity = GameWorld.getEntityById(notify.EntityId);
+            if (entity == null) return;
+
+            foreach (var kv in notify.FightPropMap)
+            {
+                FightPropType type = (FightPropType)kv.Key;
+                float value = kv.Value;
+
+                entity.SetFightProp(type, value);
             }
         }
     }

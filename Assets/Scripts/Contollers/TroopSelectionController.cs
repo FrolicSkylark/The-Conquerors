@@ -96,6 +96,8 @@ public class TroopSelectionController : MonoBehaviour
 
     private void HandleMovementCommand()
     {
+        // TODO: Only fill entity_position_map with entities that are supposed to move
+
         if (Mouse.current.rightButton.wasPressedThisFrame && selectedTroops.Count > 0)
         {
             UnityEngine.Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
@@ -106,12 +108,14 @@ public class TroopSelectionController : MonoBehaviour
             );
             targetWorldPos.z = 0;
 
+            // Create packet and add in time & anchor pos
             SceneEntityMoveNotify notify = new SceneEntityMoveNotify
             {
                 LastMoveTime = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
                 AnchorPos = Position2D.FromUnityVector(targetWorldPos).ToProtoVector()
             };
 
+            // Add in all selected troop id into the packet
             foreach (TroopLogic troopLogic in selectedTroops)
             {
                 if (troopLogic == null || troopLogic.troop == null) continue;

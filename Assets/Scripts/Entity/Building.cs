@@ -22,6 +22,9 @@ namespace TheConquerors.Client.Game.Entity
             this.entityType = EntityType.Building;
             this.buildingID = buildingID;
             this.buildingData = GameData.buildingDataMap[buildingID];
+            this.terrainType = buildingData.terrainType;
+            this.targetGroupType = buildingData.targetGroupType;
+            this.targetTypes.AddRange(buildingData.targetType);
 
             BuildingView view = gameObject.AddComponent<BuildingView>();
             view.buildingEntityId = entityID;

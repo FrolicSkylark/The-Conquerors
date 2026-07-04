@@ -1,10 +1,15 @@
-using TheConquerors.Client.Network;
+using System;
 using UnityEngine;
+using TheConquerors.Client.Network;
+using TheConquerors.Client.Game.World;
 
 public class GameClientManager : MonoBehaviour
 {
     private static GameClientManager instance;
     public static GameClient client;
+
+    private readonly TimeSpan worldTickInterval = TimeSpan.FromMilliseconds(100);
+    private DateTime nextWorldTick;
 
     private void Awake()
     {
@@ -21,9 +26,16 @@ public class GameClientManager : MonoBehaviour
         Debug.Log("Persistent client manager created.");
     }
 
+
     private void Update()
     {
         client?.Poll();
+
+        if (DateTime.UtcNow >= nextWorldTick)
+        {
+            if (client.session.worldId != 0) GameWorld.OnTick();
+            nextWorldTick += worldTickInterval;
+        }
     }
 
     private void OnApplicationQuit()

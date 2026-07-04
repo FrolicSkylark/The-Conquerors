@@ -14,7 +14,7 @@ namespace TheConquerors.Client.Network
     {
         public readonly EventBasedNetListener listener;
         public readonly NetManager client;
-        public GameSession session; // STATIC NOW?
+        public GameSession session;
         public PacketRouter packetRouter = new();
 
         public GameClient(int port)
