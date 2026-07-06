@@ -209,13 +209,26 @@ namespace TheConquerors.Client.Network
         private void HandleSceneEntityMoveNotify(BasePacket packet)
         {
             SceneEntityMoveNotify notify = SceneEntityMoveNotify.Parser.ParseFrom(packet.payload);
+            Vector3 anchorWorldPos = Position2D.FromProtoVector(notify.AnchorPos).ToUnityVector();
 
-            foreach (var (entityId, protoPos) in notify.EntityPositionMap)
+            foreach (uint entityId in notify.SelectedEntityList)
             {
                 BaseEntity entity = GameWorld.getEntityById(entityId);
                 if (entity == null) continue;
+                if (entity is not Troop troop) continue;
 
-                entity.SetServerPosition(Position2D.FromProtoVector(protoPos));
+                if (notify.EntityPositionMap.TryGetValue(entityId, out var protoStartPos))
+                {
+                    Position2D startPos = Position2D.FromProtoVector(protoStartPos);
+                    troop.pos = startPos;
+                    troop.transform.position = startPos.ToUnityVector();
+                }
+
+                TroopLogic logic = troop.GetComponent<TroopLogic>();
+                if (logic != null)
+                {
+                    logic.MoveTo(anchorWorldPos);
+                }
             }
         }
 

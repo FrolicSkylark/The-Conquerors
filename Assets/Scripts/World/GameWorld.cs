@@ -20,9 +20,7 @@ namespace TheConquerors.Client.Game.World
 
         private void Awake()
         {
-
-            if (mainCamera == null)
-                mainCamera = Camera.main;
+            if (mainCamera == null) mainCamera = Camera.main;
 
             var session = GameClientManager.client.session;
             worldId = session.worldId;
@@ -69,8 +67,35 @@ namespace TheConquerors.Client.Game.World
         public static void OnTick()
         {
             GameClientManager.client.SendPacket(new Shared.Network.Ping());
+            ReportHostedAIPositions();
+        }
 
-            // TODO: Update server of all ai positions if aiController != 0
+        public static void ReportHostedAIPositions()
+        {
+            var session = GameClientManager.client?.session;
+            if (session?.player == null) return;
+
+            uint aiControllerId = session.player.aiControllerId;
+            if (aiControllerId == 0) return;
+
+            AIEntityStateReportNotify notify = new AIEntityStateReportNotify
+            {
+                AiControllerId = aiControllerId
+            };
+
+            foreach (BaseEntity entity in entities.Values)
+            {
+                if (entity == null) continue;
+                if (entity.controllerID != aiControllerId) continue;
+                if (entity is not Troop) continue;
+
+                notify.EntityPositionMap[entity.entityID] = Position2D.FromUnityVector(entity.transform.position).ToProtoVector();
+            }
+
+            if (notify.EntityPositionMap.Count > 0)
+            {
+                GameClientManager.client.SendPacket(notify);
+            }
         }
 
         public static BaseEntity createEntity(SceneEntityInfo info)

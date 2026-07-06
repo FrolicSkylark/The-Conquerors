@@ -1,4 +1,5 @@
 using LiteNetLib;
+using TheConquerors.Client.Game.Entity;
 
 namespace TheConquerors.Client.Network
 {
@@ -17,6 +18,20 @@ namespace TheConquerors.Client.Network
         {
             this.client = client;
             this.peer = peer;
+        }
+
+        public bool HasAuthorityForController(uint controllerId)
+        {
+            if (player == null) return false;
+
+            return controllerId == player.controllerId ||
+                   (player.aiControllerId != 0 && controllerId == player.aiControllerId);
+        }
+
+        public bool HasAuthorityForEntity(BaseEntity entity)
+        {
+            if (entity == null) return false;
+            return HasAuthorityForController(entity.controllerID);
         }
     }
 }

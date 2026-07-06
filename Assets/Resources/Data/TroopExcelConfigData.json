@@ -4,7 +4,7 @@
         "name": "Gunner",
         "hp": 150,
         "cost": 50,
-        "speed": 2,
+        "speed": 4,
         "steeringSpeed": 5,
         "range": 4,
         "attackSpeed": 3,
