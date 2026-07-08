@@ -80,7 +80,11 @@ namespace TheConquerors.Client.Network
             BasePacket packet = new BasePacket(++session.seqId, opCode, proto.ToByteArray());
             writer.Put(packet.ToBytes());
 
-            if (opCode != PacketOpCodes.Ping) Debug.Log($"[{opCode}] Sent");
+            if (!ClientGameConstants.LOOP_PACKET_SET.Contains(packet.opCode))
+            {
+                Debug.Log($"Sending packet opcode={packet.opCode}, seq={packet.seqId}");
+            }
+
             session.peer.Send(writer, DeliveryMethod.ReliableOrdered);
         }
     }

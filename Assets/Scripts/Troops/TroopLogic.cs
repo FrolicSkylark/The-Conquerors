@@ -35,11 +35,6 @@ public class TroopLogic : MonoBehaviour
         attackRadius = troop.troopData.range;
 
         Rigidbody2D rb = this.gameObject.GetComponent<Rigidbody2D>();
-        if (rb != null)
-        {
-            rb.linearVelocity = Vector2.zero;
-            rb.bodyType = RigidbodyType2D.Kinematic;
-        }
 
         Collider2D[] colliders = this.gameObject.GetComponentsInChildren<Collider2D>(true);
         foreach (Collider2D col in colliders)

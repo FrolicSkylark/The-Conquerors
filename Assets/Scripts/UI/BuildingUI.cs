@@ -49,7 +49,8 @@ public class BuildingUI : MonoBehaviour
 
         foreach (var (k, v) in GameData.buildingDataMap)
         {
-            if (v.id == 1001) continue;
+            if (v.isPlayerCannotBuild) continue;
+
             GameObject buildingPrefab = Resources.Load<GameObject>(v.prefabPath);
             if (buildingPrefab == null) continue;
             Button newButton = new Button();

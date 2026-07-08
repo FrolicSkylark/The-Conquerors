@@ -19,7 +19,11 @@ namespace TheConquerors.Client.Network
         public void HandlePacket(BasePacket packet)
         {
             // TODO: Use reflections to get the correct proto parser and print the debug log using debuglogconstant
-            Debug.Log($"[{packet.opCode}] Received");
+            if (!ClientGameConstants.LOOP_PACKET_SET.Contains(packet.opCode))
+            {
+                Debug.Log($"Received packet opcode={packet.opCode}, seq={packet.seqId}");
+            }
+
             switch (packet.opCode)
             {
                 case PacketOpCodes.PlayerLoginRsp: HandlePlayerLoginRsp(packet); break;
@@ -36,6 +40,8 @@ namespace TheConquerors.Client.Network
                 case PacketOpCodes.SceneEntityMoveNotify: HandleSceneEntityMoveNotify(packet); break;
                 case PacketOpCodes.AIClientStateNotify: HandleAIClientStateNotify(packet); break;
                 case PacketOpCodes.FightPropUpdateNotify: HandleFightPropUpdateNotify(packet); break;
+                case PacketOpCodes.PingRsp: HandlePingRsp(packet); break;
+                case PacketOpCodes.ServerDisconnectClientNotify: HandleServerDisconnectClientNotify(packet); break;
                 default:
                     Debug.Log($"Unhandled opcode: {packet.opCode}");
                     break;
@@ -252,6 +258,17 @@ namespace TheConquerors.Client.Network
 
                 entity.SetFightProp(type, value);
             }
+        }
+
+        private void HandlePingRsp(BasePacket packet)
+        {
+            if (session == null) return;
+            session.lastPingMs = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        }
+
+        private void HandleServerDisconnectClientNotify(BasePacket packet)
+        {
+            GameClientManager.HandleDisconnected();
         }
     }
 }

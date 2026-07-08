@@ -124,7 +124,7 @@ public class BuildingController : MonoBehaviour
         );
 
         mouseWorldPosition.z = 0f;
-        lastValidPosition = SnapToGrid(mouseWorldPosition);
+        lastValidPosition = SnapToGrid(mouseWorldPosition, buildingData.dimensions[0], buildingData.dimensions[1]);
         currentBuilding.transform.position = lastValidPosition;
         SpriteRenderer sr = currentBuilding.GetComponent<SpriteRenderer>();
         Color color = sr.color;
@@ -153,11 +153,24 @@ public class BuildingController : MonoBehaviour
         }
     }
 
-    public static Vector3 SnapToGrid(Vector3 position)
+    public static Vector3 SnapToGrid(Vector3 position, int sizeX, int sizeY)
     {
-        if (ClientGameConstants.TILE_SIZE <= 0) return position;
-        position.x = Mathf.Round(position.x / ClientGameConstants.TILE_SIZE) * ClientGameConstants.TILE_SIZE;
-        position.y = Mathf.Round(position.y / ClientGameConstants.TILE_SIZE) * ClientGameConstants.TILE_SIZE;
+        float tileSize = ClientGameConstants.TILE_SIZE;
+        if (tileSize <= 0) return position;
+
+        bool evenX = sizeX % 2 == 0;
+        bool evenY = sizeY % 2 == 0;
+
+        if (evenX)
+            position.x = Mathf.Floor(position.x / tileSize) * tileSize + tileSize * 0.5f;
+        else
+            position.x = Mathf.Round(position.x / tileSize) * tileSize;
+
+        if (evenY)
+            position.y = Mathf.Ceil(position.y / tileSize) * tileSize - tileSize * 0.5f;
+        else
+            position.y = Mathf.Round(position.y / tileSize) * tileSize;
+
         position.z = 0f;
         return position;
     }

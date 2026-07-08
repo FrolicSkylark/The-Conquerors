@@ -1,8 +1,5 @@
 using System.Collections.Generic;
-using LiteNetLib;
 using TheConquerors.Client.Game.Entity;
-using TheConquerors.Client.Game.Enum;
-using TheConquerors.Client.Network;
 using TheConquerors.Shared.Network;
 using UnityEngine;
 
@@ -66,7 +63,7 @@ namespace TheConquerors.Client.Game.World
 
         public static void OnTick()
         {
-            GameClientManager.client.SendPacket(new Shared.Network.Ping());
+            GameClientManager.client.SendPacket(new Shared.Network.PingReq());
             ReportHostedAIPositions();
         }
 

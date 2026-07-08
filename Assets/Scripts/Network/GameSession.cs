@@ -1,4 +1,5 @@
 using LiteNetLib;
+using System;
 using TheConquerors.Client.Game.Entity;
 
 namespace TheConquerors.Client.Network
@@ -13,11 +14,13 @@ namespace TheConquerors.Client.Network
         public uint mapId;
         public uint seqId = 0;
         public WorldPlayer player;
+        public ulong lastPingMs;
 
         public GameSession(GameClient client, NetPeer peer)
         {
             this.client = client;
             this.peer = peer;
+            this.lastPingMs = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         }
 
         public bool HasAuthorityForController(uint controllerId)
