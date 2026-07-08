@@ -14,7 +14,7 @@ namespace TheConquerors.Client.Network
     {
         public readonly EventBasedNetListener listener;
         public readonly NetManager client;
-        public GameSession session; // STATIC NOW?
+        public GameSession session;
         public PacketRouter packetRouter = new();
 
         public GameClient(int port)
@@ -80,7 +80,11 @@ namespace TheConquerors.Client.Network
             BasePacket packet = new BasePacket(++session.seqId, opCode, proto.ToByteArray());
             writer.Put(packet.ToBytes());
 
-            Debug.Log($"[{opCode}] Sent");
+            if (!ClientGameConstants.LOOP_PACKET_SET.Contains(packet.opCode))
+            {
+                Debug.Log($"Sending packet opcode={packet.opCode}, seq={packet.seqId}");
+            }
+
             session.peer.Send(writer, DeliveryMethod.ReliableOrdered);
         }
     }

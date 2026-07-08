@@ -1,7 +1,6 @@
 using UnityEngine;
-//using System.Collections;
 using System.Collections.Generic;
-using System;
+using TheConquerors.Shared.Network;
 using UnityEngine.Tilemaps;
 
 
@@ -19,6 +18,17 @@ public class ClientGameConstants
     public static readonly float SPAWN_RADIUS = TILE_SIZE * 0.5f;
 
     public static readonly int ENTITY_BITWISE_SHIFT_CONSTANT = 21;
+
+    public static readonly ulong PING_TIME_OUT_MS = 5000;
+
+    public static readonly HashSet<PacketOpCodes> LOOP_PACKET_SET = new()
+    {
+        PacketOpCodes.PingReq,
+        PacketOpCodes.PingRsp,
+        PacketOpCodes.SceneEntityMoveNotify,
+        PacketOpCodes.AIEntityStateReportNotify,
+        PacketOpCodes.CombatInvocationNotify
+    };
 
     public static readonly Dictionary<char, TileMapping> TILE_MAPPING_MAP = new()
     {

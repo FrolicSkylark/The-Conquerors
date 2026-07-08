@@ -264,6 +264,8 @@ public class MapController : MonoBehaviour
 
     static bool CheckNeighbor(string[] map, int x, int y, char tile)
     {
+        if (DebugConstants.IS_SHOW_GRID) return true;
+
         if (y < 0 || y >= map.Length)
         {
             return true;

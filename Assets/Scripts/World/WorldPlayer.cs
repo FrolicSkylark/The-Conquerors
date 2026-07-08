@@ -12,6 +12,7 @@ public class WorldPlayer
     public Position2D pos = Position2D.ZERO;
     public Dictionary<PlayerPropType, uint> currentResources = new();
     public bool IsLocalPlayer => session != null;
+    public uint aiControllerId = 0; // 0 is default, means no need calculate for server AI
 
     public WorldPlayer(uint controllerId, string playerName, uint teamId)
     {

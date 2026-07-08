@@ -13,8 +13,6 @@ namespace TheConquerors.Client.Game.Entity
         public ProjectileData projectileData { get; private set; }
         private Vector3 startPos;
         private Vector3 flyDirection;
-        private float maxRange;
-        private float damageToDeal;
         private Rigidbody2D rb;
 
         public void InitializeEntity(uint entityId, uint controllerID, uint teamID, Position2D pos, uint projectileID)
@@ -24,9 +22,48 @@ namespace TheConquerors.Client.Game.Entity
             this.entityType = EntityType.Projectile;
             this.projectileID = projectileID;
             this.projectileData = GameData.projectileDataMap[projectileID];
+            this.terrainType = projectileData.terrainType;
             this.rb = GetComponent<Rigidbody2D>();
 
             onCreate();
+        }
+
+        protected override void Start() { }
+
+        private new void Update()
+        {
+            if (Vector3.Distance(startPos, transform.position) >= projectileData.range) Destroy(gameObject);
+        }
+
+        public void FireAtTarget(BaseEntity target)
+        {
+            this.startPos = this.transform.position;
+
+            if (target != null)
+            {
+                this.flyDirection = (target.transform.position - transform.position).normalized;
+                float angle = Mathf.Atan2(flyDirection.y, flyDirection.x) * Mathf.Rad2Deg;
+                transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+
+                if (this.rb != null) this.rb.linearVelocity = this.flyDirection * projectileData.speed;
+            }
+        }
+
+        private void OnTriggerEnter2D(Collider2D collision)
+        {
+            BaseEntity hitEntity = collision.GetComponentInParent<BaseEntity>();
+            if (!Utils.validateTarget(this, hitEntity, this.sourceEntity.targetGroupType, this.sourceEntity.targetTypes)) return;
+
+            hitEntity.Damage(this.sourceEntity.entityID, projectileData.damage);
+            Destroy(gameObject);
+        }
+
+        public override void onCreate()
+        {
+        }
+
+        public override void onDestroy()
+        {
         }
 
         public static Projectile FromSceneEntityInfo(SceneEntityInfo info)
@@ -66,52 +103,6 @@ namespace TheConquerors.Client.Game.Entity
             }
 
             return proto;
-        }
-
-        protected override void Start() { }
-
-        private void Update()
-        {
-            if (Vector3.Distance(startPos, transform.position) >= maxRange) Destroy(gameObject);
-        }
-
-        public void FireAtTarget(BaseEntity enemyTarget, float damage, float range)
-        {
-            this.damageToDeal = damage;
-            this.maxRange = range;
-            this.startPos = this.transform.position;
-
-            if (enemyTarget != null)
-            {
-                this.flyDirection = (enemyTarget.transform.position - transform.position).normalized;
-                float angle = Mathf.Atan2(flyDirection.y, flyDirection.x) * Mathf.Rad2Deg;
-                transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-
-                if (this.rb != null) this.rb.linearVelocity = this.flyDirection * projectileData.speed;
-            }
-        }
-
-        private void OnTriggerEnter2D(Collider2D collision)
-        {
-            BaseEntity hitEntity = collision.GetComponentInParent<BaseEntity>();
-            if (hitEntity == null) return;
-            if (hitEntity.entityType == EntityType.Projectile) return;
-            if (hitEntity.entityType == EntityType.Area) return;
-            if (hitEntity.teamID != this.teamID)
-            {
-                hitEntity.Damage(this.damageToDeal);
-                Destroy(gameObject);
-            }
-        }
-
-        public override void onCreate()
-        {
-            //throw new System.NotImplementedException();
-        }
-
-        public override void onDestroy()
-        {
-            Destroy(this.gameObject);
         }
     }
 }

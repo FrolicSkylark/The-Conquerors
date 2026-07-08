@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TheConquerors.Client.Game.Enum;
 using TheConquerors.Client.Game.Entity;
+using UnityEngine.AI;
 
 namespace TheConquerors.Client.Network
 {
@@ -18,7 +19,11 @@ namespace TheConquerors.Client.Network
         public void HandlePacket(BasePacket packet)
         {
             // TODO: Use reflections to get the correct proto parser and print the debug log using debuglogconstant
-            Debug.Log($"[{packet.opCode}] Received");
+            if (!ClientGameConstants.LOOP_PACKET_SET.Contains(packet.opCode))
+            {
+                Debug.Log($"Received packet opcode={packet.opCode}, seq={packet.seqId}");
+            }
+
             switch (packet.opCode)
             {
                 case PacketOpCodes.PlayerLoginRsp: HandlePlayerLoginRsp(packet); break;
@@ -33,7 +38,10 @@ namespace TheConquerors.Client.Network
                 case PacketOpCodes.AddAiRsp: HandleAddAiRsp(packet); break;
                 case PacketOpCodes.PlaceBuildingRsp: HandlePlaceBuildingRsp(packet); break;
                 case PacketOpCodes.SceneEntityMoveNotify: HandleSceneEntityMoveNotify(packet); break;
-
+                case PacketOpCodes.AIClientStateNotify: HandleAIClientStateNotify(packet); break;
+                case PacketOpCodes.FightPropUpdateNotify: HandleFightPropUpdateNotify(packet); break;
+                case PacketOpCodes.PingRsp: HandlePingRsp(packet); break;
+                case PacketOpCodes.ServerDisconnectClientNotify: HandleServerDisconnectClientNotify(packet); break;
                 default:
                     Debug.Log($"Unhandled opcode: {packet.opCode}");
                     break;
@@ -207,14 +215,60 @@ namespace TheConquerors.Client.Network
         private void HandleSceneEntityMoveNotify(BasePacket packet)
         {
             SceneEntityMoveNotify notify = SceneEntityMoveNotify.Parser.ParseFrom(packet.payload);
+            Vector3 anchorWorldPos = Position2D.FromProtoVector(notify.AnchorPos).ToUnityVector();
 
-            foreach (var (entityId, protoPos) in notify.EntityPositionMap)
+            foreach (uint entityId in notify.SelectedEntityList)
             {
                 BaseEntity entity = GameWorld.getEntityById(entityId);
                 if (entity == null) continue;
+                if (entity is not Troop troop) continue;
 
-                entity.SetServerPosition(Position2D.FromProtoVector(protoPos));
+                if (notify.EntityPositionMap.TryGetValue(entityId, out var protoStartPos))
+                {
+                    Position2D startPos = Position2D.FromProtoVector(protoStartPos);
+                    troop.pos = startPos;
+                    troop.transform.position = startPos.ToUnityVector();
+                }
+
+                TroopLogic logic = troop.GetComponent<TroopLogic>();
+                if (logic != null)
+                {
+                    logic.MoveTo(anchorWorldPos);
+                }
             }
+        }
+
+        private void HandleAIClientStateNotify(BasePacket packet)
+        {
+            AIClientStateNotify notify = AIClientStateNotify.Parser.ParseFrom(packet.payload);
+            if (notify.HostControllerId != session.player.controllerId) session.player.aiControllerId = 0;
+            else session.player.aiControllerId = notify.AiControllerId;
+        }
+
+        private void HandleFightPropUpdateNotify(BasePacket packet)
+        {
+            FightPropUpdateNotify notify = FightPropUpdateNotify.Parser.ParseFrom(packet.payload);
+            BaseEntity entity = GameWorld.getEntityById(notify.EntityId);
+            if (entity == null) return;
+
+            foreach (var kv in notify.FightPropMap)
+            {
+                FightPropType type = (FightPropType)kv.Key;
+                float value = kv.Value;
+
+                entity.SetFightProp(type, value);
+            }
+        }
+
+        private void HandlePingRsp(BasePacket packet)
+        {
+            if (session == null) return;
+            session.lastPingMs = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        }
+
+        private void HandleServerDisconnectClientNotify(BasePacket packet)
+        {
+            GameClientManager.HandleDisconnected();
         }
     }
 }

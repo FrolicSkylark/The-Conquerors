@@ -18,6 +18,9 @@ namespace TheConquerors.Client.Game.Entity
             this.entityType = EntityType.Troop;
             this.troopID = troopID;
             this.troopData = GameData.troopDataMap[troopID];
+            this.terrainType = troopData.terrainType;
+            this.targetGroupType = troopData.targetGroupType;
+            this.targetTypes.AddRange(troopData.targetType);
 
             TroopLogic logic = this.gameObject.GetComponent<TroopLogic>() ?? this.gameObject.AddComponent<TroopLogic>();
             logic.Initialize(this, this.gameObject);

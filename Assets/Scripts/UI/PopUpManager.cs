@@ -54,6 +54,21 @@ public class PopUpManager : MonoBehaviour
         activeTimer = StartCoroutine(AutoCloseTimer());
     }
 
+    public void ShowWarningString(string message)
+    {
+        if (PopUpPanel == null || WarningText == null) return;
+
+        WarningText.text = message;
+        PopUpPanel.style.display = DisplayStyle.Flex;
+
+        if (activeTimer != null)
+        {
+            StopCoroutine(activeTimer);
+        }
+
+        activeTimer = StartCoroutine(AutoCloseTimer());
+    }
+
     public void HideWarning()
     {
         PopUpPanel.style.display = DisplayStyle.None;

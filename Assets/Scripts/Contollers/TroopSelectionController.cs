@@ -98,6 +98,8 @@ public class TroopSelectionController : MonoBehaviour
     {
         if (Mouse.current.rightButton.wasPressedThisFrame && selectedTroops.Count > 0)
         {
+            if (GameClientManager.client?.session == null) return;
+
             UnityEngine.Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
             float cameraDistance = Mathf.Abs(Camera.main.transform.position.z);
 
@@ -106,41 +108,39 @@ public class TroopSelectionController : MonoBehaviour
             );
             targetWorldPos.z = 0;
 
+            // Build move notify packet
             SceneEntityMoveNotify notify = new SceneEntityMoveNotify
             {
                 LastMoveTime = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
                 AnchorPos = Position2D.FromUnityVector(targetWorldPos).ToProtoVector()
             };
 
+            // Only operate on troops that the player has authority for
             foreach (TroopLogic troopLogic in selectedTroops)
             {
                 if (troopLogic == null || troopLogic.troop == null) continue;
 
+                if (!GameClientManager.client.session.HasAuthorityForEntity(troopLogic.troop)) continue;
+
                 uint entityId = troopLogic.troop.entityID;
                 notify.SelectedEntityList.Add(entityId);
 
-                // For now all selected troops move to same anchor.
-                notify.EntityPositionMap[entityId] = Position2D.FromUnityVector(targetWorldPos).ToProtoVector();
+                // Start/current client position
+                notify.EntityPositionMap[entityId] = Position2D.FromUnityVector(troopLogic.transform.position).ToProtoVector();
             }
 
+            if (notify.SelectedEntityList.Count == 0) return;
+
             GameClientManager.client.SendPacket(notify);
+
+            // // Simulate immediately for local responsiveness
+            // foreach (TroopLogic troopLogic in selectedTroops)
+            // {
+            //     if (troopLogic == null || troopLogic.troop == null) continue;
+            //     if (!GameClientManager.client.session.HasAuthorityForEntity(troopLogic.troop)) continue;
+
+            //     troopLogic.MoveTo(targetWorldPos);
+            // }
         }
     }
-
-    // private void HandleMovementCommand()
-    // {
-    //     if (Mouse.current.rightButton.wasPressedThisFrame && selectedTroops.Count > 0)
-    //     {
-    //         Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
-    //         float cameraDistance = Mathf.Abs(Camera.main.transform.position.z);
-
-    //         Vector3 targetWorldPos = Camera.main.ScreenToWorldPoint(new Vector3(mouseScreenPos.x, mouseScreenPos.y, cameraDistance));
-    //         targetWorldPos.z = 0;
-
-    //         foreach (TroopLogic troop in selectedTroops)
-    //         {
-    //             if (troop != null) troop.MoveTo(targetWorldPos);
-    //         }
-    //     }
-    // }
 }

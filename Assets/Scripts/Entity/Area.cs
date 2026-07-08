@@ -17,6 +17,7 @@ namespace TheConquerors.Client.Game.Entity
             this.entityType = EntityType.Area;
             this.areaID = areaID;
             this.areaData = GameData.areaDataMap[areaID];
+            this.terrainType = areaData.terrainType;
         }
 
         public static Area FromSceneEntityInfo(SceneEntityInfo info)

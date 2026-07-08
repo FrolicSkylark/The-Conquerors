@@ -10,7 +10,6 @@ namespace TheConquerors.Client.Data.Excel
         public uint cost { get; set; }
         public float speed { get; set; }
         public float steeringSpeed { get; set; }
-        public float damage { get; set; }
         public float range { get; set; }
         public float attackSpeed { get; set; }
         public float mass { get; set; }
