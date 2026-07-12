@@ -21,6 +21,7 @@ namespace TheConquerors.Client.Data.Excel
         public TroopType troopType { get; set; } = default;
         public int maxCapIncreasePerLevel { get; set; } = 0;
         public List<int> dimensions { get; set; } = new();
+        public PlacementRequirementsData placementRequirements { get; set; } = new();
         public bool isPlayerCannotBuild { get; set; } = false;
         public string prefabPath { get; set; } = "Prefabs/Default";
     }

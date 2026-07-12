@@ -27,7 +27,8 @@ public class ClientGameConstants
         PacketOpCodes.PingRsp,
         PacketOpCodes.SceneEntityMoveNotify,
         PacketOpCodes.AIEntityStateReportNotify,
-        PacketOpCodes.CombatInvocationNotify
+        PacketOpCodes.CombatInvocationNotify,
+        PacketOpCodes.PlayerDataNotify
     };
 
     public static readonly Dictionary<char, TileMapping> TILE_MAPPING_MAP = new()

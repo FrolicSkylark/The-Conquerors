@@ -94,6 +94,8 @@ public class PopUpManager : MonoBehaviour
                 return "This is out of bounds!";
             case Retcode.NoUsername:
                 return "Please enter username!";
+            case Retcode.InvalidPlacementRadius:
+                return "Building is too far from a valid entity!";
             default:
                 return $"Unknown Error: {code}";
         }
