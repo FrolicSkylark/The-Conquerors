@@ -15,8 +15,6 @@ public class ClientGameConstants
 
     public static readonly int TILE_SIZE = 1;
 
-    public static readonly float SPAWN_RADIUS = TILE_SIZE * 0.5f;
-
     public static readonly int ENTITY_BITWISE_SHIFT_CONSTANT = 21;
 
     public static readonly ulong PING_TIME_OUT_MS = 5000;
@@ -28,7 +26,8 @@ public class ClientGameConstants
         PacketOpCodes.SceneEntityMoveNotify,
         PacketOpCodes.AIEntityStateReportNotify,
         PacketOpCodes.CombatInvocationNotify,
-        PacketOpCodes.PlayerDataNotify
+        PacketOpCodes.PlayerDataNotify,
+        PacketOpCodes.FightPropUpdateNotify
     };
 
     public static readonly Dictionary<char, TileMapping> TILE_MAPPING_MAP = new()

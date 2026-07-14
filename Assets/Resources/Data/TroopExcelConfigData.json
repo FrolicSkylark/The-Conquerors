@@ -27,7 +27,7 @@
         "name": "Sniper",
         "hp": 100,
         "cost": 100,
-        "speed": 1,
+        "speed": 3,
         "steeringSpeed": 4,
         "range": 4,
         "attackSpeed": 0.8,
@@ -50,7 +50,7 @@
         "name": "Tank",
         "hp": 600,
         "cost": 700,
-        "speed": 0.5,
+        "speed": 1,
         "steeringSpeed": 1,
         "range": 5,
         "attackSpeed": 0.3,
@@ -73,7 +73,7 @@
         "name": "Navy Ship",
         "hp": 100,
         "cost": 100,
-        "speed": 3,
+        "speed": 2,
         "steeringSpeed": 4,
         "range": 4,
         "attackSpeed": 2,
@@ -82,8 +82,8 @@
         "projectileId": 10004,
         "terrainType": "SEA",
         "dimensions": [
-            2,
-            2
+            1.5,
+            1.5
         ],
         "targetType": [
             "LAND",
@@ -107,8 +107,8 @@
         "projectileId": 10005,
         "terrainType": "AIR",
         "dimensions": [
-            4,
-            4
+            1.5,
+            1.5
         ],
         "targetType": [
             "LAND",
@@ -131,8 +131,8 @@
         "projectileId": 10006,
         "terrainType": "AIR",
         "dimensions": [
-            2,
-            2
+            1.5,
+            1.5
         ],
         "targetType": [
             "LAND",

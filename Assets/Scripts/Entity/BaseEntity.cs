@@ -23,8 +23,6 @@ namespace TheConquerors.Client.Game.Entity
         public List<Skill.Ability> abilities = new List<Skill.Ability>();
 
         private HealthBar unitHealthBar;
-        public float HPOffsetY = 0.5f; // Hardcoded??? Just derived the position dyanmically!
-        public float HPOffsetX = -0.2f;
 
         public void InitializeBase(uint entityId, uint controllerID, uint teamID, Position2D pos)
         {
@@ -67,9 +65,6 @@ namespace TheConquerors.Client.Game.Entity
             switch (type)
             {
                 case FightPropType.CurHp:
-                    OnHpChanged();
-                    break;
-
                 case FightPropType.MaxHp:
                     OnHpChanged();
                     break;
@@ -79,13 +74,31 @@ namespace TheConquerors.Client.Game.Entity
         private void SpawnHealthBar()
         {
             GameObject healthBarPrefab = Resources.Load<GameObject>("Prefabs/Resources/HealthBar");
+            if (healthBarPrefab == null)
+            {
+                Debug.LogError("[BaseEntity] Could not load HealthBar prefab.");
+                return;
+            }
 
             GameObject spawnedBar = Instantiate(healthBarPrefab);
-            spawnedBar.transform.localPosition = new Vector3();
-            unitHealthBar = spawnedBar.GetComponent<HealthBar>();
-            unitHealthBar.SetupTarget(this.transform, HPOffsetX, HPOffsetY);
+            spawnedBar.name = $"HealthBar_{entityID}";
 
+            unitHealthBar = spawnedBar.GetComponent<HealthBar>();
+            if (unitHealthBar == null)
+            {
+                Debug.LogError("[BaseEntity] HealthBar component missing on prefab.");
+                return;
+            }
+
+            unitHealthBar.SetupTarget(this);
             RefreshHealthBarColor();
+
+            bool hasCurHp = fightProps.TryGetValue(FightPropType.CurHp, out float curHp);
+            bool hasMaxHp = fightProps.TryGetValue(FightPropType.MaxHp, out float maxHp);
+            if (hasCurHp && hasMaxHp)
+            {
+                unitHealthBar.UpdateHealthBar(curHp, maxHp);
+            }
         }
 
         private void RefreshHealthBarColor()
@@ -94,6 +107,7 @@ namespace TheConquerors.Client.Game.Entity
             {
                 if (unitHealthBar == null) return;
                 if (GameClientManager.client?.session?.player == null) return;
+
                 uint myLocalTeamId = GameClientManager.client.session.player.teamId;
                 unitHealthBar.Initialize(this.teamID, myLocalTeamId);
             }
@@ -109,9 +123,7 @@ namespace TheConquerors.Client.Game.Entity
             bool hasMaxHp = fightProps.TryGetValue(FightPropType.MaxHp, out float maxHp);
 
             if (!hasCurHp || !hasMaxHp) return;
-
             if (unitHealthBar != null) unitHealthBar.UpdateHealthBar(curHp, maxHp);
-            if (curHp <= 0) Die();
         }
 
         public void Move(Position2D pos)
@@ -147,7 +159,7 @@ namespace TheConquerors.Client.Game.Entity
         {
         }
 
-        private void Die()
+        protected void CleanupBeforeDestroy()
         {
             if (unitHealthBar != null) Destroy(unitHealthBar.gameObject);
 
@@ -155,8 +167,6 @@ namespace TheConquerors.Client.Game.Entity
             {
                 GameManager.OnBaseDestroyed?.Invoke(this.teamID);
             }
-
-            onDestroy();
         }
 
         public abstract SceneEntityInfo ToSceneEntityInfo();

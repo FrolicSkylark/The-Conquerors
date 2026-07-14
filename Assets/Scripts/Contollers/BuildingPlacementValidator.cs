@@ -50,8 +50,8 @@ public static class BuildingPlacementValidator
         int width = buildingData.dimensions[0];
         int height = buildingData.dimensions[1];
 
-        int anchorX = Mathf.RoundToInt(position.x / ClientGameConstants.TILE_SIZE);
-        int anchorY = Mathf.RoundToInt(Mathf.Abs(position.y) / ClientGameConstants.TILE_SIZE);
+        int anchorX = Mathf.FloorToInt(position.x / ClientGameConstants.TILE_SIZE);
+        int anchorY = Mathf.FloorToInt(-position.y / ClientGameConstants.TILE_SIZE);
 
         BuildingFootprintUtils.GetFootprintBounds(
             anchorX,
@@ -85,6 +85,7 @@ public static class BuildingPlacementValidator
                 if (tileData.blockedByBuilding)
                 {
                     failReason = Retcode.InvalidPlacementOverlap;
+                    Debug.Log($"Failed due to coord:{x}, {y}");
                     return false;
                 }
 
@@ -108,29 +109,23 @@ public static class BuildingPlacementValidator
     {
         PlacementRequirementsData req = buildingData.placementRequirements;
 
-        if (req == null)
-            return true;
+        if (req == null) return true;
 
-        if (req.radius <= 0 || req.types == null || req.types.Count == 0)
-            return true;
+        if (req.radius <= 0 || req.types == null || req.types.Count == 0) return true;
 
-        if (GameClientManager.client?.session?.player == null)
-            return false;
+        if (GameClientManager.client?.session?.player == null) return false;
 
         uint myControllerId = GameClientManager.client.session.player.controllerId;
         uint myTeamId = GameClientManager.client.session.player.teamId;
 
         foreach (BaseEntity entity in GameWorld.entities.Values)
         {
-            if (entity == null)
-                continue;
+            if (entity == null) continue;
 
-            if (!IsValidNearbyEntity(entity, req, myControllerId, myTeamId))
-                continue;
+            if (!IsValidNearbyEntity(entity, req, myControllerId, myTeamId)) continue;
 
             float distance = UnityEngine.Vector2.Distance(position, entity.transform.position);
-            if (distance <= req.radius)
-                return true;
+            if (distance <= req.radius) return true;
         }
 
         return false;
@@ -142,60 +137,8 @@ public static class BuildingPlacementValidator
         uint myControllerId,
         uint myTeamId)
     {
-        if (!req.types.Contains((TheConquerors.Shared.Network.EntityType)entity.entityType))
-            return false;
-
-        if (!MatchesTargetGroup(entity, req.targetGroupType, myControllerId, myTeamId))
-            return false;
-
+        if (!req.types.Contains((TheConquerors.Shared.Network.EntityType)entity.entityType)) return false;
+        if (!Utils.MatchesTargetGroup(entity, req.targetGroupType, myControllerId, myTeamId)) return false;
         return true;
     }
-
-    private static bool MatchesTargetGroup(
-        BaseEntity entity,
-        TargetGroupType targetGroupType,
-        uint myControllerId,
-        uint myTeamId)
-    {
-        switch (targetGroupType)
-        {
-            case TargetGroupType.Self:
-                return entity.controllerID == myControllerId;
-
-            case TargetGroupType.Team:
-                return entity.teamID == myTeamId;
-
-            case TargetGroupType.Enemy:
-                return entity.teamID != myTeamId;
-
-            default:
-                return false;
-        }
-    }
-
-    public static class BuildingFootprintUtils
-    {
-        public static void GetFootprintBounds(
-            int anchorX,
-            int anchorY,
-            int width,
-            int height,
-            out int minX,
-            out int maxX,
-            out int minY,
-            out int maxY)
-        {
-            int minOffsetX = -((width - 1) / 2);
-            int maxOffsetX = width / 2;
-
-            int minOffsetY = -((height - 1) / 2);
-            int maxOffsetY = height / 2;
-
-            minX = anchorX + minOffsetX;
-            maxX = anchorX + maxOffsetX;
-            minY = anchorY + minOffsetY;
-            maxY = anchorY + maxOffsetY;
-        }
-    }
-
 }

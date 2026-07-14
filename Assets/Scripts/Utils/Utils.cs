@@ -39,4 +39,26 @@ public class Utils
                 return false;
         }
     }
+
+    public static bool MatchesTargetGroup(
+        BaseEntity entity,
+        TargetGroupType targetGroupType,
+        uint myControllerId,
+        uint myTeamId)
+    {
+        switch (targetGroupType)
+        {
+            case TargetGroupType.Self:
+                return entity.controllerID == myControllerId;
+
+            case TargetGroupType.Team:
+                return entity.teamID == myTeamId;
+
+            case TargetGroupType.Enemy:
+                return entity.teamID != myTeamId;
+
+            default:
+                return false;
+        }
+    }
 }

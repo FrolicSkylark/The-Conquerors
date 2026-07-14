@@ -14,7 +14,7 @@ namespace TheConquerors.Client.Network
         public uint mapId;
         public uint seqId = 0;
         public WorldPlayer player;
-        public ulong lastPingMs;
+        public ulong lastPingMs = 0;
 
         public GameSession(GameClient client, NetPeer peer)
         {

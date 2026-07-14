@@ -32,6 +32,7 @@ namespace TheConquerors.Client.Network
                 case PacketOpCodes.PlayerDataNotify: HandlePlayerDataNotify(packet); break;
                 case PacketOpCodes.SceneDataNotify: HandleSceneDataNotify(packet); break;
                 case PacketOpCodes.SceneEntityAppearNotify: HandleSceneEntityAppearNotify(packet); break;
+                case PacketOpCodes.SceneEntityDisappearNotify: HandleSceneEntityDisappearNotify(packet); break;
                 case PacketOpCodes.WorldPlayerNotify: HandleWorldPlayerNotify(packet); break;
                 case PacketOpCodes.EnterSceneReadyRsp: HandleEnterSceneReadyRsp(packet); break;
                 case PacketOpCodes.EnterScenePeerNotify: HandleEnterScenePeerNotify(packet); break;
@@ -136,6 +137,10 @@ namespace TheConquerors.Client.Network
 
                 TileData tile = MapController.GetTileData(x, y);
                 if (tile == null) continue;
+
+                // Change the tile to be black
+                if (DebugConstants.IS_SHOW_OCCUPIED_TILE_BLACK) MapController.SetTileBlack(x, y);
+
                 tile.blockedByBuilding = true;
             }
         }
@@ -147,6 +152,17 @@ namespace TheConquerors.Client.Network
             foreach (SceneEntityInfo info in notify.EntityList)
             {
                 GameWorld.addEntity(GameWorld.createEntity(info));
+            }
+        }
+
+
+        private void HandleSceneEntityDisappearNotify(BasePacket packet)
+        {
+            SceneEntityDisappearNotify notify = SceneEntityDisappearNotify.Parser.ParseFrom(packet.payload);
+
+            foreach (uint entityId in notify.EntityList)
+            {
+                GameWorld.removeEntity(entityId);
             }
         }
 

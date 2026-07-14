@@ -352,4 +352,13 @@ public class MapController : MonoBehaviour
             }
         }
     }
+
+    public static void SetTileBlack(int x, int y)
+    {
+        Vector3Int cellPos = new Vector3Int(x, -y, 0);
+        if (ClientGameConstants.TILE_MAPPING_MAP.TryGetValue('.', out TileMapping mapping))
+        {
+            baseTilemap.SetTile(cellPos, mapping.baseTile);
+        }
+    }
 }

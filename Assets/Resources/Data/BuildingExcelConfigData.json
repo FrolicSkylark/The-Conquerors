@@ -365,8 +365,6 @@
         "hp": 3000,
         "cost": 0,
         "terrainType": "LAND",
-        "troopId": 6,
-        "maxCapIncreasePerLevel": 2,
         "dimensions": [
             1,
             1

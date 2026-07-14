@@ -20,6 +20,23 @@ namespace TheConquerors.Client.Game.Entity
             this.terrainType = areaData.terrainType;
         }
 
+        public bool IsInRegion(Position2D pos)
+        {
+            // TODO: Switch case for each area type
+            return true;
+        }
+
+        public override void onCreate()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public override void onDestroy()
+        {
+            CleanupBeforeDestroy();
+            Destroy(this.gameObject);
+        }
+
         public static Area FromSceneEntityInfo(SceneEntityInfo info)
         {
             Area entity = new Area(
@@ -56,23 +73,6 @@ namespace TheConquerors.Client.Game.Entity
             }
 
             return proto;
-        }
-
-        public bool IsInRegion(Position2D pos)
-        {
-            // TODO: Switch case for each area type
-
-            return true;
-        }
-
-        public override void onCreate()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        public override void onDestroy()
-        {
-            Destroy(this.gameObject);
         }
     }
 }

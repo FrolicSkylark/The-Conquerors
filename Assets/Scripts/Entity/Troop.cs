@@ -32,6 +32,17 @@ namespace TheConquerors.Client.Game.Entity
             onCreate();
         }
 
+        public override void onCreate()
+        {
+            //throw new System.NotImplementedException();
+        }
+
+        public override void onDestroy()
+        {
+            CleanupBeforeDestroy();
+            Destroy(this.gameObject);
+        }
+
         public static Troop FromSceneEntityInfo(SceneEntityInfo info)
         {
             uint tId = info.Troop.TroopId;
@@ -69,16 +80,6 @@ namespace TheConquerors.Client.Game.Entity
             }
 
             return proto;
-        }
-
-        public override void onCreate()
-        {
-            //throw new System.NotImplementedException();
-        }
-
-        public override void onDestroy()
-        {
-            Destroy(this.gameObject);
         }
     }
 }
