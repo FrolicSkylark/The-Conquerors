@@ -17,17 +17,13 @@ public class GameOverUI : MonoBehaviour
         GameManager.OnBaseDestroyed -= HandleGameOver;
     }
 
-    private void HandleGameOver(uint deadBaseTeamId)
+    private void HandleGameOver(uint winnerTeamId)
     {
         uint myLocalTeamId = GameClientManager.client.session.player.teamId;
-        bool didIWin = (deadBaseTeamId != myLocalTeamId);
+        bool didIWin = (winnerTeamId == myLocalTeamId);
+
         GameOverController controller = gameOverScreen.GetComponent<GameOverController>();
-
-        if (controller != null)
-        {
-            controller.SetResult(didIWin);
-        }
-
+        if (controller != null) controller.SetResult(didIWin);
         gameOverScreen.SetActive(true);
     }
 }

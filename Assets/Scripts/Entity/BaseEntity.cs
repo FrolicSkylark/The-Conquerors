@@ -162,11 +162,6 @@ namespace TheConquerors.Client.Game.Entity
         protected void CleanupBeforeDestroy()
         {
             if (unitHealthBar != null) Destroy(unitHealthBar.gameObject);
-
-            if (this is Building building && building.buildingID == 1001)
-            {
-                GameManager.OnBaseDestroyed?.Invoke(this.teamID);
-            }
         }
 
         public abstract SceneEntityInfo ToSceneEntityInfo();

@@ -43,6 +43,7 @@ namespace TheConquerors.Client.Network
                 case PacketOpCodes.FightPropUpdateNotify: HandleFightPropUpdateNotify(packet); break;
                 case PacketOpCodes.PingRsp: HandlePingRsp(packet); break;
                 case PacketOpCodes.ServerDisconnectClientNotify: HandleServerDisconnectClientNotify(packet); break;
+                case PacketOpCodes.GameSettleNotify: HandleGameSettleNotify(packet); break;
                 default:
                     Debug.Log($"Unhandled opcode: {packet.opCode}");
                     break;
@@ -285,6 +286,12 @@ namespace TheConquerors.Client.Network
         private void HandleServerDisconnectClientNotify(BasePacket packet)
         {
             GameClientManager.HandleDisconnected();
+        }
+
+        private void HandleGameSettleNotify(BasePacket packet)
+        {
+            GameSettleNotify notify = GameSettleNotify.Parser.ParseFrom(packet.payload);
+            GameManager.OnBaseDestroyed?.Invoke(notify.WinnerTeamId);
         }
     }
 }
