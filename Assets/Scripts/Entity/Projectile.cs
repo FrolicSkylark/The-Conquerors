@@ -64,6 +64,8 @@ namespace TheConquerors.Client.Game.Entity
 
         public override void onDestroy()
         {
+            CleanupBeforeDestroy();
+            Destroy(this.gameObject);
         }
 
         public static Projectile FromSceneEntityInfo(SceneEntityInfo info)

@@ -1,51 +1,45 @@
-using TheConquerors.Shared.Network;
+using TheConquerors.Client.Game.Entity;
 using UnityEngine;
 
 public class HealthBar : MonoBehaviour
 {
     [SerializeField] private Transform fillSprite;
-    private Transform targetToFollow;
-    private Vector3 floatOffset;
-    private Vector3 originalScale;
-    public SpriteRenderer fillImage;
+    [SerializeField] public SpriteRenderer fillImage;
+
     public Color allyColor = Color.green;
     public Color enemyColor = Color.red;
 
-    public void Initialize(uint entityTeamId, uint localPlayerTeamId)
-    {
-        if (entityTeamId == localPlayerTeamId)
-        {
-            fillImage.color = allyColor;
-        }
-        else
-        {
-            fillImage.color = enemyColor;
-        }
-    }
+    private Transform targetToFollow;
+    private Vector3 worldOffset;
+    private Vector3 originalFillScale;
 
-    private void Start()
+    private const float ExtraYOffset = 0.08f;
+
+    private void Awake()
     {
         if (fillSprite != null)
         {
-            originalScale = fillSprite.localScale;
+            originalFillScale = fillSprite.localScale;
         }
     }
 
-    public void SetupTarget(Transform target, float heightX, float heightY)
+    public void SetupTarget(BaseEntity entity)
     {
-        targetToFollow = target;
-        floatOffset = new Vector3(heightX, heightY, 0);
-        Collider2D troopCollider = target.GetComponentInChildren<Collider2D>();
+        if (entity == null) return;
 
-        if (troopCollider != null)
-        {
-            float troopWidth = troopCollider.bounds.size.x;
-            transform.localScale = new Vector3(troopWidth, transform.localScale.y, transform.localScale.z);
-        }
-        else
-        {
-            transform.localScale = new Vector3(target.localScale.x, transform.localScale.y, transform.localScale.z);
-        }
+        targetToFollow = entity.transform;
+
+        float topY = CalculateTopOffset(entity);
+        worldOffset = new Vector3(0f, topY + ExtraYOffset, 0f);
+
+        ResizeWidth(entity);
+    }
+
+    public void Initialize(uint entityTeamId, uint localPlayerTeamId)
+    {
+        if (fillImage == null) return;
+
+        fillImage.color = entityTeamId == localPlayerTeamId ? allyColor : enemyColor;
     }
 
     private void LateUpdate()
@@ -56,17 +50,59 @@ public class HealthBar : MonoBehaviour
             return;
         }
 
-        transform.position = targetToFollow.position + floatOffset;
+        transform.position = targetToFollow.position + worldOffset;
         transform.rotation = Quaternion.identity;
     }
 
     public void UpdateHealthBar(float currentHealth, float maxHealth)
     {
-        if (maxHealth <= 0) return;
+        if (maxHealth <= 0f || fillSprite == null) return;
 
-        float healthPercentage = currentHealth / maxHealth;
-        healthPercentage = Mathf.Clamp01(healthPercentage);
-        fillSprite.localScale = new Vector3(originalScale.x * healthPercentage, originalScale.y, originalScale.z);
+        float healthPercentage = Mathf.Clamp01(currentHealth / maxHealth);
+        fillSprite.localScale = new Vector3(
+            originalFillScale.x * healthPercentage,
+            originalFillScale.y,
+            originalFillScale.z
+        );
+    }
 
+    private void ResizeWidth(BaseEntity entity)
+    {
+        float width = 1f;
+
+        Collider2D col = entity.GetComponentInChildren<Collider2D>();
+        if (col != null)
+        {
+            width = col.bounds.size.x;
+        }
+        else
+        {
+            SpriteRenderer sr = entity.GetComponentInChildren<SpriteRenderer>();
+            if (sr != null)
+            {
+                width = sr.bounds.size.x;
+            }
+        }
+
+        Vector3 scale = transform.localScale;
+        scale.x = width;
+        transform.localScale = scale;
+    }
+
+    private float CalculateTopOffset(BaseEntity entity)
+    {
+        Collider2D col = entity.GetComponentInChildren<Collider2D>();
+        if (col != null)
+        {
+            return col.bounds.extents.y;
+        }
+
+        SpriteRenderer sr = entity.GetComponentInChildren<SpriteRenderer>();
+        if (sr != null)
+        {
+            return sr.bounds.extents.y;
+        }
+
+        return 0.5f;
     }
 }

@@ -2,7 +2,7 @@
     {
         "id": 10001,
         "name": "Gunner Projectile",
-        "damage": 8,
+        "damage": 1000,
         "range": 4,
         "speed": 3,
         "terrainType": "AIR",

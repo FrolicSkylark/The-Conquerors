@@ -51,6 +51,14 @@ namespace TheConquerors.Client.Game.World
             entities[entity.entityID] = entity;
         }
 
+        public static void removeEntity(uint entityId)
+        {
+            if (!entities.TryGetValue(entityId, out BaseEntity entity) || entity == null) return;
+
+            entities.Remove(entityId);
+            entity.onDestroy();
+        }
+
         public static void addPlayer(WorldPlayer player)
         {
             players[player.controllerId] = player;

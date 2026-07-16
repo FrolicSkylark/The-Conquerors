@@ -39,6 +39,16 @@ namespace TheConquerors.Client.Game.Entity
             onCreate();
         }
 
+        public override void onCreate()
+        {
+        }
+
+        public override void onDestroy()
+        {
+            CleanupBeforeDestroy();
+            Destroy(this.gameObject);
+        }
+
         public static Building FromSceneEntityInfo(SceneEntityInfo info)
         {
             uint buildingId = info.Building.BuildingId;
@@ -76,15 +86,6 @@ namespace TheConquerors.Client.Game.Entity
             }
 
             return proto;
-        }
-
-        public override void onCreate()
-        {
-        }
-
-        public override void onDestroy()
-        {
-            Destroy(this.gameObject);
         }
     }
 }

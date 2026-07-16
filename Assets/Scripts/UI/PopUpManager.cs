@@ -89,11 +89,13 @@ public class PopUpManager : MonoBehaviour
             case Retcode.InvalidPlacementTerrain:
                 return "This building can not be placed there!";
             case Retcode.InvalidPlacementOverlap:
-                return "This building can not be placed there!";
+                return "Cannot occupy another building's tile!";
             case Retcode.InvalidPlacementBounds:
                 return "This is out of bounds!";
             case Retcode.NoUsername:
                 return "Please enter username!";
+            case Retcode.InvalidPlacementRadius:
+                return "Building is too far from a valid entity!";
             default:
                 return $"Unknown Error: {code}";
         }

@@ -115,8 +115,21 @@ public class TroopsMenuUI : MonoBehaviour
 
         foreach (uint unitId in building.buildingData.spawnables)
         {
-            uint baseCost = GameData.troopDataMap[unitId].cost;
-            GameObject troopPrefab = Resources.Load<GameObject>(GameData.troopDataMap[unitId].prefabPath);
+            if (!GameData.troopDataMap.TryGetValue(unitId, out var troopData))
+            {
+                Debug.LogWarning($"No troop data found for unit ID {unitId}");
+                continue;
+            }
+
+            uint baseCost = troopData.cost;
+
+            GameObject troopPrefab = Resources.Load<GameObject>(troopData.prefabPath);
+            if (troopPrefab == null)
+            {
+                Debug.LogWarning($"Failed to load troop prefab: {troopData.prefabPath}");
+                continue;
+            }
+
             Button newButton = new Button();
             SpriteRenderer sr = troopPrefab.GetComponentInChildren<SpriteRenderer>();
 
