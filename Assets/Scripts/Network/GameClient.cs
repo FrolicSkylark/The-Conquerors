@@ -2,10 +2,7 @@ using Google.Protobuf;
 using LiteNetLib;
 using LiteNetLib.Utils;
 using System;
-using System.Collections.Generic;
-using TheConquerors.Client.Game.World;
 using TheConquerors.Shared.Network;
-using UnityEditor;
 using UnityEngine;
 
 namespace TheConquerors.Client.Network
@@ -17,12 +14,12 @@ namespace TheConquerors.Client.Network
         public GameSession session;
         public PacketRouter packetRouter = new();
 
-        public GameClient(int port)
+        public GameClient(string ip, int port)
         {
             listener = new EventBasedNetListener();
             client = new NetManager(listener);
             client.Start();
-            client.Connect("localhost", port, "TheConquerorsKey");
+            client.Connect(ip, port, "TheConquerorsKey");
 
             listener.PeerConnectedEvent += peer =>
             {

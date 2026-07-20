@@ -1,14 +1,9 @@
-using Google.Protobuf;
-using LiteNetLib;
 using System;
-using TheConquerors.Client.Game;
 using TheConquerors.Client.Game.World;
 using TheConquerors.Shared.Network;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TheConquerors.Client.Game.Enum;
 using TheConquerors.Client.Game.Entity;
-using UnityEngine.AI;
 
 namespace TheConquerors.Client.Network
 {
@@ -29,6 +24,7 @@ namespace TheConquerors.Client.Network
                 case PacketOpCodes.PlayerLoginRsp: HandlePlayerLoginRsp(packet); break;
                 case PacketOpCodes.PlayerEnterSceneNotify: HandlePlayerEnterSceneNotify(packet); break;
                 case PacketOpCodes.CreateSceneRsp: HandleCreateSceneRsp(packet); break;
+                case PacketOpCodes.JoinSceneRsp: HandleJoinSceneRsp(packet); break;
                 case PacketOpCodes.PlayerDataNotify: HandlePlayerDataNotify(packet); break;
                 case PacketOpCodes.SceneDataNotify: HandleSceneDataNotify(packet); break;
                 case PacketOpCodes.SceneEntityAppearNotify: HandleSceneEntityAppearNotify(packet); break;
@@ -56,7 +52,7 @@ namespace TheConquerors.Client.Network
 
             if (rsp.Retcode != Retcode.Success)
             {
-                Debug.LogError("Server rejected login!");
+                PopUpManager.Instance.ShowWarning(rsp.Retcode);
                 return;
             }
 
@@ -67,28 +63,43 @@ namespace TheConquerors.Client.Network
 
             session.client.SendPacket(new CreateSceneReq
             {
-                MapId = ClientGameConstants.MAP_ID
+                MapId = ClientGameConstants.MAP_ID,
+                GameModeType = GameModeType.OneVOne
             });
         }
 
-        private void HandlePlayerEnterSceneNotify(BasePacket packet)
+        private async void HandlePlayerEnterSceneNotify(BasePacket packet)
         {
             PlayerEnterSceneNotify notify = PlayerEnterSceneNotify.Parser.ParseFrom(packet.payload);
             session.worldId = notify.WorldId;
             session.mapId = notify.MapId;
 
-            // TODO: Clear all map vars
-            SceneManager.LoadScene("World");
+            if (await GameWorld.LoadWorldSceneAsync())
+            {
+                session.client.SendPacket(new EnterSceneReadyReq { WorldId = session.worldId, TeamId = 1 });
+            }
         }
 
         private void HandleCreateSceneRsp(BasePacket packet)
         {
             CreateSceneRsp rsp = CreateSceneRsp.Parser.ParseFrom(packet.payload);
 
-            if (rsp.Retcode != Retcode.Success) return;
+            if (rsp.Retcode != Retcode.Success)
+            {
+                PopUpManager.Instance.ShowWarning(rsp.Retcode);
+                return;
+            }
+        }
 
-            // Inform server the player to ready to enter the scene
-            session.client.SendPacket(new EnterSceneReadyReq { WorldId = session.worldId, TeamId = 1 });
+        private void HandleJoinSceneRsp(BasePacket packet)
+        {
+            JoinSceneRsp rsp = JoinSceneRsp.Parser.ParseFrom(packet.payload);
+
+            if (rsp.Retcode != Retcode.Success)
+            {
+                PopUpManager.Instance.ShowWarning(rsp.Retcode);
+                return;
+            }
         }
 
         private void HandlePlayerDataNotify(BasePacket packet)

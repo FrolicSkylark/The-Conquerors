@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using TheConquerors.Client.Game.Entity;
 using TheConquerors.Shared.Network;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace TheConquerors.Client.Game.World
 {
@@ -25,6 +27,19 @@ namespace TheConquerors.Client.Game.World
 
             mapController = GetComponent<MapController>();
             mapController.Initialize(mapId);
+        }
+
+        public static async Task<bool> LoadWorldSceneAsync()
+        {
+            AsyncOperation op = SceneManager.LoadSceneAsync("World");
+            Task timeout = Task.Delay(5000);
+
+            while (!op.isDone)
+            {
+                if (timeout.IsCompleted) return false;
+                await Task.Yield();
+            }
+            return true;
         }
 
         private void OnDestroy()
