@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 using TheConquerors.Shared.Network;
 
 [RequireComponent(typeof(UIDocument))]
-public class MainMenuController : MonoBehaviour
+public class MainMenuUI : MonoBehaviour
 {
     private UIDocument uiDocument;
     private TextField nameInputField;

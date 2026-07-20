@@ -25,7 +25,7 @@ public class GameClientManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
 
-        client = new GameClient(9050);
+        client = new GameClient(DebugConstants.SERVER_IP, 9050);
         nextWorldTick = DateTime.UtcNow + worldTickInterval;
 
         Debug.Log("Persistent client manager created.");
