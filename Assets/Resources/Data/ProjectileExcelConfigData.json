@@ -23,7 +23,7 @@
             "LAND"
         ],
         "targetGroupType": "ENEMY",
-        "prefabPath": "Prefabs/Projectiles/bullet"
+        "prefabPath": "Prefabs/Projectiles/laser"
     },
     {
         "id": 10003,
@@ -36,7 +36,7 @@
             "LAND"
         ],
         "targetGroupType": "ENEMY",
-        "prefabPath": "Prefabs/Projectiles/bullet"
+        "prefabPath": "Prefabs/Projectiles/Cannonball"
     },
     {
         "id": 10004,
@@ -65,7 +65,7 @@
             "SEA"
         ],
         "targetGroupType": "ENEMY",
-        "prefabPath": "Prefabs/Projectiles/laser"
+        "prefabPath": "Prefabs/Projectiles/Cannonball"
     },
     {
         "id": 10006,
@@ -84,7 +84,7 @@
     },
     {
         "id": 10007,
-        "name": "Fighter Jet Projectile",
+        "name": "Anti-Air Soldier Projectile",
         "damage": 50,
         "range": 4,
         "speed": 4,

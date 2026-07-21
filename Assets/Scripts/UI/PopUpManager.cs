@@ -93,13 +93,15 @@ public class PopUpManager : MonoBehaviour
             case Retcode.InvalidPlacementBounds:
                 return "This is out of bounds!";
             case Retcode.NoUsername:
-                return "Please enter username!";
+                return "Please enter username with 10 or less characters!";
             case Retcode.InvalidPlacementRadius:
                 return "Building is too far from a valid entity!";
             case Retcode.WorldNotExist:
                 return "WorldID cannot be found in the server!";
             case Retcode.WorldFull:
                 return "The world you are trying to join is full!";
+            case Retcode.NoWorldId:
+                return "Please enter a positive integer world ID lower than 1000!";
             default:
                 return $"Unknown Error: {code}";
         }
