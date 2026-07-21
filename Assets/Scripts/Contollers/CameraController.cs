@@ -7,6 +7,7 @@ public class CameraController : MonoBehaviour
 
     [Header("Movement")]
     public float panSpeed;
+    public float fastPan;
 
     [Header("Zoom")]
     public float zoomSpeed;
@@ -25,6 +26,8 @@ public class CameraController : MonoBehaviour
         zoomSpeed = ClientGameConstants.ZOOM_SPEED;
         minZoom = ClientGameConstants.MIN_ZOOM;
         maxZoom = ClientGameConstants.MAX_ZOOM;
+        fastPan = ClientGameConstants.FAST_PAN;
+
     }
 
     private void LateUpdate()
@@ -55,7 +58,10 @@ public class CameraController : MonoBehaviour
             if (Keyboard.current.sKey.isPressed) movement.y -= 1;
             if (Keyboard.current.aKey.isPressed) movement.x -= 1;
             if (Keyboard.current.dKey.isPressed) movement.x += 1;
+            if (Keyboard.current.shiftKey.isPressed) panSpeed = fastPan;
+            if (Keyboard.current.shiftKey.wasReleasedThisFrame) panSpeed = ClientGameConstants.PAN_SPEED;
         }
+
         transform.position += movement.normalized * panSpeed * Time.deltaTime;
     }
 

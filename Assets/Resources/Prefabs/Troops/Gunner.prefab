@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 310441299662724813}
   - component: {fileID: 8208600705560586560}
   - component: {fileID: 7477466501943419050}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: SelectionRing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -116,8 +116,8 @@ GameObject:
   - component: {fileID: 6956643537310763719}
   - component: {fileID: -5567047256897325655}
   - component: {fileID: 816972158132845518}
-  - component: {fileID: 6589888495278167107}
-  m_Layer: 0
+  - component: {fileID: 1933720276070329300}
+  m_Layer: 11
   m_Name: Gunner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -272,23 +272,25 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.19, y: -0.02}
-      - {x: 0.08, y: 0.02}
-      - {x: 0.08, y: 0.24}
-      - {x: 0.04, y: 0.32}
-      - {x: -0.03, y: 0.32}
-      - {x: -0.06, y: 0.31}
-      - {x: -0.089999996, y: 0.12}
-      - {x: -0.12, y: 0.01}
-      - {x: -0.19999999, y: -0.12}
-      - {x: -0.19999999, y: -0.29999998}
-      - {x: -0.11, y: -0.32}
-      - {x: 0.11, y: -0.32}
-      - {x: 0.17999999, y: -0.24}
-      - {x: 0.19999999, y: -0.16}
-      - {x: 0.19999999, y: -0.04}
+    - - {x: 0.12765568, y: -0.086953364}
+      - {x: 0.09093781, y: -0.05039531}
+      - {x: 0.040948957, y: -0.01181924}
+      - {x: 0.04117786, y: 0.050571896}
+      - {x: -0.015031366, y: 0.05069758}
+      - {x: -0.03925446, y: 0.049234077}
+      - {x: -0.040111363, y: 0.016013958}
+      - {x: -0.040571176, y: -0.0121815065}
+      - {x: -0.146174, y: -0.10713577}
+      - {x: -0.1474419, y: -0.22449742}
+      - {x: -0.05709897, y: -0.31441578}
+      - {x: 0.048848137, y: -0.3110987}
+      - {x: 0.10522129, y: -0.2802093}
+      - {x: 0.1332598, y: -0.24434976}
+      - {x: 0.15017755, y: -0.19879995}
+      - {x: 0.14760989, y: -0.16249475}
+      - {x: 0.14509308, y: -0.1273165}
   m_UseDelaunayMesh: 1
---- !u!58 &6589888495278167107
+--- !u!58 &1933720276070329300
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -322,5 +324,5 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.14579692}
-  m_Radius: 0.17420307
+  m_Offset: {x: 0, y: -0.16215982}
+  m_Radius: 0.15784018

@@ -2,9 +2,9 @@
     {
         "id": 10001,
         "name": "Gunner Projectile",
-        "damage": 1000,
+        "damage": 6,
         "range": 4,
-        "speed": 3,
+        "speed": 2,
         "terrainType": "AIR",
         "targetType": [
             "LAND"
@@ -15,9 +15,9 @@
     {
         "id": 10002,
         "name": "Sniper Projectile",
-        "damage": 60,
+        "damage": 20,
         "range": 4,
-        "speed": 3,
+        "speed": 4,
         "terrainType": "AIR",
         "targetType": [
             "LAND"
@@ -41,7 +41,7 @@
     {
         "id": 10004,
         "name": "Navy Ship Projectile",
-        "damage": 60,
+        "damage": 80,
         "range": 4,
         "speed": 4,
         "terrainType": "AIR",
@@ -90,7 +90,8 @@
         "speed": 4,
         "terrainType": "AIR",
         "targetType": [
-            "AIR"
+            "AIR",
+            "LAND"
         ],
         "targetGroupType": "ENEMY",
         "prefabPath": "Prefabs/Projectiles/laser"
