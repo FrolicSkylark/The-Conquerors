@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6738398984807986375}
   - component: {fileID: 6032151598590997196}
   - component: {fileID: 8885873798781563826}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Naval Dock
   m_TagString: Untagged
   m_Icon: {fileID: 0}

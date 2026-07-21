@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1262884372764835739}
   - component: {fileID: 4824315640816226675}
   - component: {fileID: 7256795045861484862}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: CommandCenter
   m_TagString: Untagged
   m_Icon: {fileID: 0}

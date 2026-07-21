@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5673774102238994978}
   - component: {fileID: 2475907338858328790}
   - component: {fileID: 2500576592465735989}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Mining Rig
   m_TagString: Untagged
   m_Icon: {fileID: 0}

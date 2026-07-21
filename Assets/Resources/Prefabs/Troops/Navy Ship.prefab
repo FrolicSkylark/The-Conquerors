@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 176410298837550275}
   - component: {fileID: 8628798860533943352}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: SelectionRing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103,8 +103,8 @@ GameObject:
   - component: {fileID: 6261447234120880493}
   - component: {fileID: 787332795790525943}
   - component: {fileID: 5107114886585056979}
-  - component: {fileID: -4705514792886119880}
-  m_Layer: 0
+  - component: {fileID: 2576242179989060748}
+  m_Layer: 15
   m_Name: Navy Ship
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -259,15 +259,17 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.06, y: 0.98999995}
-      - {x: -0.099999994, y: 0.98999995}
-      - {x: -0.32, y: 0.62}
+    - - {x: -0.039057676, y: 0.97550374}
+      - {x: -0.1705452, y: 0.8134139}
+      - {x: -0.30990562, y: 0.5796224}
       - {x: -0.32, y: -0.97999996}
       - {x: 0.32, y: -0.97999996}
-      - {x: 0.32, y: 0.57}
-      - {x: 0.16, y: 0.93}
+      - {x: 0.29981118, y: 0.53971684}
+      - {x: 0.2897168, y: 0.6053304}
+      - {x: 0.18953377, y: 0.7753635}
+      - {x: 0.03989306, y: 0.9866943}
   m_UseDelaunayMesh: 1
---- !u!58 &-4705514792886119880
+--- !u!58 &2576242179989060748
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -301,5 +303,5 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.071127325}
-  m_Radius: 0.44046578
+  m_Offset: {x: -0.0048172474, y: -0.15897048}
+  m_Radius: 0.5327232

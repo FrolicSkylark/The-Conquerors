@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8325472070269102987}
   - component: {fileID: 8764222149472757529}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: SelectionRing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103,8 +103,8 @@ GameObject:
   - component: {fileID: 5856026161147160692}
   - component: {fileID: -8633466017061688496}
   - component: {fileID: 4273431946784956296}
-  - component: {fileID: -5939826600472146912}
-  m_Layer: 0
+  - component: {fileID: 516634461253446332}
+  m_Layer: 17
   m_Name: Tank
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -259,16 +259,19 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.32, y: 0.19999999}
-      - {x: 0.31, y: 0.29}
-      - {x: 0.08, y: 0.44}
-      - {x: -0.06, y: 0.44}
-      - {x: -0.31, y: 0.17999999}
-      - {x: -0.31, y: -0.56}
-      - {x: -0.26999998, y: -0.59999996}
-      - {x: 0.32, y: -0.59999996}
+    - - {x: 0.2489354, y: 0.10092494}
+      - {x: 0.039932907, y: 0.19829874}
+      - {x: -0.00018559396, y: 0.20253575}
+      - {x: -0.0033725165, y: 0.1997987}
+      - {x: -0.026129946, y: 0.19590476}
+      - {x: -0.24812885, y: 0.110520735}
+      - {x: -0.27180496, y: -0.4424768}
+      - {x: -0.19067185, y: -0.5529907}
+      - {x: -0.14655435, y: -0.5900892}
+      - {x: 0.21641126, y: -0.56094867}
+      - {x: 0.24718764, y: -0.47585797}
   m_UseDelaunayMesh: 1
---- !u!58 &-5939826600472146912
+--- !u!58 &516634461253446332
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -302,5 +305,5 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.23998803}
-  m_Radius: 0.360012
+  m_Offset: {x: 0, y: -0.21154171}
+  m_Radius: 0.3884583

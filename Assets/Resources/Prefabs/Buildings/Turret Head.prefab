@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 286411488765990522}
   - component: {fileID: 2915910953883307420}
   - component: {fileID: 3522532188233677269}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Turret Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}

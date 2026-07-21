@@ -90,6 +90,7 @@ public class TroopSelectionController : MonoBehaviour
 
     private void SelectTroop(TroopLogic troop)
     {
+        if (troop.troop.teamID != GameClientManager.client.session.player.teamId) return;
         troop.SetSelected(true);
         selectedTroops.Add(troop);
     }

@@ -9,6 +9,7 @@ public class ClientGameConstants
     public static readonly uint MAP_ID = 101;
 
     public static readonly float PAN_SPEED = 15f;
+    public static readonly float FAST_PAN = 30f;
     public static readonly float ZOOM_SPEED = 200f;
     public static readonly float MIN_ZOOM = 2f;
     public static readonly float MAX_ZOOM = 10f;

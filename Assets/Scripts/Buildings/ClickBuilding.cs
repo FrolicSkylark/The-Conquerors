@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using TheConquerors.Client.Game.Entity;
 using TheConquerors.Client.Game.World;
+using TheConquerors.Shared.Network;
 
 public class ClickBuilding : MonoBehaviour
 {
@@ -25,8 +26,8 @@ public class ClickBuilding : MonoBehaviour
             {
                 return;
             }
-            Vector2 mousePosition = mainCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero);
+            Vector3 mousePosition = mainCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector3.zero);
             GameObject ui = GameObject.Find("TroopsMenu");
             TroopsMenuUI menu = ui.GetComponent<TroopsMenuUI>();
 
@@ -36,9 +37,14 @@ public class ClickBuilding : MonoBehaviour
                 uint myLocalTeamId = GameClientManager.client.session.player.teamId;
                 BaseEntity clickedEntity = hit.collider.gameObject.GetComponent<BaseEntity>();
 
-                if (clickedBuilding.buildingEntityId != 0 && clickedEntity.teamID == myLocalTeamId)
+                // Check if the clicked building belongs to the player's team and if it is a building
+                if (clickedEntity.teamID == myLocalTeamId && clickedEntity.entityType == EntityType.Building && clickedBuilding.buildingEntityId != 0)
                 {
                     menu.ShowBuildingMenu(clickedBuilding.buildingEntityId);
+                    return;
+                }
+                else
+                {
                     return;
                 }
             }
