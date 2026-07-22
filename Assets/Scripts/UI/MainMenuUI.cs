@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using TheConquerors.Shared.Network;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(UIDocument))]
 public class MainMenuUI : MonoBehaviour
@@ -8,102 +9,53 @@ public class MainMenuUI : MonoBehaviour
     private UIDocument uiDocument;
     private TextField nameInputField;
     private TextField worldIdInputField;
-    private Button CreateWorldButton;
-    private Button JoinWorldButton;
-    private Button SinglePlayerButton;
+    private Button EnterGameButton;
 
     private void OnEnable()
     {
         uiDocument = GetComponent<UIDocument>();
         var root = uiDocument.rootVisualElement;
         nameInputField = root.Q<TextField>("Username");
-        worldIdInputField = root.Q<TextField>("WorldId");
-        CreateWorldButton = root.Q<Button>("CreateWorldButton");
-        JoinWorldButton = root.Q<Button>("JoinWorldButton");
-        SinglePlayerButton = root.Q<Button>("SinglePlayerButton");
+        EnterGameButton = root.Q<Button>("EnterGame");
 
-        if (CreateWorldButton != null)
+        if (EnterGameButton != null)
         {
-            CreateWorldButton.clicked += OnCreateWorldButtonClicked;
-        }
-
-        if (SinglePlayerButton != null)
-        {
-            SinglePlayerButton.clicked += OnSinglePlayerButtonClicked;
-        }
-
-        if (JoinWorldButton != null)
-        {
-            JoinWorldButton.clicked += OnJoinWorldButtonClicked;
+            EnterGameButton.clicked += OnEnterGameButtonClicked;
         }
     }
 
     private void OnDisable()
     {
-        if (CreateWorldButton != null)
+        if (EnterGameButton != null)
         {
-            CreateWorldButton.clicked -= OnCreateWorldButtonClicked;
-        }
-
-        if (JoinWorldButton != null)
-        {
-            JoinWorldButton.clicked -= OnJoinWorldButtonClicked;
-        }
-
-        if (SinglePlayerButton != null)
-        {
-            SinglePlayerButton.clicked -= OnSinglePlayerButtonClicked;
+            EnterGameButton.clicked -= OnEnterGameButtonClicked;
         }
     }
 
-    private void OnSinglePlayerButtonClicked()
+    private void OnEnterGameButtonClicked()
     {
         string typedName = nameInputField.value;
-        string typedWorldId = worldIdInputField.value;
 
-        IsNameValid(typedName);
-        IsWorldIdValid(typedWorldId);
+        // Don't start with a blank name
+        if (string.IsNullOrWhiteSpace(typedName) || typedName.Length > 10)
+        {
+            Debug.LogWarning("Player tried to create a world without a name or with a name that is too long!");
+            PopUpManager.Instance.ShowWarning(Retcode.NoUsername);
+            return;
+        }
+
+        Debug.Log($"Adding player as: {typedName}");
 
         // Send the packet to PacketRouter
         GameClientManager.client.SendPacket(new PlayerLoginReq
         {
-            // TODO : Add WorldId to the PlayerLoginReq message
             PlayerName = typedName,
-            //WorldId = typedWorldId
         });
     }
 
-    // TODO : ADD CREATE MULTIPLAYER WORLD BUTTON FUNCTIONALITY
-    private void OnCreateWorldButtonClicked()
+    public static void LoadWorldMenu()
     {
-        string typedName = nameInputField.value;
-        string typedWorldId = worldIdInputField.value;
-
-        IsNameValid(typedName);
-        IsWorldIdValid(typedWorldId);
-
-        // // Send the packet to PacketRouter
-        // GameClientManager.client.SendPacket(new PlayerLoginReq
-        // {
-        //     PlayerName = typedName
-        // });
-    }
-
-    //TODO : ADD JOIN MULTIPLAYER WORLD BUTTON FUNCTIONALITY
-    private void OnJoinWorldButtonClicked()
-    {
-        string typedName = nameInputField.value;
-        string typedWorldId = worldIdInputField.value;
-
-        IsNameValid(typedName);
-        IsWorldIdValid(typedWorldId);
-
-        // // Send the packet to PacketRouter
-        // GameClientManager.client.SendPacket(new PlayerLoginReq
-        // {
-        //     PlayerName = typedName,
-        //     WorldId = typedWorldId
-        // });
+        SceneManager.LoadScene("WorldMenu");
     }
 
 

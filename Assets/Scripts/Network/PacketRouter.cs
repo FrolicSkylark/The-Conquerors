@@ -62,11 +62,13 @@ namespace TheConquerors.Client.Network
 
             Debug.Log($"Successfully logged into server as {session.playerName}! Requesting Map Creation...");
 
-            session.client.SendPacket(new CreateSceneReq
-            {
-                MapId = ClientGameConstants.MAP_ID,
-                GameModeType = GameModeType.OneVOne
-            });
+            MainMenuUI.LoadWorldMenu();
+
+            // session.client.SendPacket(new CreateSceneReq
+            // {
+            //     MapId = ClientGameConstants.MAP_ID,
+            //     GameModeType = GameModeType.OneVOne
+            // });
         }
 
         private async void HandlePlayerEnterSceneNotify(BasePacket packet)
