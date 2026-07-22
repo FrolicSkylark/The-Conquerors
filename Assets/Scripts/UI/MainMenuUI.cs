@@ -58,27 +58,11 @@ public class MainMenuUI : MonoBehaviour
 
     private void OnSinglePlayerButtonClicked()
     {
-        // Read the text from the box
         string typedName = nameInputField.value;
         string typedWorldId = worldIdInputField.value;
 
-        // Don't start with a blank name
-        if (string.IsNullOrWhiteSpace(typedName) || typedName.Length > 10)
-        {
-            Debug.LogWarning("Player tried to create a world without a name or with a name that is too long!");
-            PopUpManager.Instance.ShowWarning(Retcode.NoUsername);
-            return;
-        }
-
-        // Don't start with a blank world ID or negative world ID or non-integer world ID
-        if (!int.TryParse(worldIdInputField.value, out int worldId) || worldId <= 0 || worldId >= 1000)
-        {
-            Debug.LogWarning("Player tried to create a world with an invalid world ID!");
-            PopUpManager.Instance.ShowWarning(Retcode.NoWorldId);
-            return;
-        }
-
-        Debug.Log($"Creating world as: {typedName}");
+        IsNameValid(typedName);
+        IsWorldIdValid(typedWorldId);
 
         // Send the packet to PacketRouter
         GameClientManager.client.SendPacket(new PlayerLoginReq
@@ -92,27 +76,11 @@ public class MainMenuUI : MonoBehaviour
     // TODO : ADD CREATE MULTIPLAYER WORLD BUTTON FUNCTIONALITY
     private void OnCreateWorldButtonClicked()
     {
-        // // Read the text from the box
-        // string typedName = nameInputField.value;
-        // string typedWorldId = worldIdInputField.value;
+        string typedName = nameInputField.value;
+        string typedWorldId = worldIdInputField.value;
 
-        // // Don't start with a blank name
-        // if (string.IsNullOrWhiteSpace(typedName))
-        // {
-        //     Debug.LogWarning("Player tried to create a world without a name!");
-        //     PopUpManager.Instance.ShowWarning(Retcode.NoUsername);
-        //     return;
-        // }
-
-        // // Don't start with a blank world ID
-        // if (string.IsNullOrWhiteSpace(typedWorldId))
-        // {
-        //     Debug.LogWarning("Player tried to create a world without a world ID!");
-        //     PopUpManager.Instance.ShowWarning(Retcode.NoWorldId);
-        //     return;
-        // }
-
-        // Debug.Log($"Creating world as: {typedName}");
+        IsNameValid(typedName);
+        IsWorldIdValid(typedWorldId);
 
         // // Send the packet to PacketRouter
         // GameClientManager.client.SendPacket(new PlayerLoginReq
@@ -124,24 +92,11 @@ public class MainMenuUI : MonoBehaviour
     //TODO : ADD JOIN MULTIPLAYER WORLD BUTTON FUNCTIONALITY
     private void OnJoinWorldButtonClicked()
     {
-        // string typedName = nameInputField.value;
-        // string typedWorldId = worldIdInputField.value;
+        string typedName = nameInputField.value;
+        string typedWorldId = worldIdInputField.value;
 
-        // // Don't start with a blank name
-        // if (string.IsNullOrWhiteSpace(typedName))
-        // {
-        //     Debug.LogWarning("Player tried to join a world without a name!");
-        //     PopUpManager.Instance.ShowWarning(Retcode.NoUsername);
-        //     return;
-        // }
-
-        // // Don't start with a blank world ID
-        // if (string.IsNullOrWhiteSpace(typedWorldId))
-        // {
-        //     Debug.LogWarning("Player tried to join a world without a world ID!");
-        //     PopUpManager.Instance.ShowWarning(Retcode.NoWorldId);
-        //     return;
-        // }
+        IsNameValid(typedName);
+        IsWorldIdValid(typedWorldId);
 
         // // Send the packet to PacketRouter
         // GameClientManager.client.SendPacket(new PlayerLoginReq
@@ -149,5 +104,26 @@ public class MainMenuUI : MonoBehaviour
         //     PlayerName = typedName,
         //     WorldId = typedWorldId
         // });
+    }
+
+
+    private bool IsNameValid(string typedName)
+    {
+        if (string.IsNullOrWhiteSpace(typedName) || typedName.Length > 10)
+        {
+            PopUpManager.Instance.ShowWarning(Retcode.InvalidUsername);
+            return false;
+        }
+        return true;
+    }
+
+    private bool IsWorldIdValid(string typedWorldId)
+    {
+        if (!int.TryParse(typedWorldId, out int worldId) || worldId <= 0 || worldId >= 1000)
+        {
+            PopUpManager.Instance.ShowWarning(Retcode.InvalidWorldId);
+            return false;
+        }
+        return true;
     }
 }

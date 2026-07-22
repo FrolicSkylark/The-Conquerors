@@ -34,6 +34,7 @@ namespace TheConquerors.Client.Network
                 case PacketOpCodes.EnterScenePeerNotify: HandleEnterScenePeerNotify(packet); break;
                 case PacketOpCodes.AddAiRsp: HandleAddAiRsp(packet); break;
                 case PacketOpCodes.PlaceBuildingRsp: HandlePlaceBuildingRsp(packet); break;
+                case PacketOpCodes.TrainTroopRsp: HandleTrainTroopRsp(packet); break;
                 case PacketOpCodes.SceneEntityMoveNotify: HandleSceneEntityMoveNotify(packet); break;
                 case PacketOpCodes.AIClientStateNotify: HandleAIClientStateNotify(packet); break;
                 case PacketOpCodes.FightPropUpdateNotify: HandleFightPropUpdateNotify(packet); break;
@@ -234,6 +235,13 @@ namespace TheConquerors.Client.Network
         }
 
         private void HandlePlaceBuildingRsp(BasePacket packet)
+        {
+            PlaceBuildingRsp notify = PlaceBuildingRsp.Parser.ParseFrom(packet.payload);
+            if (notify.Retcode == Retcode.Success) return;
+            else PopUpManager.Instance.ShowWarning(notify.Retcode);
+        }
+
+        private void HandleTrainTroopRsp(BasePacket packet)
         {
             PlaceBuildingRsp notify = PlaceBuildingRsp.Parser.ParseFrom(packet.payload);
             if (notify.Retcode == Retcode.Success) return;

@@ -84,24 +84,39 @@ public class PopUpManager : MonoBehaviour
     {
         switch (code)
         {
-            case Retcode.InsufficientResource:
-                return "Not enough gold!";
-            case Retcode.InvalidPlacementTerrain:
-                return "This building can not be placed there!";
-            case Retcode.InvalidPlacementOverlap:
-                return "Cannot occupy another building's tile!";
-            case Retcode.InvalidPlacementBounds:
-                return "This is out of bounds!";
-            case Retcode.NoUsername:
+            case Retcode.InternalServerError:
+                return "Internal Server Error!";
+
+            case Retcode.InvalidUsername:
                 return "Please enter username with 10 or less characters!";
-            case Retcode.InvalidPlacementRadius:
-                return "Building is too far from a valid entity!";
+
+            case Retcode.InvalidWorldId:
+                return "Please enter a positive integer world ID lower than 1000!";
+
             case Retcode.WorldNotExist:
                 return "WorldID cannot be found in the server!";
+
             case Retcode.WorldFull:
                 return "The world you are trying to join is full!";
-            case Retcode.NoWorldId:
-                return "Please enter a positive integer world ID lower than 1000!";
+
+            case Retcode.InsufficientResource:
+                return "Insufficient Resources!";
+
+            case Retcode.InvalidPlacementOverlap:
+                return "Cannot occupy another building's tile!";
+
+            case Retcode.InvalidPlacementBounds:
+                return "This is out of bounds!";
+
+            case Retcode.InvalidPlacementTerrain:
+                return "This building can not be placed there!";
+
+            case Retcode.InvalidPlacementRadius:
+                return "Building is too far from a valid entity!";
+
+            case Retcode.TroopNotFound:
+                return "Server can't find the troop you tried to train!";
+
             default:
                 return $"Unknown Error: {code}";
         }
