@@ -16,7 +16,7 @@
             3,
             3
         ],
-        "isPlayerCannotBuild": true,
+        "isPlayerCannotBuild": false,
         "prefabPath": "Prefabs/Buildings/CommandCenter"
     },
     {
