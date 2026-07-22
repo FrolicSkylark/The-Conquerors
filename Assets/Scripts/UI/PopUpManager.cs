@@ -87,10 +87,10 @@ public class PopUpManager : MonoBehaviour
             case Retcode.InternalServerError:
                 return "Internal Server Error!";
 
-            case Retcode.InvalidUsername:
+            case Retcode.NoUsername:
                 return "Please enter username with 10 or less characters!";
 
-            case Retcode.InvalidWorldId:
+            case Retcode.NoWorldId:
                 return "Please enter a positive integer world ID lower than 1000!";
 
             case Retcode.WorldNotExist:
