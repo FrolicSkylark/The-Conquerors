@@ -57,25 +57,4 @@ public class MainMenuUI : MonoBehaviour
     {
         SceneManager.LoadScene("WorldMenu");
     }
-
-
-    private bool IsNameValid(string typedName)
-    {
-        if (string.IsNullOrWhiteSpace(typedName) || typedName.Length > 10)
-        {
-            PopUpManager.Instance.ShowWarning(Retcode.InvalidUsername);
-            return false;
-        }
-        return true;
-    }
-
-    private bool IsWorldIdValid(string typedWorldId)
-    {
-        if (!int.TryParse(typedWorldId, out int worldId) || worldId <= 0 || worldId >= 1000)
-        {
-            PopUpManager.Instance.ShowWarning(Retcode.InvalidWorldId);
-            return false;
-        }
-        return true;
-    }
 }
