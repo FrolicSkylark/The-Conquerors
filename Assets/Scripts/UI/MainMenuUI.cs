@@ -40,7 +40,7 @@ public class MainMenuUI : MonoBehaviour
         if (string.IsNullOrWhiteSpace(typedName) || typedName.Length > 10)
         {
             Debug.LogWarning("Player tried to create a world without a name or with a name that is too long!");
-            PopUpManager.Instance.ShowWarning(Retcode.NoUsername);
+            PopUpManager.Instance.ShowWarning(Retcode.InvalidUsername);
             return;
         }
 

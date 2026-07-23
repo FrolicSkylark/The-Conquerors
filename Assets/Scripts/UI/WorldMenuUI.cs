@@ -55,21 +55,22 @@ public class WorldMenuUI : MonoBehaviour
 
     private void OnSinglePlayerButtonClicked()
     {
-        // Send the packet to PacketRouter
+        ClientGameConstants.IS_AI_MODE = true;
         GameClientManager.client.SendPacket(new CreateSceneReq
         {
             MapId = ClientGameConstants.MAP_ID,
-            GameModeType = GameModeType.OneVOne
+            GameModeType = GameModeType.OneVOne,
+            AiId = ClientGameConstants.AI_ID
         });
     }
 
-    // TODO : ADD CREATE MULTIPLAYER WORLD BUTTON FUNCTIONALITY
     private void OnCreateWorldButtonClicked()
     {
         GameClientManager.client.SendPacket(new CreateSceneReq
         {
             MapId = ClientGameConstants.MAP_ID,
-            GameModeType = GameModeType.OneVOne
+            GameModeType = GameModeType.OneVOne,
+            AiId = 0
         });
     }
 

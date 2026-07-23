@@ -4,6 +4,7 @@ using TheConquerors.Shared.Network;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TheConquerors.Client.Game.Entity;
+using UnityEngine.AI;
 
 namespace TheConquerors.Client.Network
 {
@@ -32,7 +33,6 @@ namespace TheConquerors.Client.Network
                 case PacketOpCodes.WorldPlayerNotify: HandleWorldPlayerNotify(packet); break;
                 case PacketOpCodes.EnterSceneReadyRsp: HandleEnterSceneReadyRsp(packet); break;
                 case PacketOpCodes.EnterScenePeerNotify: HandleEnterScenePeerNotify(packet); break;
-                case PacketOpCodes.AddAiRsp: HandleAddAiRsp(packet); break;
                 case PacketOpCodes.PlaceBuildingRsp: HandlePlaceBuildingRsp(packet); break;
                 case PacketOpCodes.TrainTroopRsp: HandleTrainTroopRsp(packet); break;
                 case PacketOpCodes.SceneEntityMoveNotify: HandleSceneEntityMoveNotify(packet); break;
@@ -63,12 +63,6 @@ namespace TheConquerors.Client.Network
             Debug.Log($"Successfully logged into server as {session.playerName}! Requesting Map Creation...");
 
             MainMenuUI.LoadWorldMenu();
-
-            // session.client.SendPacket(new CreateSceneReq
-            // {
-            //     MapId = ClientGameConstants.MAP_ID,
-            //     GameModeType = GameModeType.OneVOne
-            // });
         }
 
         private async void HandlePlayerEnterSceneNotify(BasePacket packet)
@@ -225,15 +219,6 @@ namespace TheConquerors.Client.Network
             EnterSceneReadyRsp notify = EnterSceneReadyRsp.Parser.ParseFrom(packet.payload);
             if (notify.Retcode != Retcode.Success) Debug.Log($"[HandleEnterSceneReadyRsp] Retcode={notify.Retcode}");
             // Unload Loading Screen Splashscreen
-
-            // TEMPORARY PLACEMENT
-            session.client.SendPacket(new AddAiReq { AiId = 1 });
-        }
-
-        private void HandleAddAiRsp(BasePacket packet)
-        {
-            EnterSceneReadyRsp notify = EnterSceneReadyRsp.Parser.ParseFrom(packet.payload);
-            if (notify.Retcode != Retcode.Success) Debug.Log($"[HandleAddAiRsp] Retcode={notify.Retcode}");
         }
 
         private void HandlePlaceBuildingRsp(BasePacket packet)

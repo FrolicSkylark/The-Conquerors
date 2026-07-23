@@ -87,10 +87,10 @@ public class PopUpManager : MonoBehaviour
             case Retcode.InternalServerError:
                 return "Internal Server Error!";
 
-            case Retcode.NoUsername:
+            case Retcode.InvalidUsername:
                 return "Please enter username with 10 or less characters!";
 
-            case Retcode.NoWorldId:
+            case Retcode.InvalidWorldId:
                 return "Please enter a positive integer world ID lower than 1000!";
 
             case Retcode.WorldNotExist:
@@ -98,6 +98,15 @@ public class PopUpManager : MonoBehaviour
 
             case Retcode.WorldFull:
                 return "The world you are trying to join is full!";
+
+            case Retcode.AiIdNotFound:
+                return "The AI you tried to play against cannot be found!";
+
+            case Retcode.MapIdNotFound:
+                return "The map you tried to play cannot be found!";
+
+            case Retcode.InvalidGameModeType:
+                return "The game mode you tried to play cannot be found!";
 
             case Retcode.InsufficientResource:
                 return "Insufficient Resources!";
