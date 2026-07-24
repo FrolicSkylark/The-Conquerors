@@ -54,7 +54,10 @@ public class BuildingUI : MonoBehaviour
             GameObject buildingPrefab = Resources.Load<GameObject>(v.prefabPath);
             if (buildingPrefab == null) continue;
             Button newButton = new Button();
-            newButton.text = "";
+            newButton.text = v.name;
+            newButton.style.color = new StyleColor(Color.white);
+            newButton.style.fontSize = 22;
+            newButton.style.unityFontStyleAndWeight = FontStyle.Bold;
             uint baseCost = GameData.buildingDataMap[k].cost;
             // Create a container for the button and cost label
             VisualElement buildingCell = new VisualElement();

@@ -160,6 +160,7 @@
             1
         ],
         "targetType": [
+            "LAND",
             "AIR"
         ],
         "targetGroupType": "ENEMY",

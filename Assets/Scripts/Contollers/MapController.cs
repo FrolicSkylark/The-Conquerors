@@ -7,7 +7,6 @@ using TheConquerors.Client.Data;
 
 public class MapController : MonoBehaviour
 {
-    [Header("Map File")]
     public static string mapFileName;
 
     private static GameObject grid;

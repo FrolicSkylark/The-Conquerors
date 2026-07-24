@@ -10,5 +10,6 @@ namespace TheConquerors.Client.Data.Excel
         public string fileName { get; set; } = "";
         public List<PlayerSpawnData> playerSpawns { get; set; } = new();
         public List<InitialSpawnData> initialSpawns { get; set; } = new();
+        public string spritePath { get; set; } = "";
     }
 }
