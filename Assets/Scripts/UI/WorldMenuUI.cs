@@ -55,22 +55,13 @@ public class WorldMenuUI : MonoBehaviour
 
     private void OnSinglePlayerButtonClicked()
     {
-        // Send the packet to PacketRouter
-        GameClientManager.client.SendPacket(new CreateSceneReq
-        {
-            MapId = ClientGameConstants.MAP_ID,
-            GameModeType = GameModeType.OneVOne
-        });
+        SceneManager.LoadScene("ChooseMap");
     }
 
-    // TODO : ADD CREATE MULTIPLAYER WORLD BUTTON FUNCTIONALITY
+    // TODO : ADD CREATE MULTIPLAYER WORLD BUTTON FUNCTIONALITY (Now in ChooseMapUI.cs)
     private void OnCreateWorldButtonClicked()
     {
-        GameClientManager.client.SendPacket(new CreateSceneReq
-        {
-            MapId = ClientGameConstants.MAP_ID,
-            GameModeType = GameModeType.OneVOne
-        });
+        SceneManager.LoadScene("ChooseMap");
     }
 
     public static void OnJoinWorldButtonClicked()

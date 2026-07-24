@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/WorldMenu.unity
     guid: 3819ad67bd438834dbb029718b0e28b5
   - enabled: 1
+    path: Assets/Scenes/ChooseMap.unity
+    guid: 6062167dcb525aa4aac7e9dc50abcf0e
+  - enabled: 1
     path: Assets/Scenes/JoinWorld.unity
     guid: 340fcf8d5f56c5f419ea9c49e12effd3
   - enabled: 1

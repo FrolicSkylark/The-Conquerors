@@ -26,6 +26,37 @@
                 "offsetX": 3,
                 "offsetY": -3
             }
-        ]
+        ],
+        "spritePath": "Sprites/Maps/Map1"
+    },
+    {
+        "id": 102,
+        "name": "Mission 2: Zig Zag",
+        "fileName": "Maps/Map4",
+        "playerSpawns": [
+            {
+                "camPosX": 15,
+                "camPosY": -5
+            },
+            {
+                "camPosX": 105,
+                "camPosY": -16
+            }
+        ],
+        "initialSpawns": [
+            {
+                "resourceId": 1001,
+                "entityType": "BUILDING",
+                "offsetX": 0,
+                "offsetY": 0
+            },
+            {
+                "resourceId": 100001,
+                "entityType": "TROOP",
+                "offsetX": 3,
+                "offsetY": -3
+            }
+        ],
+        "spritePath": "Sprites/Maps/Map2"
     }
 ]

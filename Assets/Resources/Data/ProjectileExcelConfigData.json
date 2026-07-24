@@ -90,8 +90,8 @@
         "speed": 4,
         "terrainType": "AIR",
         "targetType": [
-            "AIR",
-            "LAND"
+            "LAND",
+            "AIR"
         ],
         "targetGroupType": "ENEMY",
         "prefabPath": "Prefabs/Projectiles/laser"
