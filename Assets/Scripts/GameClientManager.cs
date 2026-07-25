@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using TheConquerors.Client.Network;
+using TheConquerors.Shared.Network;
 using TheConquerors.Client.Game.World;
 using UnityEngine.SceneManagement;
 
@@ -25,7 +26,7 @@ public class GameClientManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
 
-        client = new GameClient(DebugConstants.SERVER_IP, 9050);
+        client = new GameClient(DebugConstants.SERVER_IP, DebugConstants.PORT_NO);
         nextWorldTick = DateTime.UtcNow + worldTickInterval;
 
         Debug.Log("Persistent client manager created.");
@@ -33,10 +34,14 @@ public class GameClientManager : MonoBehaviour
 
     private void Update()
     {
-        client?.Poll();
+        if (client == null) return;
+
+        client.Poll();
 
         if (DateTime.UtcNow >= nextWorldTick)
         {
+            client.SendPacket(new PingReq());
+
             if (client?.session != null && client.session.worldId != 0)
             {
                 GameWorld.OnTick();
@@ -45,7 +50,7 @@ public class GameClientManager : MonoBehaviour
             nextWorldTick += worldTickInterval;
         }
 
-        // CheckTimeout();
+        CheckTimeout();
     }
 
     private void CheckTimeout()

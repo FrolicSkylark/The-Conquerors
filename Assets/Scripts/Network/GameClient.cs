@@ -63,6 +63,7 @@ namespace TheConquerors.Client.Network
             if (session == null)
             {
                 Debug.Log($"SendPacket blocked, session is null for {typeof(T).Name}");
+                PopUpManager.Instance.ShowWarningString("Make sure you are connected to the server!");
                 return;
             }
 

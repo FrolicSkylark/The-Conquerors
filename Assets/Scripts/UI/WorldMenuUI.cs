@@ -55,12 +55,13 @@ public class WorldMenuUI : MonoBehaviour
 
     private void OnSinglePlayerButtonClicked()
     {
+        GameClientManager.client.session.isAIEnabled = true;
         SceneManager.LoadScene("ChooseMap");
     }
 
-    // TODO : ADD CREATE MULTIPLAYER WORLD BUTTON FUNCTIONALITY (Now in ChooseMapUI.cs)
     private void OnCreateWorldButtonClicked()
     {
+        GameClientManager.client.session.isAIEnabled = false;
         SceneManager.LoadScene("ChooseMap");
     }
 
