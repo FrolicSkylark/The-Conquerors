@@ -7,6 +7,8 @@ using UnityEngine.Tilemaps;
 public class ClientGameConstants
 {
     public static readonly uint MAP_ID = 101;
+    public static readonly uint AI_ID = 1;
+    public static bool IS_AI_MODE = false;
 
     public static readonly float PAN_SPEED = 15f;
     public static readonly float FAST_PAN = 30f;

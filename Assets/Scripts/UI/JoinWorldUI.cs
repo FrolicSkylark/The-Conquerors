@@ -38,21 +38,16 @@ public class JoinWorldUI : MonoBehaviour
         string typedWorldId = worldIdInputField.value;
 
         // Don't start with a blank world ID or negative world ID or non-integer world ID
-        if (!int.TryParse(worldIdInputField.value, out int worldId) || worldId <= 0 || worldId >= 1000)
+        if (!uint.TryParse(worldIdInputField.value, out uint worldId) || worldId <= 0 || worldId >= 1000)
         {
-            Debug.LogWarning("Player tried to create a world with an invalid world ID!");
-            PopUpManager.Instance.ShowWarning(Retcode.NoWorldId);
+            PopUpManager.Instance.ShowWarning(Retcode.InvalidWorldId);
             return;
         }
 
-        Debug.Log($"Joining world: {worldId}");
-
         // Send the packet to PacketRouter
-        GameClientManager.client.SendPacket(new PlayerLoginReq
+        GameClientManager.client.SendPacket(new JoinSceneReq
         {
-            // TODO : Add WorldId to the PlayerLoginReq message
+            WorldId = worldId
         });
-
-        // TODO : Add functionality to join a world with the given world ID
     }
 }

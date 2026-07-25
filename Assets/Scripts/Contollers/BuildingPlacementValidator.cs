@@ -85,7 +85,6 @@ public static class BuildingPlacementValidator
                 if (tileData.blockedByBuilding)
                 {
                     failReason = Retcode.InvalidPlacementOverlap;
-                    Debug.Log($"Failed due to coord:{x}, {y}");
                     return false;
                 }
 
