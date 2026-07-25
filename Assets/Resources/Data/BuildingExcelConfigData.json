@@ -200,7 +200,7 @@
             "targetGroupType": "Team",
             "radius": 5
         },
-        "isPlayerCannotBuild": true,
+        "isPlayerCannotBuild": false,
         "prefabPath": "Prefabs/Buildings/wall"
     },
     {

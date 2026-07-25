@@ -55,24 +55,13 @@ public class WorldMenuUI : MonoBehaviour
 
     private void OnSinglePlayerButtonClicked()
     {
-        // {
-        //     ClientGameConstants.IS_AI_MODE = true;
-        //     GameClientManager.client.SendPacket(new CreateSceneReq
-        //     {
-        //         MapId = ClientGameConstants.MAP_ID,
-        //         GameModeType = GameModeType.OneVOne,
-        //         AiId = ClientGameConstants.AI_ID
-        //     });
+        SceneManager.LoadScene("ChooseMap");
     }
 
+    // TODO : ADD CREATE MULTIPLAYER WORLD BUTTON FUNCTIONALITY (Now in ChooseMapUI.cs)
     private void OnCreateWorldButtonClicked()
     {
-        GameClientManager.client.SendPacket(new CreateSceneReq
-        {
-            MapId = ClientGameConstants.MAP_ID,
-            GameModeType = GameModeType.OneVOne,
-            AiId = 0
-        });
+        SceneManager.LoadScene("ChooseMap");
     }
 
     public static void OnJoinWorldButtonClicked()
