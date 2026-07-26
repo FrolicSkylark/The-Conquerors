@@ -28,10 +28,8 @@ namespace TheConquerors.Client.Data
             Debug.Log("All Game Data successfully loaded into memory!");
         }
 
-        // Renamed and changed to use Resources.Load instead of System.IO.File
         public void loadFromResources<T>(string resourcePath, Dictionary<uint, T> targetMap, Func<T, uint> keySelector) where T : BaseExcel
         {
-            // 1. Load the text file using Unity's Resource system
             TextAsset jsonFile = Resources.Load<TextAsset>(resourcePath);
 
             if (jsonFile == null)

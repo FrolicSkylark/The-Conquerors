@@ -86,7 +86,6 @@ namespace TheConquerors.Client.Game.World
 
         public static void OnTick()
         {
-            GameClientManager.client.SendPacket(new Shared.Network.PingReq());
             ReportHostedAIPositions();
         }
 

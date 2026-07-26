@@ -3,6 +3,8 @@ using UnityEngine.UIElements;
 using System.Collections.Generic;
 using TheConquerors.Client.Data;
 using TheConquerors.Shared.Network;
+using System.Runtime.CompilerServices;
+using TheConquerors.Client.Network;
 
 public class ChooseMapUI : MonoBehaviour
 {
@@ -69,7 +71,8 @@ public class ChooseMapUI : MonoBehaviour
                 GameClientManager.client.SendPacket(new CreateSceneReq
                 {
                     MapId = k,
-                    GameModeType = GameModeType.OneVOne
+                    GameModeType = ClientGameConstants.GAME_MODE_TYPE,
+                    AiId = (GameClientManager.client.session.isAIEnabled) ? ClientGameConstants.AI_ID : 0
                 });
             };
         }

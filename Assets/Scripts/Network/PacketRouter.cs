@@ -60,8 +60,6 @@ namespace TheConquerors.Client.Network
             session.playerId = rsp.PlayerId;
             session.playerName = rsp.PlayerName;
 
-            Debug.Log($"Successfully logged into server as {session.playerName}! Requesting Map Creation...");
-
             MainMenuUI.LoadWorldMenu();
         }
 

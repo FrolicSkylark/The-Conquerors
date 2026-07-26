@@ -8,7 +8,7 @@ public class WorldPlayer
     public uint controllerId;
     public string playerName = "";
     public uint teamId;
-    public GameSession session; // Only set for local player
+    public GameSession session;
     public Position2D pos = Position2D.ZERO;
     public Dictionary<PlayerPropType, uint> currentResources = new();
     public bool IsLocalPlayer => session != null;
