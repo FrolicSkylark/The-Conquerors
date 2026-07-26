@@ -50,7 +50,7 @@ public class GameClientManager : MonoBehaviour
             nextWorldTick += worldTickInterval;
         }
 
-        CheckTimeout();
+        if (DebugConstants.IS_CHECK_TIMEOUT) CheckTimeout();
     }
 
     private void CheckTimeout()

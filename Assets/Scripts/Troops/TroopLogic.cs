@@ -72,10 +72,8 @@ public class TroopLogic : MonoBehaviour
                     Vector3 currentWaypoint = currentPath[pathIndex];
 
                     // If target is in range, face target while moving
-                    if (HasTargetInRange())
-                        RotateTowardsTarget(currentTarget.transform.position);
-                    else
-                        RotateTowards(currentWaypoint);
+                    if (HasTargetInRange()) RotateTowardsTarget(currentTarget.transform.position);
+                    else RotateTowards(currentWaypoint);
 
                     transform.position = Vector3.MoveTowards(
                         transform.position,
