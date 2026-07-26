@@ -109,9 +109,7 @@ public static class BuildingPlacementValidator
         PlacementRequirementsData req = buildingData.placementRequirements;
 
         if (req == null) return true;
-
         if (req.radius <= 0 || req.types == null || req.types.Count == 0) return true;
-
         if (GameClientManager.client?.session?.player == null) return false;
 
         uint myControllerId = GameClientManager.client.session.player.controllerId;
@@ -120,7 +118,6 @@ public static class BuildingPlacementValidator
         foreach (BaseEntity entity in GameWorld.entities.Values)
         {
             if (entity == null) continue;
-
             if (!IsValidNearbyEntity(entity, req, myControllerId, myTeamId)) continue;
 
             float distance = UnityEngine.Vector2.Distance(position, entity.transform.position);

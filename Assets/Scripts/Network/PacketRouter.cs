@@ -221,6 +221,7 @@ namespace TheConquerors.Client.Network
 
         private void HandlePlaceBuildingRsp(BasePacket packet)
         {
+            Debug.Log("Recieved BuildingRSP");
             PlaceBuildingRsp notify = PlaceBuildingRsp.Parser.ParseFrom(packet.payload);
             if (notify.Retcode == Retcode.Success) return;
             else PopUpManager.Instance.ShowWarning(notify.Retcode);
