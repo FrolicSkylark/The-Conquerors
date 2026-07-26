@@ -4,6 +4,7 @@ using TheConquerors.Client.Network;
 using TheConquerors.Shared.Network;
 using TheConquerors.Client.Game.World;
 using UnityEngine.SceneManagement;
+using TheConquerors.Client.Data.Excel;
 
 public class GameClientManager : MonoBehaviour
 {
@@ -26,7 +27,13 @@ public class GameClientManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
 
-        client = new GameClient(DebugConstants.SERVER_IP, DebugConstants.PORT_NO);
+        ServerConfig config = ServerConfigLoader.Load();
+
+        client = new GameClient(
+            config.serverIp,
+            config.serverPort
+        );
+
         nextWorldTick = DateTime.UtcNow + worldTickInterval;
 
         Debug.Log("Persistent client manager created.");
