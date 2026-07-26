@@ -7,6 +7,8 @@ public class ResourcesUI : MonoBehaviour
     private static Label goldLabel;
     private static Label UsernameLabel;
     private static Label WorldIdLabel;
+    private static Button HowtoplayButton;
+    private static Image Instructions;
 
     private void OnEnable()
     {
@@ -15,9 +17,16 @@ public class ResourcesUI : MonoBehaviour
         goldLabel = root.Q<Label>("GoldLabel");
         UsernameLabel = root.Q<Label>("UsernameLabel");
         WorldIdLabel = root.Q<Label>("WorldIdLabel");
+        HowtoplayButton = root.Q<Button>("HowToPlay");
+        Instructions = root.Q<Image>("Instructions");
 
         UsernameLabel.text = $"Username: {GameClientManager.client?.session?.playerName ?? "Unknown"}";
         WorldIdLabel.text = $"World ID: {GameClientManager.client?.session?.worldId ?? 0}";
+
+        HowtoplayButton.clicked += () =>
+        {
+            Instructions.visible = !Instructions.visible;
+        };
     }
 
     //Safety for when destroyed
